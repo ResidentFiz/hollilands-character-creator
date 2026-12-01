@@ -81,6 +81,9 @@ textarea{resize:vertical;line-height:1.45}
 .hprolls{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-bottom:10px}.hpr{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 10px;min-height:46px}.hpr span{font-size:13px;color:var(--mute)}.hpr b{font:800 20px Alegreya,serif;padding-right:10px}.hpr button{min-height:38px;border-radius:8px;border:1.5px solid var(--vio);background:var(--viobg);color:var(--vio);font-weight:700;padding:0 8px}
 .opts{display:flex;flex-direction:column;gap:2px}.opt{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:8px;align-items:start;border-bottom:1px solid var(--line);padding:4px 0}.opt .det{border:0}.opt .chk{width:100%}
 @media(max-width:600px){.rolls{grid-template-columns:repeat(3,minmax(0,1fr))}.opt{grid-template-columns:minmax(0,1fr)}}
+.reqcard{border:1.5px solid var(--line);border-radius:12px;padding:6px 14px 4px;margin:10px 0;background:rgba(255,255,255,.02)}.req-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0}.req-h b{font:700 18px Alegreya,serif}
+.reqst{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--viobg);border:1px solid var(--vio)}.st-approved .reqst{border-color:var(--ok);color:var(--ok);background:var(--goodbg)}.st-denied .reqst{border-color:var(--red);color:var(--red);background:var(--warnbg)}.st-changed .reqst,.st-pending .reqst{border-color:var(--gold);color:light-dark(#7a5a0e,#d9ad3c);background:light-dark(#fbf3dc,#2e2814)}
+.rv-req{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:6px 0 10px}.rv-ri{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.rv-ri:first-of-type{border-top:0}.rv-ri p{margin:4px 0}.rv-ra button{min-height:38px;padding:6px 14px}.rv-ra button:disabled{opacity:.45}.dlall{min-height:34px!important;padding:4px 12px!important;margin-left:4px}.rv-ra{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .sendcard{border:2px solid var(--vio);background:var(--viobg);border-radius:14px;padding:4px 18px 16px;margin:18px 0 6px}.sendcard h3{margin-top:14px}
 .substat{font-size:16px}.substat.st-approved b{color:var(--ok)}.substat.st-changes b{color:var(--red)}.dmnote{background:var(--panel);border-left:4px solid var(--gold);padding:8px 12px;border-radius:6px}
 .dmstep{margin-top:10px;border-top:1px dashed var(--line)!important;border-radius:0 0 10px 10px}.badge{font:700 12px 'Alegreya Sans';font-style:normal;background:var(--redbg);color:#fff;border-radius:99px;padding:1px 8px;margin-left:4px}
@@ -98,7 +101,7 @@ textarea{resize:vertical;line-height:1.45}
 .full{animation:shake .4s}@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 .back{border:0;background:none;color:var(--vio);font-weight:700;padding:8px 0;min-height:44px}
 .dhead{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.primary,.actions button,.pn button,.filebtn,.seg button{min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);font-weight:700}
+.primary,.actions button,.pn button,.filebtn,.seg button,.rv-ra button,.dlall{min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);font-weight:700}
 .primary{background:var(--redbg)!important;color:#fff;border-color:var(--redbg)!important}
 .danger{color:var(--red)}
 .traits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;margin:14px 0}
@@ -543,7 +546,7 @@ const blank = () => ({
   method: 'roll', roll: { sets: [], assign: {}, count: 0 }, base: { STR: '', DEX: '', CON: '', INT: '', WIS: '', CHA: '' },
   feats: {},
   spells: { cantrips: [], book: [], prepared: [], arcanum: {} },
-  equip: { cpkg: 'A', bpkg: 'A', armor: '', shield: false, weapons: [], gear: '', coins: { cp: 0, sp: 0, ep: 0, gp: 0, pp: 0 }, attune: ['', '', ''], auto: true },
+  equip: { cpkg: 'A', bpkg: 'A', armor: '', shield: false, weapons: [], gear: '', coins: { cp: 0, sp: 0, ep: 0, gp: 0, pp: 0 }, attune: ['', '', ''], auto: true, req: [], reqDec: {} },
   d: { name: '', player: '', age: '', gender: '', height: '', weight: '', eyes: '', hair: '', skin: '', alignment: '', xp: '', holiday: '', holidayHow: '', langs: ['', ''], langsX: ['', '', ''], quirks: '', appearance: '', backstory: '', ideals: '', bonds: '', flaws: '' }
 });
 function load() {
@@ -614,6 +617,15 @@ function skillSources() {
   return src;
 }
 function takenExcept(id) { const t = new Set(); skillSources().forEach(s => { if (s.id !== id) s.skills.forEach(k => t.add(k)); }); return t; }
+const REQ_KINDS = [['weapon', 'Weapon'], ['armor', 'Armor or shield'], ['magic', 'Magic item'], ['gear', 'Other gear']];
+const reqSig = r => [r.kind, r.name, r.desc, r.dmg, r.dt, r.wt, r.cat, r.props].map(x => String(x || '').trim()).join('|');
+let DEC_OVERRIDE = null;
+function reqDecisions() { return DEC_OVERRIDE || (CLOUD.mine && CLOUD.mine.itemDecisions) || S.equip.reqDec || {}; }
+function reqStatus(r) { const d = reqDecisions()[r.id]; if (!d) return 'pending'; if (d.sig !== reqSig(r)) return 'changed'; return d.s; }
+const REQ_LABEL = { pending: 'Pending DM approval', changed: 'Changed since DM review, pending again', approved: 'Approved by DM', denied: 'Not approved by DM' };
+function reqList() { return (S.equip.req || []).filter(r => r && (r.name || r.desc)); }
+function reqPending() { return reqList().filter(r => { const st = reqStatus(r); return st === 'pending' || st === 'changed'; }); }
+function withDec(dec, fn) { const keep = DEC_OVERRIDE; DEC_OVERRIDE = dec || {}; try { return fn(); } finally { DEC_OVERRIDE = keep; } }
 function weaponProf(w, profs) { if (w.cat === 'S') return profs.simple; return profs.martial || (profs.martialLight && /Light/.test(w.p)) || (profs.martialFL && /Light|Finesse/.test(w.p)); }
 
 function derive() {
@@ -710,6 +722,14 @@ function derive() {
     const arch = w.t === 'r' && has('Archery') ? 2 : 0;
     const notes = [w.p, masteryOn ? 'Mastery: ' + w.m : ''].filter(Boolean).join('; ') + (ab === 'STR' && rage ? rage : '');
     attacks.push({ n: w.n, atk: sg(M[ab] + (prof ? PB : 0) + arch), dmg: `${die}${M[ab] ? sg(M[ab]) : ''} ${w.dt}`, notes: (prof ? '' : 'Not proficient; ') + notes });
+  }
+  for (const r of reqList()) {
+    if (r.kind !== 'weapon' || !r.dmg) continue;
+    const st = reqStatus(r); if (st === 'denied') continue;
+    const w = { cat: r.cat === 'M' ? 'M' : 'S', p: r.props || '' };
+    const ab = r.wt === 'r' ? 'DEX' : /Finesse/i.test(w.p) ? (M.DEX > M.STR ? 'DEX' : 'STR') : 'STR';
+    const prof = weaponProf(w, wp), arch = r.wt === 'r' && has('Archery') ? 2 : 0;
+    attacks.push({ n: r.name || 'Requested weapon', atk: sg(M[ab] + (prof ? PB : 0) + arch), dmg: `${r.dmg}${M[ab] ? sg(M[ab]) : ''} ${r.dt || ''}`.trim(), notes: [(prof ? '' : 'Not proficient'), r.props, st === 'approved' ? 'DM-approved custom weapon' : 'Requested, pending DM approval'].filter(Boolean).join('; '), req: r.id });
   }
   if (C) {
     const ua = monk ? { ab: M.DEX > M.STR ? 'DEX' : 'STR', d: '1d' + ma } : has('Tavern Brawler') ? { ab: 'STR', d: '1d4' } : { ab: 'STR', d: '' };
@@ -1163,6 +1183,16 @@ function vSpells() {
 }
 
 function pkgWeapons(t) { const out = []; R.WEAPONS.forEach(w => { if (new RegExp('\\b' + w.n + 's?\\b').test(t)) out.push(w.n); }); return out; }
+function reqEditor(r, i) {
+  const k = f => `equip.req.${i}.${f}`, st = reqStatus(r), txt = (f, ph) => `<input type="text" data-k="${k(f)}" data-soft="1" value="${esc(r[f] || '')}" placeholder="${esc(ph)}">`;
+  return `<div class="reqcard st-${st}"><div class="req-h"><b>${esc(r.name) || 'New request'}</b><span class="reqst">${esc(REQ_LABEL[st])}</span></div>
+   <div class="grid2">${field('What kind of item', sel(k('kind'), r.kind || 'weapon', REQ_KINDS, ''))}${field('Item name', txt('name', 'e.g. Grandpa\u2019s candy-cane cudgel'))}</div>
+   ${r.kind === 'weapon' || !r.kind ? `<div class="grid3">${field('Melee or ranged', sel(k('wt'), r.wt || 'm', [['m', 'Melee'], ['r', 'Ranged']], ''))}${field('Simple or martial', sel(k('cat'), r.cat || 'S', [['S', 'Simple'], ['M', 'Martial']], ''))}${field('Damage dice', txt('dmg', 'e.g. 1d8'))}</div>
+   <div class="grid2">${field('Damage type', txt('dt', 'e.g. Bludgeoning'))}${field('Properties', txt('props', 'e.g. Finesse, Light'), 'Finesse lets it use Dex. Ranged weapons always use Dex.')}</div>` : ''}
+   ${field('What it is and what it does', `<textarea data-k="${k('desc')}" data-soft="1" rows="2" placeholder="Describe the item and any special abilities you hope it has">${esc(r.desc || '')}</textarea>`)}
+   ${field('Why your character has it', txt('why', 'A short bit of backstory'))}
+   <div class="actions"><button class="x" data-act="rmreq" data-i="${i}">Remove request</button></div></div>`;
+}
 function vEquipment() {
   const c = derive(), C = c.C, b = S.bg && D.backgrounds[S.bg], e = S.equip;
   const bA = b ? (b.equip.match(/\(A\)(.*?); or/) || [])[1] || '' : '';
@@ -1177,6 +1207,11 @@ function vEquipment() {
   <section class="choices"><h3>Weapons</h3>
    <div class="wlist">${e.weapons.map((w, i) => { const a = c.attacks.find(x => x.n === w); return `<div class="wrow"><b>${esc(w)}</b><span>${a ? `${a.atk} to hit · ${esc(a.dmg)}` : ''}</span><button class="x" data-act="rmw" data-i="${i}" aria-label="Remove ${esc(w)}">Remove</button></div>`; }).join('') || '<p class="hint">No weapons yet.</p>'}</div>
    ${field('Add a weapon', sel('_addw', '', [['', ''], ...R.WEAPONS.map(w => [w.n, `${w.n} — ${w.d} ${w.dt}${weaponProf(w, c.wp) ? '' : ' (not proficient)'}`])].slice(1), 'Add…'))}
+  </section>
+  <section class="choices"><h3>Item requests</h3>
+   <p class="hint">Want something that isn\u2019t on the lists, like a family heirloom, a strange weapon or a magic trinket? Describe it here. Your DM approves or declines each request, and you\u2019ll see the answer on your sheet step after you send your character.</p>
+   ${(e.req || []).map((r, i) => reqEditor(r, i)).join('')}
+   <button class="ghost" data-act="addreq">+ Request an item</button>
   </section>
   <section class="choices"><h3>Other gear & money</h3>
    ${field('Extra gear', area('equip.gear', 'Anything beyond the starting packages', 3), 'Starting-package items are listed on the sheet automatically.')}
@@ -1225,7 +1260,7 @@ function sheetHTML() {
   c.extra.forEach(x => allSpells.push({ s: x.s, note: `${x.src}; ${x.use}; ${x.ab} DC ${x.dc}` }));
   const spellRows = allSpells.map(({ s, note }) => { const x = D.spells[s] || { n: slugName(s), l: '', ct: '', r: '', d: '', cp: '' }; const conc = /^C|Concentration/.test(x.d), rit = /\bR\b|Ritual/.test(x.ct), mat = /M/.test(x.cp); return `<tr><td>${x.l === 0 ? 'C' : x.l}</td><td>${esc(x.n)}</td><td>${esc(x.ct.replace(/ or R(itual)?/, '').split(',')[0])}</td><td>${esc(x.r)}</td><td class="crm"><span class="${conc ? 'on' : ''}">C</span><span class="${rit ? 'on' : ''}">R</span><span class="${mat ? 'on' : ''}">M</span></td><td>${esc(note)}</td></tr>`; }).join('');
   const bgA = S.bg ? (D.backgrounds[S.bg].equip.match(/\(A\)(.*?); or/) || [])[1] : '';
-  const equipText = [C && C['equip' + S.equip.cpkg] && !/^\d+ GP$/.test(C['equip' + S.equip.cpkg]) ? C['equip' + S.equip.cpkg].replace(/,? and \d+ GP$/, '') : '', S.bg && S.equip.bpkg === 'A' ? (bgA || '').replace(/,? \d+ GP\s*$/, '') : '', S.equip.armor, S.equip.shield ? 'Shield' : '', S.equip.gear].filter(Boolean).join('; ');
+  const equipText = [C && C['equip' + S.equip.cpkg] && !/^\d+ GP$/.test(C['equip' + S.equip.cpkg]) ? C['equip' + S.equip.cpkg].replace(/,? and \d+ GP$/, '') : '', S.bg && S.equip.bpkg === 'A' ? (bgA || '').replace(/,? \d+ GP\s*$/, '') : '', S.equip.armor, S.equip.shield ? 'Shield' : '', S.equip.gear, ...reqList().filter(r => reqStatus(r) !== 'denied').map(r => `${r.name || 'Requested item'} (${reqStatus(r) === 'approved' ? 'DM-approved' : 'requested'})`)].filter(Boolean).join('; ');
   const coins = { ...S.equip.coins }; coins.gp = (+coins.gp || 0) + c.pkgGP;
   const hd = C ? `${L}d${C.hd}` : '';
   return `<div class="cs">
@@ -1273,7 +1308,7 @@ function sheetHTML() {
    </div>
   </section>
   ${inventoryPage(c)}
-  ${S.bg === 'custom' || S.sp === 'custom' ? customReview() : ''}
+  ${S.bg === 'custom' || S.sp === 'custom' || reqList().length ? customReview() : ''}
   <section class="cs-page cs-ref"><div class="cs-ph">Feature reference</div>
    ${c.features.map(f => `<h4>${esc(f.name)} <small>${esc(f.from)} ${f.lvl}</small></h4>${fmt(f.text)}`).join('')}
    ${c.sp ? `<h4>${c.sp.name} traits</h4>${D.species[S.sp].traits.map(t => `<p><b>${esc(t.name)}.</b> ${esc(t.text.replace(/\n/g, ' '))}</p>`).join('')}` : ''}
@@ -1285,10 +1320,10 @@ function sheetHTML() {
 }
 function customReview() {
   const b = S.cbg, s = S.csp, rows = (pairs) => pairs.filter(([, v]) => v).map(([k, v]) => `<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('');
-  return `<section class="cs-page cs-review"><div class="cs-ph">Custom content for DM review</div><p class="cs-tiny">Approved: ○ yes ○ with changes ○ no &nbsp; DM initials ________</p><div class="cs-two">
+  return `<section class="cs-page cs-review"><div class="cs-ph">Custom content for DM review</div><p class="cs-tiny">Approved: ○ yes ○ with changes ○ no &nbsp; DM initials ________</p><div class="cs-two" ${S.bg === 'custom' || S.sp === 'custom' ? '' : 'hidden'}>
   ${S.bg === 'custom' ? `<div><h4>Background: ${esc(b.name || 'Unnamed')}</h4><table class="cs-kv">${rows([['Description', b.desc], ['Ability scores', b.abil.filter(Boolean).map(x => ABN[x]).join(', ')], ['Origin feat', b.feat], ['Skills', b.skills.filter(Boolean).join(', ')], ['Tool', b.tool], ['Equipment (A)', b.equip], ['Player notes', b.notes]])}</table></div>` : '<div></div>'}
   ${S.sp === 'custom' ? `<div><h4>Species: ${esc(s.name || 'Unnamed')}</h4><table class="cs-kv">${rows([['Description', s.desc], ['Creature type', s.type], ['Size', s.size], ['Speed', s.speed + ' ft'], ['Darkvision', +s.dv ? s.dv + ' ft' : 'None'], ['Resistances', s.res], ['Skill', s.skill], ['Player notes', s.notes]])}${s.traits.filter(t => t.name || t.text).map(t => `<tr><th>${esc(t.name || 'Trait')}</th><td>${esc(t.text)}</td></tr>`).join('')}</table></div>` : '<div></div>'}
-  </div></section>`;
+  </div>${reqList().length ? `<h4>Item requests</h4><table class="cs-kv">${reqList().map(r => `<tr><th>${esc(r.name || 'Unnamed item')}<br><small>${esc(REQ_LABEL[reqStatus(r)])}</small></th><td>${esc([(REQ_KINDS.find(k => k[0] === r.kind) || [, 'Item'])[1], r.kind === 'weapon' ? [r.wt === 'r' ? 'ranged' : 'melee', r.cat === 'M' ? 'martial' : 'simple', r.dmg, r.dt, r.props].filter(Boolean).join(', ') : ''].filter(Boolean).join(': '))}${r.desc ? '<br>' + esc(r.desc) : ''}${r.why ? '<br><i>Why: ' + esc(r.why) + '</i>' : ''}</td></tr>`).join('')}</table>` : ''}</section>`;
 }
 function rollRecord() {
   const parts = [];
@@ -1329,6 +1364,7 @@ function invItems() {
   if (S.bg && S.equip.bpkg === 'A') parse((D.backgrounds[S.bg].equip.match(/\(A\)(.*?); or/) || [])[1]);
   if (S.equip.armor) add(S.equip.armor); if (S.equip.shield) add('Shield');
   const wc = {}; S.equip.weapons.forEach(w => wc[w] = (wc[w] || 0) + 1); Object.entries(wc).forEach(([w, n]) => { if (out.some(o => o.n.includes('(' + w + ')'))) return; add(w, n); });
+  reqList().forEach(r => { const st = reqStatus(r); if (st !== 'denied') add(r.name || 'Requested item', 1, st === 'approved' ? 'DM-approved request' : 'Requested, pending DM approval'); });
   String(S.equip.gear || '').split(/\n|,\s*/).forEach(g => { const m = g.trim().match(/^(\d+)\s+(.+)$/); if (m) add(m[2], +m[1]); else if (g.trim()) add(g); });
   return out;
 }
@@ -1381,7 +1417,8 @@ async function submitChar() {
   if (!CLOUD.db || !CLOUD.me || CLOUD.busy) return;
   CLOUD.busy = true; render(true);
   const prev = CLOUD.mine;
-  const docBody = { by: CLOUD.me, name: S.d.name || 'Unnamed hero', player: S.d.player || '', summary: summaryOf(S), level: S.level, custom: S.bg === 'custom' || S.sp === 'custom', state: JSON.stringify(S), submittedAt: new Date().toISOString(), status: prev ? 'resubmitted' : 'submitted', dmNote: prev && prev.dmNote ? prev.dmNote : '', reviewedAt: prev && prev.reviewedAt ? prev.reviewedAt : '' };
+  const docBody = { by: CLOUD.me, name: S.d.name || 'Unnamed hero', player: S.d.player || '', summary: summaryOf(S), level: S.level, custom: S.bg === 'custom' || S.sp === 'custom' || reqList().length > 0, state: JSON.stringify(S), submittedAt: new Date().toISOString(), status: prev ? 'resubmitted' : 'submitted', dmNote: prev && prev.dmNote ? prev.dmNote : '', reviewedAt: prev && prev.reviewedAt ? prev.reviewedAt : '' };
+  if (prev && prev.itemDecisions) docBody.itemDecisions = prev.itemDecisions;
   try { await CLOUD.db.doc('subs/' + CLOUD.me).set(docBody); CLOUD.mine = docBody; msg('Sent to your DM.'); }
   catch (e) { if (e && (e.code === 'invalid_argument' || e.code === 'permission-denied')) { CLOUD.cantWrite = true; msg('Couldn\u2019t send it. Use the character file below instead.'); } else if (e && e.code === 'quota_exceeded') msg('The DM\u2019s character list is full. Let them know.'); else msg('Couldn\u2019t send right now. Try again in a moment.'); }
   CLOUD.busy = false; render(true);
@@ -1399,7 +1436,7 @@ function vReview() {
   }
   const subs = [...CLOUD.subs].sort((x, y) => String(y.submittedAt).localeCompare(String(x.submittedAt)));
   const counts = subs.reduce((t, s) => (t[s.status] = (t[s.status] || 0) + 1, t), {});
-  return `<h2>${DMPAGE ? 'Character bank' : 'DM review'}</h2>${DMPAGE ? `<p class="hint">Signed in as ${esc(CLOUD.email || '')} · <a href="#" data-act="dm-out">Sign out</a> · <button data-act="dm-dlall">Download all character files</button></p>` : ''}<p class="lede">Characters your players send show up here live. Open one to see the full sheet, then approve it or send a note asking for changes. Players see your decision on their sheet page.</p>
+  return `<h2>${DMPAGE ? 'Character bank' : 'DM review'}</h2>${DMPAGE ? `<p class="hint">Signed in as ${esc(CLOUD.email || '')} · <a href="#" data-act="dm-out">Sign out</a> · <button class="dlall" data-act="dm-dlall">Download all character files</button></p>` : ''}<p class="lede">Characters your players send show up here live. Open one to see the full sheet, then approve it or send a note asking for changes. Players see your decision on their sheet page.</p>
   <div class="cnts">${[['submitted', 'New'], ['resubmitted', 'Updated'], ['changes', 'Changes requested'], ['approved', 'Approved']].map(([k, l]) => `<span class="cnt">${l} <b>${counts[k] || 0}</b></span>`).join('')}</div>
   ${CLOUD.loading ? '<p class="hint">Loading submissions…</p>' : ''}
   ${subs.length ? subs.map(s => reviewCard(s)).join('') : '<div class="empty"><p><b>No characters yet.</b></p><p class="hint">Share this page with your players. When they press “Send to my DM” on their sheet step, the character appears here.</p></div>'}
@@ -1412,11 +1449,12 @@ function reviewCard(s) {
   const open = UI.open['rv-' + s.id];
   const note = UI.notes && UI.notes[s.id] !== undefined ? UI.notes[s.id] : (s.dmNote || '');
   return `<article class="rv st-${esc(s.status)}">
-   <div class="rv-h"><div><div class="rv-n">${esc(s.name)}${s.custom ? ' <small class="cs-rev">custom content</small>' : ''}</div><div class="rv-s">${esc(s.summary || '')}${s.player ? ' · played by ' + esc(s.player) : ''}${s.source === 'file' ? ' · from a file' : ''}</div></div>
+   <div class="rv-h"><div><div class="rv-n">${esc(s.name)}${s.custom ? ' <small class="cs-rev">needs review: custom content or item requests</small>' : ''}</div><div class="rv-s">${esc(s.summary || '')}${s.player ? ' · played by ' + esc(s.player) : ''}${s.source === 'file' ? ' · from a file' : ''}</div></div>
    <div class="rv-st"><b>${esc(STATUS[s.status] || s.status)}</b><small>sent ${esc(fmtTime(s.submittedAt))}</small></div></div>
+   ${st && st.equip && (st.equip.req || []).filter(r => r && (r.name || r.desc)).length ? `<div class="rv-req"><b>Item requests</b>${withState(st, () => withDec(s.itemDecisions, () => reqList().map(r => { const rs = reqStatus(r); return `<div class="rv-ri st-${rs}"><div><b>${esc(r.name || 'Unnamed item')}</b> <small>${esc((REQ_KINDS.find(k => k[0] === r.kind) || [, 'Item'])[1])}${r.kind === 'weapon' && r.dmg ? ' · ' + esc([r.dmg, r.dt].filter(Boolean).join(' ')) + (r.props ? ' · ' + esc(r.props) : '') + ' · ' + (r.cat === 'M' ? 'martial' : 'simple') + ' ' + (r.wt === 'r' ? 'ranged' : 'melee') : ''}</small>${r.desc ? `<p>${esc(r.desc)}</p>` : ''}${r.why ? `<p class="hint">Why: ${esc(r.why)}</p>` : ''}</div><div class="rv-ra"><span class="reqst">${esc(REQ_LABEL[rs])}</span><button data-act="rv-item" data-id="${esc(s.id)}" data-item="${esc(r.id)}" data-v="approved" ${rs === 'approved' ? 'disabled' : ''}>Approve</button><button data-act="rv-item" data-id="${esc(s.id)}" data-item="${esc(r.id)}" data-v="denied" ${rs === 'denied' ? 'disabled' : ''}>Decline</button></div></div>`; }).join('')))}</div>` : ''}
    ${field('Note to the player', `<textarea data-note="${esc(s.id)}" rows="2" placeholder="What to change, or a welcome to the table">${esc(note)}</textarea>`)}
    <div class="actions"><button class="primary" data-act="rv-approve" data-id="${esc(s.id)}">Approve</button><button data-act="rv-changes" data-id="${esc(s.id)}">Ask for changes</button><button data-act="rv-toggle" data-id="${esc(s.id)}">${open ? 'Hide sheet' : 'View sheet'}</button>${st ? `<button data-act="rv-dl" data-id="${esc(s.id)}">Download sheet</button><button data-act="rv-json" data-id="${esc(s.id)}">Download character file</button>` : ''}<button class="danger" data-act="rv-del" data-id="${esc(s.id)}">Remove</button></div>
-   ${open && st ? `<div class="rv-sheet">${withState(st, () => (S.bg === 'custom' || S.sp === 'custom' ? '' : '') + sheetHTML())}</div>` : ''}
+   ${open && st ? `<div class="rv-sheet">${withState(st, () => withDec(s.itemDecisions, () => sheetHTML()))}</div>` : ''}
   </article>`;
 }
 async function reviewSet(id, status) {
@@ -1427,14 +1465,14 @@ async function reviewSet(id, status) {
 async function dmAdd(text) {
   let j; try { j = JSON.parse(text); if (j.v !== 1) throw 0; } catch (e) { msg('That isn\u2019t a character file from this builder.'); return; }
   const id = 'file-' + Date.now().toString(36);
-  try { await CLOUD.db.doc('subs/' + id).set({ by: '', source: 'file', name: (j.d && j.d.name) || 'Unnamed hero', player: (j.d && j.d.player) || '', summary: summaryOf(j), level: j.level || 1, custom: j.bg === 'custom' || j.sp === 'custom', state: JSON.stringify(j), submittedAt: new Date().toISOString(), status: 'submitted', dmNote: '', reviewedAt: '' }); msg('Added to the review list.'); }
+  try { await CLOUD.db.doc('subs/' + id).set({ by: '', source: 'file', name: (j.d && j.d.name) || 'Unnamed hero', player: (j.d && j.d.player) || '', summary: summaryOf(j), level: j.level || 1, custom: j.bg === 'custom' || j.sp === 'custom' || !!(j.equip && j.equip.req && j.equip.req.length), state: JSON.stringify(j), submittedAt: new Date().toISOString(), status: 'submitted', dmNote: '', reviewedAt: '' }); msg('Added to the review list.'); }
   catch (e) { msg('Couldn\u2019t add it right now.'); }
 }
 const DMPAGE = /\/dm\/?$/.test(location.pathname) || location.hash === '#dm';
 function loadScript(src) { return new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
 function cloudSubscribe(db) {
   if (db && CLOUD.me && !CLOUD.dm) {
-    db.doc('subs/' + CLOUD.me).onSnapshot(sn => { CLOUD.mine = sn.exists ? sn.data() : null; if (S.step === 'sheet') render(true); }, () => { });
+    db.doc('subs/' + CLOUD.me).onSnapshot(sn => { CLOUD.mine = sn.exists ? sn.data() : null; if (CLOUD.mine && CLOUD.mine.itemDecisions) { S.equip.reqDec = CLOUD.mine.itemDecisions; save(); } if (S.step === 'sheet' || S.step === 'equipment') render(true); }, () => { });
   }
   if (db && CLOUD.dm) {
     CLOUD.loading = true; const tmr = setTimeout(() => { CLOUD.loading = false; if (S.step === 'review') render(true); }, 10000);
@@ -1494,6 +1532,7 @@ function vSide() {
   <div class="sb-ab">${AB.map(a => `<div><span>${a}</span><b>${sc.tot[a] ? sg(c.M[a]) : '—'}</b><small>${sc.tot[a] || ''}</small></div>`).join('')}</div>
   <div class="sb-st"><div><b>${c.C ? c.ac : '—'}</b><span>AC</span></div><div><b>${c.hp || '—'}</b><span>HP</span></div><div><b>${c.speed}</b><span>Speed</span></div><div><b>${sg(c.init)}</b><span>Init</span></div><div><b>+${c.PB}</b><span>Prof</span></div><div><b>${c.passive}</b><span>Passive</span></div></div>
   ${spReview() ? `<div class="sb-rev">Needs DM review: ${esc(spReview())} is adapted from older rules</div>` : ''}${S.bg === 'custom' || S.sp === 'custom' ? `<div class="sb-rev">Needs DM review: custom ${[S.sp === 'custom' && 'species', S.bg === 'custom' && 'background'].filter(Boolean).join(' & ')}</div>` : ''}
+  ${reqPending().length ? `<div class="sb-rev">Needs DM review: ${reqPending().length} item request${reqPending().length > 1 ? 's' : ''}</div>` : ''}
   ${c.cast ? `<div class="sb-cast">Spell DC <b>${c.cast.dc}</b> · Attack <b>${sg(c.cast.atk)}</b></div>` : ''}
   <p class="sb-save" id="savenote">${esc(saveNote())}</p>
   <div class="sb-sk">${c.skills.filter(s => s.prof).map(s => `<span>${s.n}${s.exp ? '★' : ''} ${sg(s.v)}</span>`).join('') || '<small>No skills yet</small>'}</div>${c.skills.some(s => s.jack) ? `<p class="sb-jack">Jack of All Trades: other skills get +${Math.floor(c.PB / 2)}</p>` : ''}`;
@@ -1541,7 +1580,7 @@ document.addEventListener('click', async ev => {
   if (a === 'rv-approve' || a === 'rv-changes') return reviewSet(t.dataset.id, a === 'rv-approve' ? 'approved' : 'changes');
   if (a === 'rv-toggle') { UI.open['rv-' + t.dataset.id] = !UI.open['rv-' + t.dataset.id]; render(true); return; }
   if (a === 'rv-del') { if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = 'Click again to remove'; return; } try { await CLOUD.db.doc('subs/' + t.dataset.id).delete(); } catch (e) { msg('Couldn\u2019t remove it.'); } return; }
-  if (a === 'rv-dl') { const s = CLOUD.subs.find(x => x.id === t.dataset.id); if (s) { let st; try { st = JSON.parse(s.state); } catch (e) { return; } const keep = S; S = merge(blank(), st); try { await download(true); } finally { S = keep; syncCustom(); } } return; }
+  if (a === 'rv-dl') { const s = CLOUD.subs.find(x => x.id === t.dataset.id); if (s) { let st; try { st = JSON.parse(s.state); } catch (e) { return; } const keep = S; S = merge(blank(), st); DEC_OVERRIDE = s.itemDecisions || {}; try { await download(true); } finally { DEC_OVERRIDE = null; S = keep; syncCustom(); } } return; }
   if (a === 'rv-json') { const s = CLOUD.subs.find(x => x.id === t.dataset.id); if (s) { let st; try { st = JSON.parse(s.state); } catch (e) { return; } await saveFile(((st.d && st.d.name) || 'character').replace(/[^\w-]+/g, '_') + '.json', JSON.stringify(st, null, 1), 'application/json'); } return; }
   if (a === 'dm-paste') { const ta = $('textarea[data-k="_paste"]'); if (ta && ta.value.trim()) dmAdd(ta.value.trim()); return; }
   if (a === 'slvl') UI.spellLvl = +t.dataset.v;
@@ -1550,6 +1589,9 @@ document.addEventListener('click', async ev => {
   if (a === 'roll-stats') { if (S.roll.sets.length && !t.dataset.sure) { t.dataset.sure = 1; t.textContent = 'Click again to reroll all six'; return; } S.roll = { sets: Array.from({ length: 6 }, rollSet), assign: {}, count: (S.roll.count || 0) + 1 }; }
   if (a === 'auto-assign') { const C = S.cls && R.CLASSES[S.cls]; const order = rankAbilities(C); const idx = S.roll.sets.map((s, i) => [setTotal(s), i]).sort((x, y) => y[0] - x[0]).map(x => x[1]); S.roll.assign = {}; order.forEach((ab, i) => S.roll.assign[ab] = idx[i]); }
   if (a === 'addtrait') S.csp.traits.push({ name: '', text: '' });
+  if (a === 'addreq') { S.equip.req = S.equip.req || []; S.equip.req.push({ id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind: 'weapon', wt: 'm', cat: 'S', name: '', desc: '', why: '', dmg: '', dt: '', props: '' }); }
+  if (a === 'rmreq') S.equip.req.splice(+t.dataset.i, 1);
+  if (a === 'rv-item') { const id = t.dataset.id, sub = CLOUD.subs.find(x => x.id === id); let st; try { st = JSON.parse(sub.state); } catch (e) { return; } const r = (st.equip && st.equip.req || []).find(x => x.id === t.dataset.item); if (!r) return; try { await CLOUD.db.doc('subs/' + id).update({ ['itemDecisions.' + r.id]: { s: t.dataset.v, sig: reqSig(r), at: new Date().toISOString() } }); } catch (e) { msg('Couldn\u2019t save that. Try again.'); } return; }
   if (a === 'rmtrait') S.csp.traits.splice(+t.dataset.i, 1);
   if (a === 'rmw') S.equip.weapons.splice(+t.dataset.i, 1);
   if (a === 'dl-html' || a === 'dl-json') return download(a === 'dl-html');
@@ -1681,6 +1723,10 @@ function cardsData(includeBook) {
       <p class="mas ${mastered ? 'on' : ''}"><b>Mastery: ${esc(w.m)}${mastered ? '' : ' (needs Weapon Mastery)'}.</b> ${esc(MASTERY_INFO[w.m] || '')}</p>${/Not proficient/.test(at.notes) ? '<p class="warnp">Not proficient: no Proficiency Bonus to hit.</p>' : ''}</div>
       <div class="cf"><span>${who}</span><span>${esc((at.notes.match(/\(\+\d+ raging\)/) || [''])[0])}</span></div></div>`);
   }
+  c.attacks.filter(at => at.req).forEach(at => { const r = reqList().find(x => x.id === at.req) || {}; cards.push(`<div class="card weapon"><div class="ch"><b>${esc(at.n)}</b><span>Custom ${r.cat === 'M' ? 'martial' : 'simple'} ${r.wt === 'r' ? 'ranged' : 'melee'} weapon</span></div>
+      <div class="ws"><div><i>To hit</i><strong>${esc(at.atk)}</strong></div><div><i>Damage</i><strong>${esc(at.dmg)}</strong></div></div>
+      <div class="cb f2">${r.props ? `<p><b>${esc(r.props)}.</b></p>` : ''}${r.desc ? `<p>${esc(r.desc)}</p>` : ''}${reqStatus(r) === 'approved' ? '' : '<p class="warnp">Requested: use only once your DM approves it.</p>'}</div>
+      <div class="cf"><span>${who}</span><span>${reqStatus(r) === 'approved' ? 'DM-approved' : 'Pending DM approval'}</span></div></div>`); });
   const sp0 = c.sp && c.sp.natural ? c.attacks.find(x => x.n === c.sp.natural.n) : null;
   if (sp0) cards.push(`<div class="card weapon"><div class="ch"><b>${esc(sp0.n)}</b><span>Natural weapon</span></div><div class="ws"><div><i>To hit</i><strong>${esc(sp0.atk)}</strong></div><div><i>Damage</i><strong>${esc(sp0.dmg)}</strong></div></div><div class="cb f2"><p>Counts as an Unarmed Strike you’re proficient with.</p></div><div class="cf"><span>${who}</span><span></span></div></div>`);
   return cards;

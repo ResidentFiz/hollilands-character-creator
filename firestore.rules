@@ -11,14 +11,15 @@ service cloud.firestore {
       allow read, write: if isDM();
       // Each player (anonymous sign-in, one per browser) can see only their own submission...
       allow read: if request.auth != null && request.auth.uid == id;
-      // ...and send or resend it, but cannot approve it or edit the DM's note.
+      // ...and send or resend it, but cannot approve it, its item requests, or edit the DM's note.
       allow create, update: if request.auth != null && request.auth.uid == id
-        && request.resource.data.keys().hasOnly(['by','name','player','summary','level','custom','state','submittedAt','status','dmNote','reviewedAt'])
+        && request.resource.data.keys().hasOnly(['by','name','player','summary','level','custom','state','submittedAt','status','dmNote','reviewedAt','itemDecisions'])
         && request.resource.data.status in ['submitted', 'resubmitted']
         && request.resource.data.state is string
         && request.resource.data.state.size() < 300000
         && request.resource.data.name is string && request.resource.data.name.size() < 200
-        && request.resource.data.dmNote == (resource == null ? '' : resource.data.dmNote);
+        && request.resource.data.dmNote == (resource == null ? '' : resource.data.dmNote)
+        && request.resource.data.get('itemDecisions', {}) == (resource == null ? {} : resource.data.get('itemDecisions', {}));
     }
     match /{document=**} { allow read, write: if false; }
   }
