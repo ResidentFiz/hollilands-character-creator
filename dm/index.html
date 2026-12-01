@@ -81,6 +81,7 @@ textarea{resize:vertical;line-height:1.45}
 .hprolls{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-bottom:10px}.hpr{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 10px;min-height:46px}.hpr span{font-size:13px;color:var(--mute)}.hpr b{font:800 20px Alegreya,serif;padding-right:10px}.hpr button{min-height:38px;border-radius:8px;border:1.5px solid var(--vio);background:var(--viobg);color:var(--vio);font-weight:700;padding:0 8px}
 .opts{display:flex;flex-direction:column;gap:2px}.opt{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:8px;align-items:start;border-bottom:1px solid var(--line);padding:4px 0}.opt .det{border:0}.opt .chk{width:100%}
 @media(max-width:600px){.rolls{grid-template-columns:repeat(3,minmax(0,1fr))}.opt{grid-template-columns:minmax(0,1fr)}}
+.tier .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));align-items:start}.plan{display:flex;flex-direction:column;gap:2px}.plan .chk{margin:0}.plan details{font-size:14px;padding:0 4px 4px}.plan summary{cursor:pointer;color:var(--vio);font-weight:700;font-size:13px;width:max-content}.plan details p{margin:4px 0 2px;color:var(--mute);line-height:1.35}
 .reqcard{border:1.5px solid var(--line);border-radius:12px;padding:6px 14px 4px;margin:10px 0;background:rgba(255,255,255,.02)}.req-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0}.req-h b{font:700 18px Alegreya,serif}
 .reqst{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--viobg);border:1px solid var(--vio)}.st-approved .reqst{border-color:var(--ok);color:var(--ok);background:var(--goodbg)}.st-denied .reqst{border-color:var(--red);color:var(--red);background:var(--warnbg)}.st-changed .reqst,.st-pending .reqst{border-color:var(--gold);color:light-dark(#7a5a0e,#d9ad3c);background:light-dark(#fbf3dc,#2e2814)}
 .rv-req{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:6px 0 10px}.rv-ri{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.rv-ri:first-of-type{border-top:0}.rv-ri p{margin:4px 0}.rv-ra button{min-height:38px;padding:6px 14px}.rv-ra button:disabled{opacity:.45}.dlall{min-height:34px!important;padding:4px 12px!important;margin-left:4px}.rv-ra{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -504,6 +505,63 @@ window.RULES = (() => {
   const ALIGN = ['Lawful Good', 'Neutral Good', 'Chaotic Good', 'Lawful Neutral', 'Neutral', 'Chaotic Neutral', 'Lawful Evil', 'Neutral Evil', 'Chaotic Evil', 'Unaligned'];
   return { HALF, THIRD, THIRD_PREP, PACT, AB, ABN, SKILLS, FULL, CLASSES, COMING, WEAPONS, ARMOR, TOOLS, LANGS, DRAGONS, SPECIES, POINT, ALIGN };
 })();
+
+/* Short plain-language summaries of the artificer plan items (paraphrased, not rules text). */
+window.PLAN_INFO = {
+ 'Alchemy Jug': 'A heavy ceramic jug. Once a day, name a liquid (water, wine, mayonnaise, acid, oil, honey and more) and pour out a set amount of it.',
+ 'Bag of Holding': 'A small sack that holds up to 500 lb in a pocket dimension while weighing only 5 lb. Retrieving an item takes a Utilize action. Tearing it or putting it in another extradimensional space is dangerous.',
+ 'Cap of Water Breathing': 'While wearing it underwater, speak its command word to surround your head with a bubble of air so you can breathe normally.',
+ 'Goggles of Night': 'Grant Darkvision out to 60 feet, or extend Darkvision you already have by 60 feet.',
+ 'Manifold Tool': 'Attunement. A handheld gadget that can turn into any set of Artisan’s Tools as a Bonus Action. You can use it as a spellcasting focus.',
+ 'Repeating Shot': 'Attunement. Infuses a ranged weapon (bow, crossbow, firearm and the like): +1 to attack and damage, and it makes its own magical ammunition, so it never needs reloading.',
+ 'Returning Weapon': 'A thrown weapon gets +1 to attack and damage rolls and flies back to your hand right after you make a ranged attack with it.',
+ 'Rope of Climbing': 'A 60-foot silk rope that moves on command: it can fasten itself to things, untie itself, knot itself for easier climbing, and slither where you tell it.',
+ 'Sending Stones': 'A matched pair of stones. Once a day, the holder of one can cast Sending to speak briefly with whoever holds the other, at any distance.',
+ 'Shield +1': 'A Shield that adds +1 to your AC on top of its normal +2.',
+ 'Wand of Magic Detection': 'Has charges. Spend one to cast Detect Magic. Regains charges at dawn.',
+ 'Wand of Secrets': 'Has charges. Spend one and the wand points you toward the nearest secret door or trap within 30 feet. Regains charges at dawn.',
+ 'Wand of the War Mage +1': 'Attunement (spellcaster). +1 to spell attack rolls, and your spell attacks ignore Half Cover.',
+ 'Weapon +1': 'Any weapon you choose gets +1 to attack and damage rolls.',
+ 'Wraps of Unarmed Power +1': 'Hand or foot wraps that give +1 to attack and damage rolls with Unarmed Strikes, which also count as magical.',
+ 'Armor +1': 'Any armor you choose gives +1 AC on top of its normal value.',
+ 'Boots of Elvenkind': 'Your footsteps make no sound, giving Advantage on Dexterity (Stealth) checks to move silently.',
+ 'Boots of the Winding Path': 'Attunement. As a Bonus Action, teleport up to 15 feet to a spot you were standing in earlier that turn.',
+ 'Cloak of Elvenkind': 'Attunement. With the hood up, Wisdom (Perception) checks to see you have Disadvantage and your Dexterity (Stealth) checks to hide have Advantage.',
+ 'Cloak of the Manta Ray': 'With the hood up, you can breathe underwater and gain a Swim Speed of 60 feet.',
+ 'Dazzling Weapon': 'Attunement. A +1 weapon that can flash with dazzling light, which may leave nearby foes Blinded for a moment.',
+ 'Eyes of Charming': 'Attunement. Crystal lenses with charges. Spend one to cast Charm Person (save DC 13) on a humanoid within 30 feet who can see you.',
+ 'Eyes of Minute Seeing': 'Lenses that let you see tiny details within 1 foot, giving Advantage on Intelligence (Investigation) checks that rely on close inspection.',
+ 'Gloves of Thievery': 'Invisible while worn. +5 to Dexterity (Sleight of Hand) checks and checks to pick locks.',
+ 'Helm of Awareness': 'You can’t be surprised, and you gain Advantage on Initiative rolls while wearing it.',
+ 'Lantern of Revealing': 'A hooded lantern whose light makes Invisible creatures and objects in its bright light visible.',
+ 'Mind Sharpener': 'Attunement (spellcaster). Has charges. When you fail a Constitution save to keep Concentration, spend a charge to succeed instead. Regains charges at dawn.',
+ 'Necklace of Adaptation': 'Attunement. You can breathe normally in any environment and have Advantage on saves against harmful gases and vapors (like Cloudkill or poisonous gas traps).',
+ 'Pipes of Haunting': 'Has charges. Play them to frighten creatures within 30 feet that hear you unless they pass a Wisdom save (DC 15) for 1 minute.',
+ 'Repulsion Shield': 'A +1 Shield with charges. When a creature hits you with a melee attack, spend a charge as a Reaction to shove it up to 15 feet away.',
+ 'Ring of Swimming': 'Grants a Swim Speed of 40 feet.',
+ 'Ring of Water Walking': 'Lets you stand on and walk across any liquid surface as if it were solid ground.',
+ 'Sentinel Shield': 'A Shield that grants Advantage on Initiative rolls and on Wisdom (Perception) checks.',
+ 'Spell-Refueling Ring': 'Attunement (spellcaster). Once per day, as a Bonus Action, regain one expended spell slot of level 3 or lower.',
+ 'Wand of Magic Missiles': 'Has charges. Spend charges to cast Magic Missile, spending more to cast it at a higher level. Regains charges at dawn.',
+ 'Wand of Web': 'Attunement (spellcaster). Has charges. Spend one to cast Web (save DC 15). Regains charges at dawn.',
+ 'Weapon of Warning': 'Attunement. You and allies within 30 feet can’t be surprised, you have Advantage on Initiative, and the weapon wakes you if danger approaches while you sleep.',
+ 'Armor of Resistance': 'Attunement. Armor that gives Resistance to one damage type, chosen when the item is made (for example Fire, Cold or Necrotic).',
+ 'Dagger of Venom': '+1 dagger. Once a day it can coat itself in poison for 1 minute: the next creatures it hits must make a Constitution save or take extra Poison damage and be Poisoned.',
+ 'Elven Chain': 'A Chain Shirt that gives +1 AC on top of its normal value. You count as trained in it even without armor training, and it’s light enough to wear under clothes.',
+ 'Ring of Feather Falling': 'Attunement. If you fall, you drift down slowly and take no falling damage.',
+ 'Ring of Jumping': 'Attunement. As a Bonus Action, cast Jump on yourself, tripling your jump distance for 1 minute.',
+ 'Ring of Mind Shielding': 'Attunement. Your thoughts can’t be read, magic can’t sense your emotions or tell whether you’re lying, and you can choose to be undetectable by divination.',
+ 'Shield +2': 'A Shield that adds +2 to your AC on top of its normal +2.',
+ 'Wand of the War Mage +2': 'Attunement (spellcaster). +2 to spell attack rolls, and your spell attacks ignore Half Cover.',
+ 'Weapon +2': 'Any weapon you choose gets +2 to attack and damage rolls.',
+ 'Wraps of Unarmed Power +2': 'Hand or foot wraps that give +2 to attack and damage rolls with Unarmed Strikes, which also count as magical.',
+ 'Armor +2': 'Any armor you choose gives +2 AC on top of its normal value.',
+ 'Arrow-Catching Shield': 'Attunement. +2 AC against ranged attacks on top of the Shield’s normal bonus. When a nearby ally is targeted by a ranged attack, you can use your Reaction to become the target instead.',
+ 'Flame Tongue': 'Attunement. As a Bonus Action, set the weapon ablaze: it sheds bright light and deals an extra 2d6 Fire damage on a hit until you douse it.',
+ 'Ring of Free Action': 'Attunement. Difficult Terrain doesn’t cost you extra movement, and magic can’t reduce your Speed or make you Paralyzed or Restrained.',
+ 'Ring of Protection': 'Attunement. +1 to AC and to all saving throws.',
+ 'Ring of the Ram': 'Attunement. Has charges. Spend charges to hurl a spectral ram’s head at a creature or object: extra Force damage per charge, and it can push the target away. Regains charges at dawn.'
+};
 </script>
 <script>{
 const R = window.RULES;
@@ -965,7 +1023,7 @@ function vClass() {
   if (C.toolPick) out += field(C.toolLabel, sel('opts.tool', S.opts.tool, C.toolPick.flatMap(k => R.TOOLS[k]).filter(t => !(C.tools || '').includes(t))));
   if (S.cls === 'artificer' && L >= 2) {
     const n = C.plans(L), tiers = Object.keys(C.planList).map(Number).filter(t => t <= L);
-    out += field(`Magic item plans <b>${S.opts.plans.length}/${n}</b>`, tiers.map(t => `<div class="tier"><small>Artificer level ${t}+</small><div class="checks">${C.planList[t].map(p => { const on = S.opts.plans.includes(p), dis = !on && S.opts.plans.length >= n; return `<label class="chk ${on ? 'on' : ''} ${dis ? 'dis' : ''}"><input type="checkbox" data-act="pickarr" data-k="opts.plans" data-v="${esc(p)}" data-n="${n}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}>${esc(p)}</label>`; }).join('')}</div></div>`).join(''), '(A) = needs attunement. You create up to ' + C.items(L) + ' items after each Long Rest.');
+    out += field(`Magic item plans <b>${S.opts.plans.length}/${n}</b>`, tiers.map(t => `<div class="tier"><small>Artificer level ${t}+</small><div class="checks">${C.planList[t].map(p => { const on = S.opts.plans.includes(p), dis = !on && S.opts.plans.length >= n, info = (window.PLAN_INFO || {})[p.replace(/ \(A\)$/, '')]; return `<div class="plan"><label class="chk ${on ? 'on' : ''} ${dis ? 'dis' : ''}"><input type="checkbox" data-act="pickarr" data-k="opts.plans" data-v="${esc(p)}" data-n="${n}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}>${esc(p)}</label>${info ? `<details data-det="plan-${esc(p)}" ${UI.open['plan-' + p] ? 'open' : ''}><summary>Read</summary><p>${esc(info)}</p></details>` : ''}</div>`; }).join('')}</div></div>`).join(''), 'Tap <b>Read</b> for a short summary of each item; ask your DM for the full text. (A) = needs attunement. You create up to ' + C.items(L) + ' items after each Long Rest.');
     out += field('Other plans', txt('opts.plansOther', L >= 14 ? 'e.g. a Common, Uncommon or Rare wondrous item by name' : L >= 10 ? 'e.g. a Common item or Uncommon wondrous item by name' : 'e.g. a Common magic item by name'), 'The tables also allow any Common item (and Uncommon/Rare wondrous items at higher levels). Each counts as one plan.');
   }
   if (S.cls === 'druid') {
@@ -1314,6 +1372,7 @@ function sheetHTML() {
    ${c.sp ? `<h4>${c.sp.name} traits</h4>${D.species[S.sp].traits.map(t => `<p><b>${esc(t.name)}.</b> ${esc(t.text.replace(/\n/g, ' '))}</p>`).join('')}` : ''}
    ${c.feats.map(({ name }) => D.feats[name] ? `<h4>${esc(name)}</h4>${fmt(D.feats[name].text)}` : '').join('')}
    ${S.cls === 'warlock' ? S.opts.invoc.map(n => { const o = D.invocations.find(x => x.n === n); return o ? `<h4>${esc(n)} <small>Invocation</small></h4>${fmt(o.text)}` : ''; }).join('') : ''}
+   ${S.cls === 'artificer' && S.opts.plans.length ? `<h4>Magic item plans <small>Replicate Magic Item</small></h4>${S.opts.plans.map(p => `<p><b>${esc(p)}.</b> ${esc((window.PLAN_INFO || {})[p.replace(/ \(A\)$/, '')] || '')}</p>`).join('')}` : ''}
    ${S.cls === 'sorcerer' ? S.opts.meta.map(n => { const o = D.metamagic.find(x => x.n === n); return o ? `<h4>${esc(n)} <small>${esc(o.cost)}</small></h4>${fmt(o.text)}` : ''; }).join('') : ''}
    ${rollRecord()}
   </section></div>`;
