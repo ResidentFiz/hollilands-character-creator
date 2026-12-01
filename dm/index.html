@@ -82,7 +82,7 @@ textarea{resize:vertical;line-height:1.45}
 .opts{display:flex;flex-direction:column;gap:2px}.opt{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:8px;align-items:start;border-bottom:1px solid var(--line);padding:4px 0}.opt .det{border:0}.opt .chk{width:100%}
 @media(max-width:600px){.rolls{grid-template-columns:repeat(3,minmax(0,1fr))}.opt{grid-template-columns:minmax(0,1fr)}}
 .tier .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));align-items:start}.plan{display:flex;flex-direction:column;gap:2px}.plan .chk{margin:0}.plan details{font-size:14px;padding:0 4px 4px}.plan summary{cursor:pointer;color:var(--vio);font-weight:700;font-size:13px;width:max-content}.plan details p{margin:4px 0 2px;color:var(--mute);line-height:1.35}
-.act{white-space:nowrap;--icon-cut:var(--panel)}.act svg{width:1.3em;height:1.3em;vertical-align:-.3em;margin-right:.12em;flex:none}.act-a{color:light-dark(#b01f2e,#f07a86)}.act-b{color:light-dark(#1e6a49,#6fcf9b)}.act-r{color:light-dark(#9a6500,#e6b450)}summary .act,.chk .act,button .act{--icon-cut:var(--panel)}
+.act{white-space:nowrap;--icon-cut:var(--panel)}.act svg{width:1.25em;height:1.25em;vertical-align:-.28em;margin-right:.15em;flex:none}.act-a{color:light-dark(#b01f2e,#ec6b78)}.act-b{color:light-dark(#1e6a49,#52b07e)}.act-r{color:light-dark(#9a6500,#d9a23a)}summary .act,.chk .act,button .act{--icon-cut:var(--panel)}
 .pgrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}
 .det.mini{margin:6px 0 10px;border:0;background:none;padding:0}.det.mini>summary{font-size:14px;font-weight:700;color:var(--vio);cursor:pointer;padding:2px 0}.det.mini .det-b{padding:6px 2px 2px;font-size:15px}
 .wrow{flex-wrap:wrap}.wrow .wdet{flex-basis:100%;margin:2px 0 0}.winfo{margin:4px 0}.props{margin:4px 0 6px 18px;padding:0}.props li{margin:2px 0}.okc{color:var(--ok);font-weight:700}.badc{color:var(--red);font-weight:700}
@@ -1035,13 +1035,14 @@ function fmt(t) {
   }
   flush(); return out;
 }
-// 24x24 icons: ring + fist; variants add a plus (bonus) or a swipe arrow (reaction)
-const FIST = (tf) => `<g transform="${tf}"><rect x="7.2" y="7.6" width="2.15" height="4.6" rx="1.07"/><rect x="9.6" y="7.1" width="2.15" height="5" rx="1.07"/><rect x="12" y="7.3" width="2.15" height="4.9" rx="1.07"/><rect x="14.4" y="8" width="2.15" height="4.3" rx="1.07"/><path d="M7.2 11.4h9.35v2.9c0 2.2-1.6 3.7-3.7 3.7h-1.9c-2.2 0-3.75-1.6-3.75-3.7z"/><path d="M5.6 11.6c0-.8.6-1.3 1.4-1.3h3.9c.8 0 1.3.6 1.3 1.3s-.6 1.3-1.3 1.3H8.6v1.5" fill="none" stroke-width="1" style="stroke:var(--icon-cut,#fff)"/><rect x="5.6" y="10.4" width="6.5" height="2.3" rx="1.15" style="stroke:var(--icon-cut,#fff)" stroke-width=".9"/></g>`;
-const RING = `<circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1.8"/>`;
+// Punch icon supplied by Alex (game-icons.net style), on a colored disc; plus = bonus, swipe arrow = reaction
+const PUNCH_D = 'M198.844 64.75c-.985 0-1.974.03-2.97.094-15.915 1.015-32.046 11.534-37.78 26.937-34.072 91.532-51.085 128.865-61.5 222.876 14.633 13.49 31.63 26.45 50.25 38.125l66.406-196.467 17.688 5.968L163.28 362.5c19.51 10.877 40.43 20.234 62 27.28l75.407-201.53 17.5 6.53-74.937 200.282c19.454 5.096 39.205 8.2 58.78 8.875L381.345 225.5l17.094 7.594-75.875 170.656c21.82-1.237 43.205-5.768 63.437-14.28 43.317-53.844 72.633-109.784 84.5-172.69 5.092-26.992-14.762-53.124-54.22-54.81l-6.155-.282-2.188-5.75c-8.45-22.388-19.75-30.093-31.5-32.47-11.75-2.376-25.267 1.535-35.468 7.376l-13.064 7.47-.906-15c-.99-16.396-10.343-29.597-24.313-35.626-13.97-6.03-33.064-5.232-54.812 9.906l-10.438 7.25-3.812-12.125c-6.517-20.766-20.007-27.985-34.78-27.97zM103.28 188.344C71.143 233.448 47.728 299.56 51.407 359.656c27.54 21.84 54.61 33.693 80.063 35.438 14.155.97 27.94-1.085 41.405-6.438-35.445-17.235-67.36-39.533-92.594-63.53l-3.343-3.157.5-4.595c5.794-54.638 13.946-91.5 25.844-129.03z';
+const PUNCH = (tf) => `<path d="${PUNCH_D}" fill="#fff" transform="${tf}"/>`;
+const DISC = `<circle cx="256" cy="256" r="256" fill="currentColor"/>`;
 const ICONS = {
-  a: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${RING}${FIST('translate(0,-.3)')}</svg>`,
-  b: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${RING}${FIST('translate(-0.6,2.6) scale(.84)')}<path d="M17.9 4.6v4.2M15.8 6.7h4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
-  r: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${RING}${FIST('translate(1.3,2) scale(.86)')}<path d="M4.6 10.2c1.4-3.6 5.2-5.6 9.1-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12.4 3.6l2.6 2.1-2.3 2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  a: `<svg viewBox="0 0 512 512" aria-hidden="true">${DISC}${PUNCH('translate(76.8,76.8) scale(.7)')}</svg>`,
+  b: `<svg viewBox="0 0 512 512" aria-hidden="true">${DISC}${PUNCH('translate(118,128) scale(.6)')}<path d="M150 70v120M90 130h120" stroke="#fff" stroke-width="44" stroke-linecap="round"/></svg>`,
+  r: `<svg viewBox="0 0 512 512" aria-hidden="true">${DISC}${PUNCH('translate(118,140) scale(.6)')}<path d="M92 236C112 140 196 82 296 92" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round"/><path d="M262 40l64 52-58 58" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
 const ACT_KIND = { 'Action': 'a', 'Actions': 'a', 'Bonus Action': 'b', 'Bonus Actions': 'b', 'Reaction': 'r', 'Reactions': 'r' };
 function actIcons(html) {
