@@ -1626,7 +1626,7 @@ function vSheet() {
   const st = stepStatus(), miss = STEPS.filter(([k]) => k !== 'sheet' && !st[k]).map(([, l]) => l);
   return `<h2>Character sheet</h2>
   ${miss.length ? `<p class="warn">Still to finish: ${miss.join(', ')}. The sheet fills in as you go.</p>` : `<p class="good">All steps complete. ${esc(S.d.name)} is ready for the table.</p>`}
-  <div class="actions"><button class="primary" data-act="dl-html">Download printable sheet</button><button class="primary" data-act="dl-cards">Download spell & weapon cards</button><button data-act="dl-json">Download character file</button><button data-act="copy-json">Copy character file</button><label class="filebtn">Import character file<input type="file" accept=".json,application/json" data-act="import"></label><button class="danger" data-act="reset">Start over</button></div>
+  <div class="actions"><button class="primary" data-act="dl-html">Download printable sheet</button><button class="primary" data-act="dl-cards">Download cards (spells, weapons, items, beasts)</button><button data-act="dl-json">Download character file</button><button data-act="copy-json">Copy character file</button><label class="filebtn">Import character file<input type="file" accept=".json,application/json" data-act="import"></label><button class="danger" data-act="reset">Start over</button></div>
   ${derive().cast && derive().cast.book ? `<label class="chk ${UI.cardsBook ? 'on' : ''}"><input type="checkbox" data-act="cardsbook" ${UI.cardsBook ? 'checked' : ''}>Include spellbook spells that aren\u2019t prepared on the cards</label>` : ''}
   <p class="hint">Cards are 3 × 5 inches, four to a landscape page, with dashed lines to cut along.</p>
   <p class="hint" id="msg" role="status"></p>
@@ -1961,6 +1961,21 @@ function cardsData(includeBook) {
       <div class="ws"><div><i>To hit</i><strong>${esc(at.atk)}</strong></div><div><i>Damage</i><strong>${esc(at.dmg)}</strong></div></div>
       <div class="cb f2">${r.props ? `<p><b>${esc(r.props)}.</b></p>` : ''}${r.desc ? `<p>${esc(r.desc)}</p>` : ''}${reqStatus(r) === 'approved' ? '' : '<p class="warnp">Requested: use only once your DM approves it.</p>'}</div>
       <div class="cf"><span>${who}</span><span>${reqStatus(r) === 'approved' ? 'DM-approved' : 'Pending DM approval'}</span></div></div>`); });
+  // Magic item cards: artificer plans + non-weapon item requests
+  if (S.cls === 'artificer') (S.opts.plans || []).forEach(p => { const nm = p.replace(/ \(A\)$/, ''), att = / \(A\)$/.test(p); cards.push(`<div class="card item"><div class="ch"><b>${esc(nm)}</b><span>Magic item${att ? ' · Requires attunement' : ''}</span></div>
+      <div class="cb ${cardSize(((window.PLAN_INFO || {})[nm] || '').length * 3)}"><p>${esc((window.PLAN_INFO || {})[nm] || '')}</p></div><p class="cnote">Short summary. Ask your DM for the full item text.</p>
+      <div class="cf"><span>${who}</span><span>Replicate Magic Item plan</span></div></div>`); });
+  reqList().filter(r => r.kind !== 'weapon' && reqStatus(r) !== 'denied').forEach(r => cards.push(`<div class="card item"><div class="ch"><b>${esc(r.name || 'Requested item')}</b><span>${esc((REQ_KINDS.find(k => k[0] === r.kind) || [, 'Item'])[1])}</span></div>
+      <div class="cb ${cardSize(((r.desc || '') + (r.why || '')).length * 2.5)}">${r.desc ? `<p>${esc(r.desc)}</p>` : ''}${r.why ? `<p><i>${esc(r.why)}</i></p>` : ''}${reqStatus(r) === 'approved' ? '' : '<p class="warnp">Requested: use only once your DM approves it.</p>'}</div>
+      <div class="cf"><span>${who}</span><span>${reqStatus(r) === 'approved' ? 'DM-approved' : 'Pending DM approval'}</span></div></div>`));
+  // Wild Shape beast cards
+  if (S.cls === 'druid' && S.level >= 2) { const L = S.level, uses = L >= 17 ? 4 : L >= 6 ? 3 : 2, hrs = Math.floor(L / 2);
+    (S.opts.wild || []).forEach(n => { const b = (window.BEASTS || []).find(x => x.n === n); if (!b) return;
+      cards.push(`<div class="card beast"><div class="ch"><b>${esc(b.n)}</b><span>${esc(b.size)} beast · CR ${CRTXT(b.cr)}</span></div>
+      <div class="ws"><div><i>Speed</i><strong class="sm">${esc(b.sp)}</strong></div><div><i>Temp HP</i><strong>${L}</strong></div></div>
+      <div class="cb f2"><p>${esc(b.note)}</p><p class="rules"><b>Wild Shape.</b> Shift as a Bonus Action, ${uses} times per Long Rest (regain one on a Short Rest). Lasts up to ${hrs} hour${hrs === 1 ? '' : 's'}. You keep your own Hit Points and gain ${L} Temporary Hit Points. Use the beast’s AC, speeds, Str/Dex/Con and attacks; you can’t cast spells, but you can keep Concentration. Revert as a Bonus Action.</p></div>
+      <p class="cnote">Ask your DM for the beast’s full stat block (AC and attacks).</p>
+      <div class="cf"><span>${who}</span><span>Wild Shape form</span></div></div>`); }); }
   const sp0 = c.sp && c.sp.natural ? c.attacks.find(x => x.n === c.sp.natural.n) : null;
   if (sp0) cards.push(`<div class="card weapon"><div class="ch"><b>${esc(sp0.n)}</b><span>Natural weapon</span></div><div class="ws"><div><i>To hit</i><strong>${esc(sp0.atk)}</strong></div><div><i>Damage</i><strong>${esc(sp0.dmg)}</strong></div></div><div class="cb f2"><p>Counts as an Unarmed Strike you’re proficient with.</p></div><div class="cf"><span>${who}</span><span></span></div></div>`);
   return cards;
@@ -1968,8 +1983,8 @@ function cardsData(includeBook) {
 const CARD_CSS = `.act{white-space:nowrap;--icon-cut:#fff}.act b,.act i{all:unset}.act b{font-weight:700}.act i{font-style:italic}.act svg{display:inline}.act svg{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.1em}.act-a{color:#d0021b}.act-b{color:#1e6a49}.act-r{color:#a87414}.act-r svg{color:#d39a2e}@page{size:11in 8.5in;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:'Alegreya Sans',sans-serif;color:#1d1f24;background:#fff}
 .page{width:11in;height:8.5in;display:grid;grid-template-columns:5in 5in;grid-template-rows:3in 3in;gap:.2in;place-content:center;break-after:page;page-break-after:always;overflow:hidden;position:relative}
 .page:last-child{break-after:auto;page-break-after:auto}
-.card{width:5in;height:3in;border:.07in solid #1f4a37;border-radius:0;padding:.1in .14in;display:flex;flex-direction:column;overflow:hidden;background:#fff}
-.card.weapon{border-color:#b01f2e}
+.card{width:5in;height:3in;border:.14in solid #1f4a37;border-radius:0;padding:.1in .14in;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+.card.weapon{border-color:#b01f2e}.card.item{border-color:#a8781c}.card.item .cb{margin-top:6px;font-size:10pt;line-height:1.35}.card.item .ch b{color:#7a5410}.card.beast{border-color:#6b4a2b}.card.beast .ch b{color:#5a3c1f}.cnote{font-size:6.5pt;color:#666;margin:2px 0 0}.ws strong.sm{font-size:9pt}.rules{font-size:7pt;color:#333;border-top:1px solid #ddd;padding-top:3px}
 .ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1.5px solid #1f4a37;padding-bottom:2px}.weapon .ch{border-color:#b01f2e}
 .ch b{font:700 15pt/1.05 Alegreya,serif}.ch b small{font:400 8pt 'Alegreya Sans'}.ch span{font-size:8pt;color:#555;text-align:right;white-space:nowrap}
 .cs4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0 3px}.cs4 div{font-size:7.5pt;line-height:1.15;background:#eef3f0;padding:2px 4px}.cs4 .act i{all:unset;font-style:italic}.cs4 > div > i{display:block;font-style:normal;font-size:6pt;text-transform:uppercase;letter-spacing:.05em;color:#1f4a37;font-weight:700}
