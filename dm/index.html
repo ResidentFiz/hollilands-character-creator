@@ -82,6 +82,12 @@ textarea{resize:vertical;line-height:1.45}
 .opts{display:flex;flex-direction:column;gap:2px}.opt{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:8px;align-items:start;border-bottom:1px solid var(--line);padding:4px 0}.opt .det{border:0}.opt .chk{width:100%}
 @media(max-width:600px){.rolls{grid-template-columns:repeat(3,minmax(0,1fr))}.opt{grid-template-columns:minmax(0,1fr)}}
 .tier .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));align-items:start}.plan{display:flex;flex-direction:column;gap:2px}.plan .chk{margin:0}.plan details{font-size:14px;padding:0 4px 4px}.plan summary{cursor:pointer;color:var(--vio);font-weight:700;font-size:13px;width:max-content}.plan details p{margin:4px 0 2px;color:var(--mute);line-height:1.35}
+.act{white-space:nowrap;--icon-cut:var(--panel)}.act svg{width:1.3em;height:1.3em;vertical-align:-.3em;margin-right:.12em;flex:none}.act-a{color:light-dark(#b01f2e,#f07a86)}.act-b{color:light-dark(#1e6a49,#6fcf9b)}.act-r{color:light-dark(#9a6500,#e6b450)}summary .act,.chk .act,button .act{--icon-cut:var(--panel)}
+.pgrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}
+.det.mini{margin:6px 0 10px;border:0;background:none;padding:0}.det.mini>summary{font-size:14px;font-weight:700;color:var(--vio);cursor:pointer;padding:2px 0}.det.mini .det-b{padding:6px 2px 2px;font-size:15px}
+.wrow{flex-wrap:wrap}.wrow .wdet{flex-basis:100%;margin:2px 0 0}.winfo{margin:4px 0}.props{margin:4px 0 6px 18px;padding:0}.props li{margin:2px 0}.okc{color:var(--ok);font-weight:700}.badc{color:var(--red);font-weight:700}
+.tblwrap{overflow-x:auto}.rtbl{border-collapse:collapse;width:100%;font-size:14px}.rtbl th,.rtbl td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}.rtbl th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.rtbl tr.grp td{font-weight:700;background:var(--viobg)}.rtbl tr.np{opacity:.5}
+.toolnote{margin:-4px 0 6px;font-size:15px;color:var(--mute)}.toolnote b{color:var(--ink)}.tooldl{margin:0;display:grid;grid-template-columns:minmax(140px,auto) 1fr;gap:4px 14px}.tooldl dt{font-weight:700}.tooldl dd{margin:0;color:var(--mute)}@media(max-width:640px){.tooldl{grid-template-columns:1fr}.tooldl dd{margin-bottom:6px}}
 .reqcard{border:1.5px solid var(--line);border-radius:12px;padding:6px 14px 4px;margin:10px 0;background:rgba(255,255,255,.02)}.req-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0}.req-h b{font:700 18px Alegreya,serif}
 .reqst{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--viobg);border:1px solid var(--vio)}.st-approved .reqst{border-color:var(--ok);color:var(--ok);background:var(--goodbg)}.st-denied .reqst{border-color:var(--red);color:var(--red);background:var(--warnbg)}.st-changed .reqst,.st-pending .reqst{border-color:var(--gold);color:light-dark(#7a5a0e,#d9ad3c);background:light-dark(#fbf3dc,#2e2814)}
 .rv-req{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:6px 0 10px}.rv-ri{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.rv-ri:first-of-type{border-top:0}.rv-ri p{margin:4px 0}.rv-ra button{min-height:38px;padding:6px 14px}.rv-ra button:disabled{opacity:.45}.dlall{min-height:34px!important;padding:4px 12px!important;margin-left:4px}.rv-ra{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -153,6 +159,8 @@ body.wide .wrap{grid-template-columns:200px minmax(0,1fr)}body.wide #side{displa
 :root[data-theme=dark] .top .scene path:first-child{fill:#0d1613}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top .scene path:first-child{fill:#0d1613}}
 </style>
 <style id="sheet-css">
+.cs .act{white-space:nowrap;--icon-cut:#fff}.cs .act svg{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.08em}.cs .act-a{color:#b01f2e}.cs .act-b{color:#1e6a49}.cs .act-r{color:#9a6500}
+
 .cs{container:cs/inline-size;--k:#1d1f24;--g:#6b6f78;--l:#c9cfc9;--h:#1f4a37;color:var(--k);font-family:'Alegreya Sans',sans-serif;margin-top:18px;display:flex;flex-direction:column;gap:18px}
 .cs-page{background:#fff;color:#1d1f24;border:1px solid var(--l);border-radius:10px;padding:16px;font-size:13px;line-height:1.35}
 .cs .cs-v{font:700 16px Alegreya,serif;min-height:20px}.cs .cs-v.big{font-size:24px}.cs .cs-l{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--g);border-top:1px solid var(--l);padding-top:2px}
@@ -562,6 +570,107 @@ window.PLAN_INFO = {
  'Ring of Protection': 'Attunement. +1 to AC and to all saving throws.',
  'Ring of the Ram': 'Attunement. Has charges. Spend charges to hurl a spectral ram’s head at a creature or object: extra Force damage per charge, and it can push the target away. Regains charges at dawn.'
 };
+
+/* Plain-language notes on what each tool is for (ability used in parentheses). */
+window.TOOL_INFO = {
+ "Alchemist's Supplies": 'Brew and identify chemicals: acid, alchemist’s fire, smoke, simple potions. Helps spot what a strange substance is. (Int)',
+ "Brewer's Supplies": 'Brew ale and other drinks, and tell whether a drink is poisoned or tampered with. Handy for purifying water. (Int)',
+ "Calligrapher's Supplies": 'Beautiful writing, invitations and scrolls; also helps spot forged handwriting and decode ciphers in letters. (Dex)',
+ "Carpenter's Tools": 'Build or repair wooden things: doors, barricades, ladders, simple shelters; find weak spots in wooden structures. (Str)',
+ "Cartographer's Tools": 'Draw accurate maps of places you explore, and read old or unusual maps. Great for navigating dungeons. (Wis)',
+ "Cobbler's Tools": 'Make and mend shoes and boots, including hidden compartments in heels. (Dex)',
+ "Cook's Utensils": 'Cook good meals on the road. In 2024 a cook can help the party recover more during rests (with the Chef feat). (Wis)',
+ "Glassblower's Tools": 'Shape glass: vials, lenses, bottles. Helps judge the value and origin of glass items. (Int)',
+ "Jeweler's Tools": 'Cut and set gems, appraise jewelry, and spot fake gemstones. (Int)',
+ "Leatherworker's Tools": 'Make and repair leather goods like armor, belts, saddles and pouches. (Dex)',
+ "Mason's Tools": 'Work stone: build walls, repair stonework, find secret doors or weak points in stone. (Str)',
+ "Painter's Supplies": 'Paint portraits and signs, forge artwork, and draw an accurate picture of something you saw. (Wis)',
+ "Potter's Tools": 'Make clay pots and jars, and learn about a culture from its pottery. (Int)',
+ "Smith's Tools": 'Repair and forge metal: weapons, armor, chains, locks; pry or break metal objects more easily. (Str)',
+ "Tinker's Tools": 'Repair small gadgets and clockwork, and build simple devices. Key tools for many artificers. (Dex)',
+ "Weaver's Tools": 'Make and repair cloth, rope, nets and clothes, including disguise outfits. (Dex)',
+ "Woodcarver's Tools": 'Carve wood: arrows, bows, figurines, wooden parts and simple traps. (Dex)',
+ 'Bagpipes': 'Musical instrument (loud!). Perform to earn coin, entertain or rally. Bards can use it as a spellcasting focus. (Cha)',
+ 'Drum': 'Musical instrument. Perform, keep a march rhythm, or signal over distance. Bards can use it as a focus. (Cha)',
+ 'Dulcimer': 'Stringed instrument played with small hammers. Perform for coin or crowds. Bards can use it as a focus. (Cha)',
+ 'Flute': 'Wind instrument. Perform, charm a crowd, play quiet tunes. Bards can use it as a focus. (Cha)',
+ 'Horn': 'Brass instrument. Perform or sound signals and alarms. Bards can use it as a focus. (Cha)',
+ 'Lute': 'Classic bard instrument. Perform for coin and crowds. Bards can use it as a focus. (Cha)',
+ 'Lyre': 'Small harp. Perform for coin and crowds. Bards can use it as a focus. (Cha)',
+ 'Pan Flute': 'Set of reed pipes. Perform, often in rustic or fey styles. Bards can use it as a focus. (Cha)',
+ 'Shawm': 'Loud reed instrument used at festivals. Perform for crowds. Bards can use it as a focus. (Cha)',
+ 'Viol': 'Bowed string instrument. Perform for refined audiences. Bards can use it as a focus. (Cha)',
+ 'Dice Set': 'Play and win dice games, and spot loaded dice or cheating. (Wis)',
+ 'Dragonchess Set': 'A strategy board game. Win matches and read an opponent’s thinking. (Wis)',
+ 'Playing Cards Set': 'Play card games, do card tricks, and catch cheats. (Wis)',
+ 'Three-Dragon Ante Set': 'A popular betting card game in taverns. Win games and read bluffs. (Wis)',
+ 'Disguise Kit': 'Makeup, wigs and props to change how you look and pass as someone else. (Cha)',
+ 'Forgery Kit': 'Fake documents, seals and signatures convincingly. (Dex)',
+ 'Herbalism Kit': 'Identify plants and make Potions of Healing and antitoxins. Lets you craft healing potions during downtime. (Int)',
+ "Navigator's Tools": 'Plot a course, find your position by the stars, and avoid getting lost, especially at sea. (Wis)',
+ "Poisoner's Kit": 'Make and handle poisons safely, and identify poisons. (Int)',
+ "Thieves' Tools": 'Pick locks and disarm traps. One of the most useful tools for a rogue. (Dex)'
+};
+
+/* Common Wild Shape beasts. cr, size, speeds, and a plain-language note on what each is good at. Summaries only. */
+window.BEASTS = [
+ ['Badger',0,'Tiny','20 ft, burrow 5 ft','Darkvision; keen smell. Digs through loose earth.'],
+ ['Bat',0,'Tiny','5 ft, fly 30 ft','Blindsight; finds its way in total darkness. Tiny scout.'],
+ ['Cat',0,'Tiny','40 ft, climb 40 ft','Keen smell; quiet and easy to overlook. Great for sneaking into places.'],
+ ['Crab',0,'Tiny','20 ft, swim 20 ft','Breathes air and water; blindsight at short range; hard shell.'],
+ ['Deer',0,'Medium','50 ft','Fast and agile; good for running away or covering ground.'],
+ ['Frog',0,'Tiny','20 ft, swim 20 ft','Breathes air and water; long standing jumps. Easy to hide.'],
+ ['Goat',0,'Medium','40 ft, climb 30 ft','Sure-footed on cliffs and rocky slopes; can ram.'],
+ ['Hawk',0,'Tiny','10 ft, fly 60 ft','Keen sight; fast flyer for aerial scouting.'],
+ ['Lizard',0,'Tiny','20 ft, climb 20 ft','Darkvision; climbs walls; tiny and easy to hide.'],
+ ['Octopus',0,'Small','5 ft, swim 30 ft','Breathes water; changes color to hide; squirts ink to escape.'],
+ ['Owl',0,'Tiny','5 ft, fly 60 ft','Darkvision; keen hearing and sight; flies past enemies without being attacked.'],
+ ['Rat',0,'Tiny','20 ft, climb 20 ft','Darkvision; keen smell. Squeezes through tiny gaps. Classic spy form.'],
+ ['Raven',0,'Tiny','10 ft, fly 50 ft','Mimics simple sounds and voices; good messenger and scout.'],
+ ['Spider',0,'Tiny','20 ft, climb 20 ft','Darkvision; walks on walls and ceilings; senses vibrations in webs.'],
+ ['Camel',0.125,'Large','50 ft','Carries heavy loads; handles desert travel well.'],
+ ['Flying Snake',0.125,'Tiny','30 ft, fly 60 ft, swim 30 ft','Blindsight; flies past enemies safely; venomous bite.'],
+ ['Giant Crab',0.125,'Medium','30 ft, swim 30 ft','Breathes air and water; claws grab and hold targets.'],
+ ['Giant Rat',0.125,'Small','30 ft','Darkvision; Pack Tactics (Advantage when an ally is next to the target).'],
+ ['Giant Weasel',0.125,'Medium','40 ft','Darkvision; keen hearing and smell. Quick tracker.'],
+ ['Mastiff',0.125,'Medium','40 ft','Keen hearing and smell; bite can knock targets Prone. Loyal guard dog.'],
+ ['Mule',0.125,'Medium','40 ft','Beast of burden: carries a lot and is sure-footed.'],
+ ['Poisonous Snake',0.125,'Tiny','30 ft, swim 30 ft','Blindsight; venomous bite.'],
+ ['Boar',0.25,'Medium','40 ft','Charges for extra damage and keeps fighting after a heavy hit.'],
+ ['Constrictor Snake',0.25,'Large','30 ft, swim 30 ft','Blindsight; squeezes a target to grab and restrain it.'],
+ ['Draft Horse',0.25,'Large','40 ft','Strong hauler; can pull carts and carry riders.'],
+ ['Elk',0.25,'Large','50 ft','Charges for extra damage; fast runner.'],
+ ['Giant Badger',0.25,'Medium','30 ft, burrow 10 ft','Darkvision; keen smell; tunnels through earth. Tough brawler.'],
+ ['Giant Bat',0.25,'Large','10 ft, fly 60 ft','Blindsight; big enough to fight while flying.'],
+ ['Giant Centipede',0.25,'Small','30 ft, climb 30 ft','Blindsight; poisonous bite that can leave targets Poisoned.'],
+ ['Giant Frog',0.25,'Medium','30 ft, swim 30 ft','Darkvision; long jumps; grabs and can swallow small creatures.'],
+ ['Giant Lizard',0.25,'Large','30 ft, climb 30 ft','Darkvision; big climber you can ride along walls.'],
+ ['Giant Owl',0.25,'Large','5 ft, fly 60 ft','Darkvision; keen hearing and sight; flies past enemies safely.'],
+ ['Giant Poisonous Snake',0.25,'Medium','30 ft, swim 30 ft','Blindsight; strong venomous bite.'],
+ ['Giant Wolf Spider',0.25,'Medium','40 ft, climb 40 ft','Walks on walls and ceilings; senses webs; venomous bite.'],
+ ['Panther',0.25,'Medium','50 ft, climb 40 ft','Pounce can knock targets Prone; stealthy hunter.'],
+ ['Pteranodon',0.25,'Medium','10 ft, fly 60 ft','Flies past enemies without being attacked.'],
+ ['Riding Horse',0.25,'Large','60 ft','Very fast overland travel; can carry an ally.'],
+ ['Wolf',0.25,'Medium','40 ft','Pack Tactics; keen hearing and smell; bite can knock Prone. A classic pick.'],
+ ['Ape',0.5,'Medium','30 ft, climb 30 ft','Two fist attacks; throws rocks; strong climber.'],
+ ['Black Bear',0.5,'Medium','40 ft, climb 30 ft','Keen smell; claws and bite. Solid all-rounder.'],
+ ['Crocodile',0.5,'Large','20 ft, swim 30 ft','Holds its breath a long time; bite grabs and holds targets.'],
+ ['Giant Goat',0.5,'Large','40 ft, climb 30 ft','Sure-footed; charging ram can knock targets Prone.'],
+ ['Giant Sea Horse',0.5,'Large','swim 40 ft','Breathes water; charges underwater. Good aquatic mount.'],
+ ['Giant Wasp',0.5,'Medium','10 ft, fly 50 ft','Poison sting; fast flyer.'],
+ ['Reef Shark',0.5,'Medium','swim 40 ft','Breathes water; Pack Tactics; blindsight underwater.'],
+ ['Warhorse',0.5,'Large','60 ft','Trampling charge can knock targets Prone; fast and sturdy.'],
+ ['Brown Bear',1,'Large','40 ft, climb 30 ft','Keen smell; bite and claws each turn. Big damage, very tough.'],
+ ['Dire Wolf',1,'Large','50 ft','Pack Tactics; keen senses; bite knocks targets Prone.'],
+ ['Giant Eagle',1,'Large','10 ft, fly 80 ft','Keen sight; very fast flyer; can carry a Medium ally.'],
+ ['Giant Hyena',1,'Large','50 ft','Rampage: after dropping an enemy, it can move and bite again.'],
+ ['Giant Octopus',1,'Large','10 ft, swim 60 ft','Breathes water; tentacles grab and restrain; ink cloud.'],
+ ['Giant Spider',1,'Large','30 ft, climb 30 ft','Spins webs that restrain; walks on walls; venomous bite.'],
+ ['Giant Toad',1,'Large','20 ft, swim 40 ft','Long jumps; grabs and swallows smaller creatures.'],
+ ['Giant Vulture',1,'Large','10 ft, fly 60 ft','Keen sight and smell; Pack Tactics.'],
+ ['Lion',1,'Large','50 ft','Pack Tactics; pounce; mighty roar can frighten.'],
+ ['Tiger',1,'Large','40 ft','Darkvision; pounce knocks targets Prone; stealthy.']
+].map(([n, cr, size, sp, note]) => ({ n, cr, size, sp, note, fly: /fly/.test(sp) }));
 </script>
 <script>{
 const R = window.RULES;
@@ -596,7 +705,7 @@ function syncCustom() {
 /* ---------- state ---------- */
 const blank = () => ({
   v: 1, step: 'start', level: 1, phbOnly: false, hpMode: 'roll', hpRolls: {},
-  cls: null, sub: null, skills: [], opts: { masteries: [], plans: [], plansOther: '', tools: [], exp: [], meta: [], invoc: [], order: '', blessed: '', tool: '', primal: '', fury: '', scholar: '', pk: '', forms: '', subNotes: '' },
+  cls: null, sub: null, skills: [], opts: { masteries: [], plans: [], plansOther: '', tools: [], exp: [], meta: [], invoc: [], order: '', blessed: '', tool: '', primal: '', fury: '', scholar: '', pk: '', forms: '', wild: [], subNotes: '' },
   cbg: { name: '', desc: '', abil: ['', '', ''], feat: '', skills: ['', ''], tool: '', equip: '', notes: '' },
   csp: { name: '', desc: '', type: 'Humanoid', size: 'Medium', speed: 30, dv: 0, res: '', skill: '', traits: [{ name: '', text: '' }], notes: '' },
   bg: null, bgTool: '', bgBonus: { mode: '21', a: '', b: '' },
@@ -852,7 +961,7 @@ function derive() {
   if (S.cls === 'warlock' && S.opts.invoc.length) choiceNotes.push('Invocations: ' + S.opts.invoc.join(', '));
   if (S.cls === 'bard' && L >= 2) choiceNotes.push(`Jack of All Trades: +${Math.floor(PB / 2)} to skill checks you aren\u2019t proficient in (half-filled dots)`);
   if (S.cls === 'bard') choiceNotes.push(`Bardic Inspiration: d${R.CLASSES.bard.cols[0][1](L).slice(1)}, ${Math.max(1, M.CHA)}/Long Rest`);
-  if (S.cls === 'druid' && L >= 2 && S.opts.forms) choiceNotes.push('Wild Shape forms: ' + S.opts.forms);
+  if (S.cls === 'druid' && L >= 2) { const wf = [...(S.opts.wild || []), ...String(S.opts.forms || '').split(',').map(x => x.trim()).filter(Boolean)]; if (wf.length) choiceNotes.push('Wild Shape forms: ' + wf.join(', ')); }
   if (S.cls === 'artificer' && L >= 2) { const pl = [...S.opts.plans, S.opts.plansOther].filter(Boolean); if (pl.length) choiceNotes.push('Plans known: ' + pl.join(', ')); choiceNotes.push(`Replicate Magic Item: up to ${C.items(L)} items`); }
   if (S.opts.subNotes) choiceNotes.push(S.opts.subNotes);
   if (S.spo.notes && sp && (sp.generic || sp.review)) choiceNotes.push(sp.name + ': ' + S.spo.notes);
@@ -926,10 +1035,33 @@ function fmt(t) {
   }
   flush(); return out;
 }
+// 24x24 icons: ring + fist; variants add a plus (bonus) or a swipe arrow (reaction)
+const FIST = (tf) => `<g transform="${tf}"><rect x="7.2" y="7.6" width="2.15" height="4.6" rx="1.07"/><rect x="9.6" y="7.1" width="2.15" height="5" rx="1.07"/><rect x="12" y="7.3" width="2.15" height="4.9" rx="1.07"/><rect x="14.4" y="8" width="2.15" height="4.3" rx="1.07"/><path d="M7.2 11.4h9.35v2.9c0 2.2-1.6 3.7-3.7 3.7h-1.9c-2.2 0-3.75-1.6-3.75-3.7z"/><path d="M5.6 11.6c0-.8.6-1.3 1.4-1.3h3.9c.8 0 1.3.6 1.3 1.3s-.6 1.3-1.3 1.3H8.6v1.5" fill="none" stroke-width="1" style="stroke:var(--icon-cut,#fff)"/><rect x="5.6" y="10.4" width="6.5" height="2.3" rx="1.15" style="stroke:var(--icon-cut,#fff)" stroke-width=".9"/></g>`;
+const RING = `<circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1.8"/>`;
+const ICONS = {
+  a: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${RING}${FIST('translate(0,-.3)')}</svg>`,
+  b: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${RING}${FIST('translate(-0.6,2.6) scale(.84)')}<path d="M17.9 4.6v4.2M15.8 6.7h4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  r: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${RING}${FIST('translate(1.3,2) scale(.86)')}<path d="M4.6 10.2c1.4-3.6 5.2-5.6 9.1-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12.4 3.6l2.6 2.1-2.3 2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+const ACT_KIND = { 'Action': 'a', 'Actions': 'a', 'Bonus Action': 'b', 'Bonus Actions': 'b', 'Reaction': 'r', 'Reactions': 'r' };
+function actIcons(html) {
+  const OKPREV = /^(A|An|The|Your|One|Each|That|This|Its|Their|No|Free|Same|Next|Own)$/;
+  return String(html).replace(/(<span class="act [^"]*">[\s\S]*?<\/span>)|(<(textarea|option|style|script|title|select)\b[\s\S]*?<\/\3>)|(<[^>]+>)|\b(Bonus Actions?|Reactions?|Actions?)\b/g, (m, done, skip, _t, tag, ph, off, str) => {
+    if (!ph) return m;
+    const before = str.slice(Math.max(0, off - 24), off), after = str.slice(off + m.length, off + m.length + 12);
+    const pw = (before.match(/([A-Za-z]+)\s$/) || [])[1];
+    if (pw && /^[A-Z]/.test(pw) && !OKPREV.test(pw)) return m; // part of a feature name, e.g. Cunning Action
+    if (/^ [A-Z][a-z]/.test(after)) return m; // e.g. Action Surge
+
+    const k = ACT_KIND[ph];
+    return `<span class="act act-${k}">${ICONS[k]}<b><i>${ph}</i></b></span>`;
+  });
+}
 const det = (id, sum, body, cls = '') => `<details class="det ${cls}" data-det="${id}" ${UI.open[id] ? 'open' : ''}><summary>${sum}</summary><div class="det-b">${body}</div></details>`;
 
 /* ---------- controls ---------- */
 const sel = (k, val, opts, ph = 'Choose…', extra = '') => `<select data-k="${k}" ${extra}><option value="">${esc(ph)}</option>${opts.map(o => { const [v, l, dis] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${v === val ? 'selected' : ''} ${dis ? 'disabled' : ''}>${esc(l)}</option>`; }).join('')}</select>`;
+const fieldG = (label, inner, hint = '') => `<div class="field" role="group"><span>${label}</span>${inner}${hint ? `<small>${hint}</small>` : ''}</div>`;
 const field = (label, inner, hint = '') => `<label class="field"><span>${label}</span>${inner}${hint ? `<small>${hint}</small>` : ''}</label>`;
 const txt = (k, ph = '', type = 'text') => `<input type="${type}" data-k="${k}" data-soft="1" value="${esc(getP(k))}" placeholder="${esc(ph)}">`;
 const area = (k, ph = '', rows = 3) => `<textarea data-k="${k}" data-soft="1" rows="${rows}" placeholder="${esc(ph)}">${esc(getP(k))}</textarea>`;
@@ -1009,27 +1141,29 @@ function vClass() {
     ${L >= 3 ? field('Subclass', sel('sub', S.sub, subs.map(s => [s.id, s.name + (s.src !== PHB ? ' — ' + s.src : '')])), 'Open the class above to compare subclass features.') : `<p class="hint">Subclass unlocks at level 3.</p>`}`;
   if (C.masteries) {
     const n = C.masteries(L), wp = derive().wp, list = R.WEAPONS.filter(w => C.masteryMelee ? w.t === 'm' : weaponProf(w, wp));
-    out += field(`Weapon Mastery <b>${S.opts.masteries.length}/${n}</b>`, `<div class="checks">${list.map(w => { const on = S.opts.masteries.includes(w.n), dis = !on && S.opts.masteries.length >= n; return `<label class="chk ${on ? 'on' : ''} ${dis ? 'dis' : ''}"><input type="checkbox" data-act="pickarr" data-k="opts.masteries" data-v="${w.n}" data-n="${n}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}>${w.n} <small>${w.m}</small></label>`; }).join('')}</div>`);
+    out += fieldG(`Weapon Mastery <b>${S.opts.masteries.length}/${n}</b>`, `<div class="checks pgrid">${list.map(w => { const on = S.opts.masteries.includes(w.n), dis = !on && S.opts.masteries.length >= n; return `<div class="plan"><label class="chk ${on ? 'on' : ''} ${dis ? 'dis' : ''}"><input type="checkbox" data-act="pickarr" data-k="opts.masteries" data-v="${w.n}" data-n="${n}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}>${w.n} <small>${w.m}</small></label><details data-det="m-${esc(w.n)}" ${UI.open['m-' + w.n] ? 'open' : ''}><summary>Read</summary><p><b>${esc(w.m)}:</b> ${esc(MASTERY_INFO[w.m] || '')}</p><p class="hint">${w.cat === 'M' ? 'Martial' : 'Simple'} ${w.t === 'r' ? 'ranged' : 'melee'} · ${esc(w.d)} ${esc(w.dt)}${w.p ? ' · ' + esc(w.p) : ''}</p></details></div>`; }).join('')}</div>`);
   }
   if (S.cls === 'barbarian' && L >= 3) out += field('Primal Knowledge (extra skill)', sel('opts.pk', S.opts.pk, C.skills.map(s => [s, s, takenExcept('pk').has(s)])));
   if (C.toolPicks) { for (let i = 0; i < C.toolPicks.n; i++) out += field(`${C.toolPicks.label.replace(/^Three /, '').replace(/s$/, '')} ${i + 1}`, sel(`opts.tools.${i}`, S.opts.tools[i] || '', R.TOOLS[C.toolPicks.k].map(t => [t, t, S.opts.tools.includes(t) && S.opts.tools[i] !== t]))); }
+  if (C.toolPicks) out += S.opts.tools.filter(Boolean).map(toolNote).join('') + toolList(R.TOOLS[C.toolPicks.k], 'tl-cls');
   if (C.expertise && C.expertise(L)) { const n = C.expertise(L), dv = derive(); out += field(`Expertise <b>${S.opts.exp.filter(Boolean).length}/${n}</b>`, `<div class="grid3">${Array.from({ length: n }, (_, i) => sel(`opts.exp.${i}`, S.opts.exp[i] || '', dv.skills.map(s => [s.n, s.n, !s.prof || (S.opts.exp.includes(s.n) && S.opts.exp[i] !== s.n)]))).join('')}</div>`, 'Double your proficiency bonus in skills you\u2019re proficient in. Pick skills first, then come back here.'); }
   if (S.cls === 'cleric') {
     out += field('Divine Order', sel('opts.order', S.opts.order, [['Protector', 'Protector — Martial weapons and Heavy armor'], ['Thaumaturge', 'Thaumaturge — extra cantrip, + Wis to Arcana/Religion']]));
     if (L >= 7) out += field('Blessed Strikes', sel('opts.blessed', S.opts.blessed, [['Divine Strike', `Divine Strike — +${L >= 14 ? '2d8' : '1d8'} radiant/necrotic on weapon hits`], ['Potent Spellcasting', 'Potent Spellcasting — + Wis to cantrip damage']]));
   }
-  if (C.meta && C.meta(L)) { const n = C.meta(L); out += field(`Metamagic <b>${S.opts.meta.length}/${n}</b>`, optPicker('opts.meta', D.metamagic, n, o => o.cost)); }
-  if (C.invoc) { const n = C.invoc(L); out += field(`Eldritch Invocations <b>${S.opts.invoc.length}/${n}</b>`, optPicker('opts.invoc', D.invocations.filter(o => o.lvl <= L), n, o => o.pre)); }
+  if (C.meta && C.meta(L)) { const n = C.meta(L); out += fieldG(`Metamagic <b>${S.opts.meta.length}/${n}</b>`, optPicker('opts.meta', D.metamagic, n, o => o.cost)); }
+  if (C.invoc) { const n = C.invoc(L); out += fieldG(`Eldritch Invocations <b>${S.opts.invoc.length}/${n}</b>`, optPicker('opts.invoc', D.invocations.filter(o => o.lvl <= L), n, o => o.pre)); }
   if (C.toolPick) out += field(C.toolLabel, sel('opts.tool', S.opts.tool, C.toolPick.flatMap(k => R.TOOLS[k]).filter(t => !(C.tools || '').includes(t))));
+  if (C.toolPick) out += toolNote(S.opts.tool) + toolList(C.toolPick.flatMap(k => R.TOOLS[k]), 'tl-cls1');
   if (S.cls === 'artificer' && L >= 2) {
     const n = C.plans(L), tiers = Object.keys(C.planList).map(Number).filter(t => t <= L);
-    out += field(`Magic item plans <b>${S.opts.plans.length}/${n}</b>`, tiers.map(t => `<div class="tier"><small>Artificer level ${t}+</small><div class="checks">${C.planList[t].map(p => { const on = S.opts.plans.includes(p), dis = !on && S.opts.plans.length >= n, info = (window.PLAN_INFO || {})[p.replace(/ \(A\)$/, '')]; return `<div class="plan"><label class="chk ${on ? 'on' : ''} ${dis ? 'dis' : ''}"><input type="checkbox" data-act="pickarr" data-k="opts.plans" data-v="${esc(p)}" data-n="${n}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}>${esc(p)}</label>${info ? `<details data-det="plan-${esc(p)}" ${UI.open['plan-' + p] ? 'open' : ''}><summary>Read</summary><p>${esc(info)}</p></details>` : ''}</div>`; }).join('')}</div></div>`).join(''), 'Tap <b>Read</b> for a short summary of each item; ask your DM for the full text. (A) = needs attunement. You create up to ' + C.items(L) + ' items after each Long Rest.');
+    out += fieldG(`Magic item plans <b>${S.opts.plans.length}/${n}</b>`, tiers.map(t => `<div class="tier"><small>Artificer level ${t}+</small><div class="checks">${C.planList[t].map(p => { const on = S.opts.plans.includes(p), dis = !on && S.opts.plans.length >= n, info = (window.PLAN_INFO || {})[p.replace(/ \(A\)$/, '')]; return `<div class="plan"><label class="chk ${on ? 'on' : ''} ${dis ? 'dis' : ''}"><input type="checkbox" data-act="pickarr" data-k="opts.plans" data-v="${esc(p)}" data-n="${n}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}>${esc(p)}</label>${info ? `<details data-det="plan-${esc(p)}" ${UI.open['plan-' + p] ? 'open' : ''}><summary>Read</summary><p>${esc(info)}</p></details>` : ''}</div>`; }).join('')}</div></div>`).join(''), 'Tap <b>Read</b> for a short summary of each item; ask your DM for the full text. (A) = needs attunement. You create up to ' + C.items(L) + ' items after each Long Rest.');
     out += field('Other plans', txt('opts.plansOther', L >= 14 ? 'e.g. a Common, Uncommon or Rare wondrous item by name' : L >= 10 ? 'e.g. a Common item or Uncommon wondrous item by name' : 'e.g. a Common magic item by name'), 'The tables also allow any Common item (and Uncommon/Rare wondrous items at higher levels). Each counts as one plan.');
   }
   if (S.cls === 'druid') {
     out += field('Primal Order', sel('opts.primal', S.opts.primal, [['Magician', 'Magician — extra cantrip, + Wis to Arcana/Nature'], ['Warden', 'Warden — Martial weapons and Medium armor']]));
     if (L >= 7) out += field('Elemental Fury', sel('opts.fury', S.opts.fury, [['Potent Spellcasting', 'Potent Spellcasting — + Wis to cantrip damage'], ['Primal Strike', `Primal Strike — +${L >= 15 ? '2d8' : '1d8'} elemental on hits`]]));
-    if (L >= 2) out += field('Wild Shape known forms', txt('opts.forms', L >= 8 ? 'e.g. Wolf, Giant Eagle, Brown Bear…' : L >= 4 ? 'e.g. Wolf, Riding Horse, Spider, Rat, Crocodile, Warhorse' : 'e.g. Wolf, Riding Horse, Spider, Rat'), `Know ${L >= 8 ? 8 : L >= 4 ? 6 : 4} Beasts up to CR ${L >= 8 ? '1 (fly ok)' : L >= 4 ? '1/2, no fly' : '1/4, no fly'}.`);
+    if (L >= 2) out += wildShapePicker(L);
   }
   if (S.cls === 'wizard' && L >= 2) out += field('Scholar (Expertise)', sel('opts.scholar', S.opts.scholar, ['Arcana', 'History', 'Investigation', 'Medicine', 'Nature', 'Religion'].map(s => [s, s, !derive().skills.find(x => x.n === s).prof])), 'Pick a skill you are proficient in.');
   out += hpBlock(C, L);
@@ -1054,7 +1188,7 @@ function vBackground() {
   if (S.bg === 'custom') return out + vCustomBg();
   const b = D.backgrounds[S.bg];
   out += `<section class="choices"><h3>${bgName()} choices</h3>`;
-  if (/^Choose/.test(b.tool)) { const k = /Artisan/.test(b.tool) ? 'artisan' : /Musical/.test(b.tool) ? 'instrument' : 'gaming'; out += field('Tool proficiency', sel('bgTool', S.bgTool, R.TOOLS[k])); }
+  if (/^Choose/.test(b.tool)) { const k = /Artisan/.test(b.tool) ? 'artisan' : /Musical/.test(b.tool) ? 'instrument' : 'gaming'; out += field('Tool proficiency', sel('bgTool', S.bgTool, R.TOOLS[k])) + toolNote(S.bgTool) + toolList(R.TOOLS[k], 'tl-bg'); }
   else out += `<p>Tool proficiency: <b>${esc(b.tool)}</b></p>`;
   const clash = S.skills.filter(s => b.skills.includes(s));
   if (clash.length) out += `<p class="warn">Your class skills overlap this background (${clash.join(', ')}). Go back to Class and pick a different skill.</p>`;
@@ -1251,6 +1385,44 @@ function reqEditor(r, i) {
    ${field('Why your character has it', txt('why', 'A short bit of backstory'))}
    <div class="actions"><button class="x" data-act="rmreq" data-i="${i}">Remove request</button></div></div>`;
 }
+
+/* ---------- "Read" helpers: weapons, armor, tools ---------- */
+function propsHTML(p) {
+  if (!p) return '';
+  return '<ul class="props">' + p.split(/,\s*(?![^(]*\))/).map(x => { const k = x.replace(/\s*\(.*$/, '').trim(); const info = PROP_INFO[k]; return `<li><b>${esc(x.trim())}</b>${info ? ': ' + esc(info) : ''}</li>`; }).join('') + '</ul>';
+}
+function weaponInfo(w, c) {
+  const masters = c && c.masteries ? c.masteries : (S.opts.masteries || []);
+  const prof = c ? weaponProf(w, c.wp) : true, mine = masters.includes(w.n);
+  return `<p class="winfo">${w.cat === 'M' ? 'Martial' : 'Simple'} ${w.t === 'r' ? 'ranged' : 'melee'} weapon · <b>${esc(w.d)} ${esc(w.dt)}</b>${WT[w.n] != null ? ` · ${WT[w.n]} lb` : ''}${c ? (prof ? ' · <span class="okc">You’re proficient</span>' : ' · <span class="badc">Not proficient: no Proficiency Bonus on attacks</span>') : ''}</p>
+  ${propsHTML(w.p)}
+  <p><b>Mastery: ${esc(w.m)}</b> ${esc(MASTERY_INFO[w.m] || '')}${c ? (mine ? ' <span class="okc">(you can use this)</span>' : ' <span class="hint">(only if you pick this weapon for Weapon Mastery)</span>') : ''}</p>`;
+}
+function armorInfo(a, c) {
+  if (!a) return '<p>No armor: AC is 10 + Dex (or your class or species’ own unarmored AC).</p>';
+  const trained = !c || c.armorT.includes(a.t);
+  return `<p class="winfo">${a.t} armor · base AC <b>${a.ac}</b>${a.cap === null ? ' + your Dex modifier' : a.cap ? ' + Dex modifier (max +2)' : ' (Dex doesn’t add)'}${a.str ? ` · needs Str ${a.str} or your Speed drops by 10 ft` : ''}${a.st ? ' · <span class="badc">Disadvantage on Stealth</span>' : ''}</p>
+  <p>${{ Light: 'Light armor suits nimble characters: your full Dex bonus adds to AC.', Medium: 'Medium armor balances protection and mobility: Dex adds up to +2.', Heavy: 'Heavy armor gives the best AC but ignores Dex. Great for Str-based fighters.' }[a.t]}${trained ? '' : ' <span class="badc">You aren’t trained with it: Disadvantage on Str and Dex checks, saves and attacks, and you can’t cast spells while wearing it.</span>'}</p>`;
+}
+function weaponTable(c) {
+  return `<div class="tblwrap"><table class="rtbl"><thead><tr><th>Weapon</th><th>Damage</th><th>Properties</th><th>Mastery</th></tr></thead><tbody>${['S', 'M'].map(cat => `<tr class="grp"><td colspan="4">${cat === 'S' ? 'Simple' : 'Martial'} weapons</td></tr>` + R.WEAPONS.filter(w => w.cat === cat).map(w => `<tr class="${c && !weaponProf(w, c.wp) ? 'np' : ''}"><td><b>${esc(w.n)}</b>${w.t === 'r' ? ' <small>ranged</small>' : ''}</td><td>${esc(w.d)} ${esc(w.dt)}</td><td>${esc(w.p || '—')}</td><td>${esc(w.m)}</td></tr>`).join('')).join('')}</tbody></table></div>
+  <p class="hint">Faded rows are weapons you aren’t proficient with. Mastery properties: ${Object.keys(MASTERY_INFO).map(k => `<b>${k}</b>: ${esc(MASTERY_INFO[k])}`).join(' ')}</p>`;
+}
+function armorTable(c) {
+  return `<div class="tblwrap"><table class="rtbl"><thead><tr><th>Armor</th><th>AC</th><th>Strength</th><th>Stealth</th></tr></thead><tbody>${R.ARMOR.map(a => `<tr class="${c && !c.armorT.includes(a.t) ? 'np' : ''}"><td><b>${esc(a.n)}</b> <small>${a.t}</small></td><td>${a.ac}${a.cap === null ? ' + Dex' : a.cap ? ' + Dex (max 2)' : ''}</td><td>${a.str ? 'Str ' + a.str : '—'}</td><td>${a.st ? 'Disadvantage' : '—'}</td></tr>`).join('')}<tr><td><b>Shield</b></td><td>+2</td><td>—</td><td>—</td></tr></tbody></table></div><p class="hint">Faded rows are armor you aren’t trained with.</p>`;
+}
+function toolNote(t) { const i = t && (window.TOOL_INFO || {})[t]; return i ? `<p class="toolnote"><b>${esc(t)}:</b> ${esc(i)}</p>` : ''; }
+function toolList(list, id) { return det(id, 'What do these tools do?', `<dl class="tooldl">${list.map(t => `<dt>${esc(t)}</dt><dd>${esc((window.TOOL_INFO || {})[t] || '')}</dd>`).join('')}</dl>`, 'mini'); }
+const CRTXT = cr => cr === 0.125 ? '1/8' : cr === 0.25 ? '1/4' : cr === 0.5 ? '1/2' : String(cr);
+function wildLimits(L) { return { cr: L >= 8 ? 1 : L >= 4 ? 0.5 : 0.25, fly: L >= 8, n: L >= 8 ? 8 : L >= 4 ? 6 : 4 }; }
+function wildShapePicker(L) {
+  const lim = wildLimits(L), cur = S.opts.wild || [], list = (window.BEASTS || []).filter(b => b.cr <= lim.cr && (lim.fly || !b.fly));
+  const other = String(S.opts.forms || '').split(',').map(x => x.trim()).filter(Boolean).length, total = cur.length + other;
+  const groups = [...new Set(list.map(b => b.cr))];
+  return fieldG(`Wild Shape known forms <b>${total}/${lim.n}</b>`, `<p class="hint">You can turn into beasts up to <b>CR ${CRTXT(lim.cr)}</b>${lim.fly ? '' : ', but <b>no flying beasts</b> until druid level 8'}. While shaped you keep your own Hit Points and gain Temporary Hit Points equal to your druid level. Tap <b>Read</b> to see what each beast is good at; ask your DM for full stat blocks.</p>` +
+    groups.map(cr => `<div class="tier"><small>Challenge rating ${CRTXT(cr)}</small><div class="checks">${list.filter(b => b.cr === cr).map(b => { const on = cur.includes(b.n), dis = !on && total >= lim.n; return `<div class="plan"><label class="chk ${on ? 'on' : ''} ${dis ? 'dis' : ''}"><input type="checkbox" data-act="pickarr" data-k="opts.wild" data-v="${esc(b.n)}" data-n="${lim.n - other}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}>${esc(b.n)}</label><details data-det="ws-${esc(b.n)}" ${UI.open['ws-' + b.n] ? 'open' : ''}><summary>Read</summary><p><b>${esc(b.size)} beast · CR ${CRTXT(b.cr)}</b><br>Speed ${esc(b.sp)}</p><p>${esc(b.note)}</p></details></div>`; }).join('')}</div></div>`).join(''))
+    + field('Other forms', `<input type="text" data-k="opts.forms" data-soft="1" value="${esc(S.opts.forms || '')}" placeholder="Any other beast you and your DM agree on, separated by commas">`, 'Each one counts toward your known forms.');
+}
 function vEquipment() {
   const c = derive(), C = c.C, b = S.bg && D.backgrounds[S.bg], e = S.equip;
   const bA = b ? (b.equip.match(/\(A\)(.*?); or/) || [])[1] || '' : '';
@@ -1261,10 +1433,13 @@ function vEquipment() {
    ${field('Armor worn', sel('equip.armor', e.armor, R.ARMOR.map(a => [a.n, `${a.n} — ${a.t}, AC ${a.ac}${a.cap === null ? ' + Dex' : a.cap ? ' + Dex (max 2)' : ''}${c.armorT.includes(a.t) ? '' : ' (untrained)'}`]), 'No armor'))}
    ${field('Shield', `<label class="chk ${e.shield ? 'on' : ''}"><input type="checkbox" data-k="equip.shield" ${e.shield ? 'checked' : ''}>Carrying a shield (+2 AC)${c.armorT.includes('Shields') ? '' : ' — untrained'}</label>`)}
   </div>
+  ${det('armor-read', `Read about ${esc(e.armor || 'no armor')}${e.shield ? ' + shield' : ''}`, armorInfo(R.ARMOR.find(a => a.n === e.armor), c) + (e.shield ? '<p><b>Shield:</b> +2 AC while held in one hand. Donning or doffing takes a Utilize action.</p>' : ''), 'mini')}
+  ${det('armor-all', 'Compare all armor', armorTable(c), 'mini')}
   <p class="acline">AC <b>${c.ac}</b> <small>${esc(c.acNote)}</small></p>${c.warn.map(w => `<p class="warn">${esc(w)}</p>`).join('')}
   <section class="choices"><h3>Weapons</h3>
-   <div class="wlist">${e.weapons.map((w, i) => { const a = c.attacks.find(x => x.n === w); return `<div class="wrow"><b>${esc(w)}</b><span>${a ? `${a.atk} to hit · ${esc(a.dmg)}` : ''}</span><button class="x" data-act="rmw" data-i="${i}" aria-label="Remove ${esc(w)}">Remove</button></div>`; }).join('') || '<p class="hint">No weapons yet.</p>'}</div>
+   <div class="wlist">${e.weapons.map((w, i) => { const a = c.attacks.find(x => x.n === w); const wd = R.WEAPONS.find(x => x.n === w); return `<div class="wrow"><b>${esc(w)}</b><span>${a ? `${a.atk} to hit · ${esc(a.dmg)}` : ''}</span><button class="x" data-act="rmw" data-i="${i}" aria-label="Remove ${esc(w)}">Remove</button>${wd ? det('w-' + i + w, 'Read', weaponInfo(wd, c), 'mini wdet') : ''}</div>`; }).join('') || '<p class="hint">No weapons yet.</p>'}</div>
    ${field('Add a weapon', sel('_addw', '', [['', ''], ...R.WEAPONS.map(w => [w.n, `${w.n} — ${w.d} ${w.dt}${weaponProf(w, c.wp) ? '' : ' (not proficient)'}`])].slice(1), 'Add…'))}
+   ${det('w-all', 'Compare all weapons', weaponTable(c), 'mini')}
   </section>
   <section class="choices"><h3>Item requests</h3>
    <p class="hint">Want something that isn\u2019t on the lists, like a family heirloom, a strange weapon or a magic trinket? Describe it here. Your DM approves or declines each request, and you\u2019ll see the answer on your sheet step after you send your character.</p>
@@ -1372,6 +1547,7 @@ function sheetHTML() {
    ${c.sp ? `<h4>${c.sp.name} traits</h4>${D.species[S.sp].traits.map(t => `<p><b>${esc(t.name)}.</b> ${esc(t.text.replace(/\n/g, ' '))}</p>`).join('')}` : ''}
    ${c.feats.map(({ name }) => D.feats[name] ? `<h4>${esc(name)}</h4>${fmt(D.feats[name].text)}` : '').join('')}
    ${S.cls === 'warlock' ? S.opts.invoc.map(n => { const o = D.invocations.find(x => x.n === n); return o ? `<h4>${esc(n)} <small>Invocation</small></h4>${fmt(o.text)}` : ''; }).join('') : ''}
+   ${S.cls === 'druid' && (S.opts.wild || []).length ? `<h4>Wild Shape forms</h4>${S.opts.wild.map(n => { const b = (window.BEASTS || []).find(x => x.n === n); return b ? `<p><b>${esc(b.n)}</b> <small>(${esc(b.size)}, CR ${CRTXT(b.cr)}, speed ${esc(b.sp)})</small>. ${esc(b.note)}</p>` : ''; }).join('')}` : ''}
    ${S.cls === 'artificer' && S.opts.plans.length ? `<h4>Magic item plans <small>Replicate Magic Item</small></h4>${S.opts.plans.map(p => `<p><b>${esc(p)}.</b> ${esc((window.PLAN_INFO || {})[p.replace(/ \(A\)$/, '')] || '')}</p>`).join('')}` : ''}
    ${S.cls === 'sorcerer' ? S.opts.meta.map(n => { const o = D.metamagic.find(x => x.n === n); return o ? `<h4>${esc(n)} <small>${esc(o.cost)}</small></h4>${fmt(o.text)}` : ''; }).join('') : ''}
    ${rollRecord()}
@@ -1609,8 +1785,8 @@ function render(keepScroll) {
   const st = stepStatus(), i = STEPS.findIndex(([k]) => k === S.step);
   renderNav(st);
   const main = $('#main'), y = window.scrollY;
-  main.innerHTML = VIEWS[S.step]() + (i < 0 ? '' : `<nav class="pn">${i > 0 ? `<button data-act="go" data-v="${STEPS[i - 1][0]}">← ${STEPS[i - 1][1]}</button>` : '<span></span>'}${i < STEPS.length - 1 ? `<button class="primary" data-act="go" data-v="${STEPS[i + 1][0]}">${STEPS[i + 1][1]} →</button>` : ''}</nav>`);
-  $('#side').innerHTML = vSide();
+  main.innerHTML = actIcons(VIEWS[S.step]() + (i < 0 ? '' : `<nav class="pn">${i > 0 ? `<button data-act="go" data-v="${STEPS[i - 1][0]}">← ${STEPS[i - 1][1]}</button>` : '<span></span>'}${i < STEPS.length - 1 ? `<button class="primary" data-act="go" data-v="${STEPS[i + 1][0]}">${STEPS[i + 1][1]} →</button>` : ''}</nav>`));
+  $('#side').innerHTML = actIcons(vSide());
   document.body.classList.toggle('wide', S.step === 'sheet' || S.step === 'review');
   if (keepScroll) window.scrollTo(0, y);
 }
@@ -1626,7 +1802,7 @@ document.addEventListener('click', async ev => {
   if (a === 'browse' && t.dataset.id === 'custom') { if (t.dataset.kind === 'bg' && S.bg !== 'custom') { S.bg = 'custom'; S.bgBonus = { mode: '21', a: '', b: '' }; delete S.feats.origin; autoGear(true); } if (t.dataset.kind === 'sp' && S.sp !== 'custom') { S.sp = 'custom'; S.spo = { ...blank().spo }; delete S.feats.human; } save(); render(true); return; }
   if (a === 'browse') { UI.browse = { kind: t.dataset.kind, id: t.dataset.id }; save(); render(); $('#main').scrollIntoView({ block: 'start' }); return; }
   if (a === 'unbrowse') UI.browse = null;
-  if (a === 'pick-class') { if (S.cls !== t.dataset.id) { S.cls = t.dataset.id; S.sub = null; S.skills = []; S.opts.masteries = []; S.opts.plans = []; S.opts.tool = ''; S.opts.tools = []; S.opts.exp = []; S.opts.meta = []; S.opts.invoc = []; S.opts.order = ''; S.opts.blessed = ''; S.spells.arcanum = {}; S.hpRolls = {}; S.spells = { cantrips: [], book: [], prepared: [], arcanum: {} }; autoGear(true); } UI.browse = null; }
+  if (a === 'pick-class') { if (S.cls !== t.dataset.id) { S.cls = t.dataset.id; S.sub = null; S.skills = []; S.opts.masteries = []; S.opts.plans = []; S.opts.wild = []; S.opts.tool = ''; S.opts.tools = []; S.opts.exp = []; S.opts.meta = []; S.opts.invoc = []; S.opts.order = ''; S.opts.blessed = ''; S.spells.arcanum = {}; S.hpRolls = {}; S.spells = { cantrips: [], book: [], prepared: [], arcanum: {} }; autoGear(true); } UI.browse = null; }
   if (a === 'pick-bg') { if (S.bg !== t.dataset.id) { S.bg = t.dataset.id; S.bgTool = ''; S.bgBonus = { mode: '21', a: '', b: '' }; delete S.feats.origin; autoGear(true); } UI.browse = null; }
   if (a === 'pick-sp-opt') { const id = t.dataset.id; if (S.sp !== id) { S.sp = id; S.spo = { ...blank().spo, picks: [] }; delete S.feats.human; } S.spo[t.dataset.key] = t.dataset.v; UI.browse = null; save(); render(); const ch = $('.choices'); if (ch) ch.scrollIntoView({ block: 'start' }); return; }
   if (a === 'pick-sp') { if (S.sp !== t.dataset.id) { S.sp = t.dataset.id; S.spo = { ...blank().spo, picks: [] }; delete S.feats.human; } UI.browse = null; }
@@ -1716,7 +1892,7 @@ async function saveFile(filename, data, type) {
 async function download(html) {
   const fn = (S.d.name || 'character').replace(/[^\w-]+/g, '_');
   let data, filename;
-  if (html) { data = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(S.d.name || 'Character')} — Hollilands hero</title><link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#fff;color:#1d1f24;font:13px/1.4 'Alegreya Sans',sans-serif}@media screen{body{background:#e9e8e4;padding:24px 12px}.cs{max-width:8.5in;margin:0 auto}.cs-page{padding:.4in;box-shadow:0 2px 10px rgba(0,0,0,.12)}}.pr{position:fixed;top:12px;right:12px;padding:10px 16px;font:inherit;font-weight:700;border:0;border-radius:8px;background:#b01f2e;color:#fff;cursor:pointer}@media print{.pr{display:none}}${$('#sheet-css').textContent}</style></head><body><button class="pr" onclick="print()">Print</button>${sheetHTML()}</body></html>`; filename = fn + '-sheet.html'; }
+  if (html) { data = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(S.d.name || 'Character')} — Hollilands hero</title><link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#fff;color:#1d1f24;font:13px/1.4 'Alegreya Sans',sans-serif}@media screen{body{background:#e9e8e4;padding:24px 12px}.cs{max-width:8.5in;margin:0 auto}.cs-page{padding:.4in;box-shadow:0 2px 10px rgba(0,0,0,.12)}}.pr{position:fixed;top:12px;right:12px;padding:10px 16px;font:inherit;font-weight:700;border:0;border-radius:8px;background:#b01f2e;color:#fff;cursor:pointer}@media print{.pr{display:none}}${$('#sheet-css').textContent}</style></head><body><button class="pr" onclick="print()">Print</button>${actIcons(sheetHTML())}</body></html>`; filename = fn + '-sheet.html'; }
   else { data = JSON.stringify(S, null, 1); filename = fn + '.json'; }
   try {
     await saveFile(filename, data, html ? 'text/html' : 'application/json');
@@ -1790,7 +1966,7 @@ function cardsData(includeBook) {
   if (sp0) cards.push(`<div class="card weapon"><div class="ch"><b>${esc(sp0.n)}</b><span>Natural weapon</span></div><div class="ws"><div><i>To hit</i><strong>${esc(sp0.atk)}</strong></div><div><i>Damage</i><strong>${esc(sp0.dmg)}</strong></div></div><div class="cb f2"><p>Counts as an Unarmed Strike you’re proficient with.</p></div><div class="cf"><span>${who}</span><span></span></div></div>`);
   return cards;
 }
-const CARD_CSS = `@page{size:11in 8.5in;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:'Alegreya Sans',sans-serif;color:#1d1f24;background:#fff}
+const CARD_CSS = `.act{white-space:nowrap;--icon-cut:#fff}.act svg{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.1em}.act-a{color:#b01f2e}.act-b{color:#1e6a49}.act-r{color:#9a6500}@page{size:11in 8.5in;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:'Alegreya Sans',sans-serif;color:#1d1f24;background:#fff}
 .page{width:11in;height:8.5in;display:grid;grid-template-columns:5in 5in;grid-template-rows:3in 3in;gap:.2in;place-content:center;break-after:page;page-break-after:always;overflow:hidden;position:relative}
 .page:last-child{break-after:auto;page-break-after:auto}
 .card{width:5in;height:3in;border:.07in solid #1f4a37;border-radius:0;padding:.1in .14in;display:flex;flex-direction:column;overflow:hidden;background:#fff}
@@ -1811,7 +1987,7 @@ em{font-style:normal;font-weight:700;color:#fff;background:#1f4a37;border-radius
 async function downloadCards() {
   const cards = cardsData(!!UI.cardsBook);
   if (!cards.length) { msg('No spells or weapons yet. Pick some first, then download your cards.'); return; }
-  const pages = []; for (let i = 0; i < cards.length; i += 4) pages.push(`<section class="page">${cards.slice(i, i + 4).join('')}</section>`);
+  const pages = []; for (let i = 0; i < cards.length; i += 4) pages.push(`<section class="page">${actIcons(cards.slice(i, i + 4).join(''))}</section>`);
   const data = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(S.d.name || 'Character')} — cards</title><link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>${CARD_CSS}</style></head><body><button class="pr" onclick="print()">Print</button><div class="tip">Print on letter paper, <b>landscape</b>, scale <b>100%</b> (not “fit to page”), margins <b>none</b> or default. Cut along the outside edge of each coloured border.</div>${pages.join('')}</body></html>`;
   const filename = (S.d.name || 'character').replace(/[^\w-]+/g, '_') + '-cards.html';
   try { await saveFile(filename, data, 'text/html'); msg(`Saved ${filename}: ${cards.length} cards, 4 per page. Open it in your browser and print in landscape at 100% scale.`); }
