@@ -6,4 +6,4 @@ Rules text from dnd2024.wikidot.com.
 
 ## Credits
 
-Action / Bonus Action / Reaction icons are built on the "Punch" icon from game-icons.net (CC BY 3.0).
+Action / Bonus Action / Reaction icons designed by Alex Miles, based on the "Punch" icon from game-icons.net (CC BY 3.0).
