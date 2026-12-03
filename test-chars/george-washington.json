@@ -1,0 +1,203 @@
+{
+ "v": 1,
+ "step": "sheet",
+ "level": 9,
+ "phbOnly": false,
+ "hpMode": "avg",
+ "hpRolls": {},
+ "cls": "fighter",
+ "sub": "battle-master",
+ "skills": [
+  "Athletics",
+  "Insight"
+ ],
+ "opts": {
+  "masteries": [
+   "Longsword",
+   "Javelin",
+   "Heavy Crossbow",
+   "Battleaxe"
+  ],
+  "plans": [],
+  "plansOther": "",
+  "tools": [],
+  "exp": [],
+  "meta": [],
+  "invoc": [],
+  "order": "",
+  "blessed": "",
+  "tool": "",
+  "primal": "",
+  "fury": "",
+  "scholar": "",
+  "pk": "",
+  "forms": "",
+  "wild": [],
+  "subNotes": "Maneuvers: Commander's Strike, Rally, Maneuvering Attack, Precision Attack, Riposte. Student of War: Cartographer's Tools."
+ },
+ "cbg": {
+  "name": "",
+  "desc": "",
+  "abil": [
+   "",
+   "",
+   ""
+  ],
+  "feat": "",
+  "skills": [
+   "",
+   ""
+  ],
+  "tool": "",
+  "equip": "",
+  "notes": ""
+ },
+ "csp": {
+  "name": "",
+  "desc": "",
+  "type": "Humanoid",
+  "size": "Medium",
+  "speed": 30,
+  "dv": 0,
+  "res": "",
+  "skill": "",
+  "traits": [
+   {
+    "name": "",
+    "text": ""
+   }
+  ],
+  "notes": ""
+ },
+ "bg": "noble",
+ "bgTool": "Dragonchess Set",
+ "bgBonus": {
+  "mode": "21",
+  "a": "STR",
+  "b": "CHA"
+ },
+ "sp": "human",
+ "spo": {
+  "size": "",
+  "ancestry": "",
+  "lineage": "",
+  "giant": "",
+  "castAbil": "INT",
+  "keen": "",
+  "hSkill": "Intimidation",
+  "hfCantrip": "",
+  "picks": [],
+  "notes": "",
+  "sub": ""
+ },
+ "method": "array",
+ "roll": {
+  "sets": [],
+  "assign": {},
+  "count": 0
+ },
+ "base": {
+  "STR": 15,
+  "DEX": 13,
+  "CON": 14,
+  "INT": 8,
+  "WIS": 12,
+  "CHA": 10
+ },
+ "feats": {
+  "human": {
+   "name": "Tough"
+  },
+  "origin": {
+   "picks": [
+    "Perception",
+    "Survival",
+    "Cartographer's Tools"
+   ]
+  },
+  "FS": {
+   "name": "Defense"
+  },
+  "L4": {
+   "name": "Ability Score Improvement",
+   "asiMode": "11",
+   "a": "STR",
+   "b": "CON"
+  },
+  "L6": {
+   "name": "Ability Score Improvement",
+   "asiMode": "2",
+   "a": "STR"
+  },
+  "L8": {
+   "name": "Ability Score Improvement",
+   "asiMode": "11",
+   "a": "CON",
+   "b": "CHA"
+  }
+ },
+ "spells": {
+  "cantrips": [],
+  "book": [],
+  "prepared": [],
+  "arcanum": {}
+ },
+ "equip": {
+  "cpkg": "A",
+  "bpkg": "A",
+  "armor": "Chain Mail",
+  "shield": true,
+  "weapons": [
+   "Javelin",
+   "Flail",
+   "Greatsword",
+   "Longsword"
+  ],
+  "gear": "",
+  "coins": {
+   "cp": 0,
+   "sp": 0,
+   "ep": 0,
+   "gp": 0,
+   "pp": 0
+  },
+  "attune": [
+   "",
+   "",
+   ""
+  ],
+  "auto": true,
+  "req": [],
+  "reqDec": {}
+ },
+ "d": {
+  "name": "George Washington",
+  "player": "Test Player 6",
+  "age": "Timeless (looks 50)",
+  "gender": "Male",
+  "height": "6'2\"",
+  "weight": "200 lb",
+  "eyes": "Grey-blue",
+  "hair": "Powdered white, tied back",
+  "skin": "",
+  "alignment": "",
+  "xp": "",
+  "holiday": "Presidents' Day",
+  "holidayHow": "Honored every third Monday in February",
+  "langs": [
+   "Dwarvish",
+   "Giant"
+  ],
+  "langsX": [
+   "",
+   "",
+   ""
+  ],
+  "quirks": "Cannot tell a lie. Gives rousing speeches before every fight. Very particular about his wooden-looking (actually ivory) teeth.",
+  "appearance": "A tall, broad-shouldered human in a blue-and-buff general's coat, longsword at his hip and a tricorn hat under his arm.",
+  "backstory": "The general who crossed the icy Delaware has crossed into the Hollilands. Krampus's eternal winter looks a lot like Valley Forge, and George Washington knows how to lead people through one.",
+  "ideals": "Liberty, and leadership that serves.",
+  "bonds": "My troops, wherever they are, and now this ragged band of holiday heroes.",
+  "flaws": "Won't back down from a fight once he's given his word."
+ }
+}

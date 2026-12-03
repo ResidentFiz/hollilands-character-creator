@@ -1,0 +1,236 @@
+{
+ "v": 1,
+ "step": "sheet",
+ "level": 9,
+ "phbOnly": false,
+ "hpMode": "avg",
+ "hpRolls": {},
+ "cls": "wizard",
+ "sub": "diviner",
+ "skills": [
+  "Insight",
+  "Nature"
+ ],
+ "opts": {
+  "masteries": [],
+  "plans": [],
+  "plansOther": "",
+  "tools": [],
+  "exp": [],
+  "meta": [],
+  "invoc": [],
+  "order": "",
+  "blessed": "",
+  "tool": "",
+  "primal": "",
+  "fury": "",
+  "scholar": "Arcana",
+  "pk": "",
+  "forms": "",
+  "wild": [],
+  "subNotes": "Portent dice flavored as peeking at his own shadow."
+ },
+ "cbg": {
+  "name": "",
+  "desc": "",
+  "abil": [
+   "",
+   "",
+   ""
+  ],
+  "feat": "",
+  "skills": [
+   "",
+   ""
+  ],
+  "tool": "",
+  "equip": "",
+  "notes": ""
+ },
+ "csp": {
+  "name": "Groundhog-folk",
+  "desc": "Stout, burrowing rodent-folk with an uncanny sense for the turning of the seasons.",
+  "type": "Humanoid",
+  "size": "Small",
+  "speed": 30,
+  "dv": "60",
+  "res": "",
+  "skill": "Perception",
+  "traits": [
+   {
+    "name": "Burrower",
+    "text": "You have a Burrow Speed of 15 feet. You can tunnel through loose earth and sand, but not solid stone."
+   },
+   {
+    "name": "Weather Sense",
+    "text": "You can always predict the weather for the next 24 hours. Once per Long Rest, when you roll Initiative, you can give yourself Advantage on the roll."
+   },
+   {
+    "name": "Deep Sleeper",
+    "text": "You have Advantage on saving throws to avoid or end Exhaustion caused by cold weather."
+   }
+  ],
+  "notes": "Balanced against the Halfling and Gnome: Small, Darkvision, one skill, one movement trait and one once-per-rest benefit."
+ },
+ "bg": "sage",
+ "bgTool": "",
+ "bgBonus": {
+  "mode": "21",
+  "a": "INT",
+  "b": "CON"
+ },
+ "sp": "custom",
+ "spo": {
+  "size": "",
+  "ancestry": "",
+  "lineage": "",
+  "giant": "",
+  "castAbil": "INT",
+  "keen": "",
+  "hSkill": "",
+  "hfCantrip": "",
+  "picks": [],
+  "notes": "",
+  "sub": ""
+ },
+ "method": "array",
+ "roll": {
+  "sets": [],
+  "assign": {},
+  "count": 0
+ },
+ "base": {
+  "STR": 8,
+  "DEX": 13,
+  "CON": 14,
+  "INT": 15,
+  "WIS": 12,
+  "CHA": 10
+ },
+ "feats": {
+  "origin": {
+   "abil": "INT",
+   "cantrips": [
+    "minor-illusion",
+    "message"
+   ],
+   "spell": "comprehend-languages"
+  },
+  "L4": {
+   "name": "Ability Score Improvement",
+   "asiMode": "2",
+   "a": "INT"
+  },
+  "L8": {
+   "name": "Ability Score Improvement",
+   "asiMode": "11",
+   "a": "INT",
+   "b": "CON"
+  }
+ },
+ "spells": {
+  "cantrips": [
+   "fire-bolt",
+   "light",
+   "prestidigitation",
+   "mind-sliver"
+  ],
+  "book": [
+   "shield",
+   "detect-magic",
+   "find-familiar",
+   "magic-missile",
+   "identify",
+   "feather-fall",
+   "misty-step",
+   "see-invisibility",
+   "detect-thoughts",
+   "web",
+   "hold-person",
+   "counterspell",
+   "fireball",
+   "clairvoyance",
+   "fly",
+   "slow",
+   "arcane-eye",
+   "banishment",
+   "locate-creature",
+   "scrying",
+   "legend-lore",
+   "wall-of-force"
+  ],
+  "prepared": [
+   "shield",
+   "detect-magic",
+   "magic-missile",
+   "misty-step",
+   "web",
+   "counterspell",
+   "fireball",
+   "fly",
+   "arcane-eye",
+   "banishment",
+   "locate-creature",
+   "scrying",
+   "wall-of-force",
+   "legend-lore"
+  ],
+  "arcanum": {}
+ },
+ "equip": {
+  "cpkg": "A",
+  "bpkg": "A",
+  "armor": "",
+  "shield": false,
+  "weapons": [
+   "Dagger",
+   "Quarterstaff"
+  ],
+  "gear": "",
+  "coins": {
+   "cp": 0,
+   "sp": 0,
+   "ep": 0,
+   "gp": 0,
+   "pp": 0
+  },
+  "attune": [
+   "",
+   "",
+   ""
+  ],
+  "auto": true,
+  "req": [],
+  "reqDec": {}
+ },
+ "d": {
+  "name": "Punxsutawney Phil",
+  "player": "Test Player 3",
+  "age": "147 (groundhog years are long)",
+  "gender": "Male",
+  "height": "3'4\"",
+  "weight": "45 lb",
+  "eyes": "Black and beady",
+  "hair": "Brown fur, frosted with grey",
+  "skin": "",
+  "alignment": "",
+  "xp": "",
+  "holiday": "Groundhog Day",
+  "holidayHow": "Predicts six more weeks of winter, or an early spring, every February 2nd",
+  "langs": [
+   "Sylvan",
+   "Dwarvish"
+  ],
+  "langsX": [
+   "",
+   "",
+   ""
+  ],
+  "quirks": "Repeats the same morning routine exactly, every day. Hates seeing his own shadow. Hoards acorns in his spellbook.",
+  "appearance": "A plump, whiskered groundhog-folk in a tiny top hat and tweed waistcoat, spectacles perched on his nose.",
+  "backstory": "Phil foresaw Krampus's attack a full six weeks early, but no one believed a groundhog. Now he is determined to make sure the future he saw never comes true.",
+  "ideals": "Every prediction should be shared, even the bad ones.",
+  "bonds": "The town of Punxsutawney, and anyone who waits up for me on Groundhog Day.",
+  "flaws": "Has lived the same day so many times he sometimes forgets what has already happened."
+ }
+}
