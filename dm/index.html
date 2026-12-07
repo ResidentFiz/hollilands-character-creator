@@ -91,6 +91,7 @@ textarea{resize:vertical;line-height:1.45}
 .bstat{display:flex;flex-wrap:wrap;gap:4px 14px;background:var(--viobg);border-radius:8px;padding:6px 10px;margin:6px 0}.bstat i{font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.bh{font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.05em;color:var(--mute);margin:8px 0 2px!important}
 .bscores{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0}.bscores span{background:var(--viobg);border-radius:6px;text-align:center;padding:4px 0;line-height:1.15}.bscores i{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--mute)}.bscores b{display:block;font-size:16px}.bscores small{font-size:11px;color:var(--mute)}@media(max-width:640px){.bscores{grid-template-columns:repeat(3,1fr)}}
 .rv-cards{margin:14px 0 6px;border-top:1px solid var(--line);padding-top:10px}.rv-cards-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:8px}.rv-cards-h h3{margin:0}.rv-cards-h button{margin-left:auto}.rv-cframe{display:block;width:100%;max-width:600px;margin:0 auto;border:0;border-radius:10px;background:#e9e8e4}
+.hbtag{color:var(--vio);font-weight:700;font-size:13px;margin:2px 0}
 .reqcard{border:1.5px solid var(--line);border-radius:12px;padding:6px 14px 4px;margin:10px 0;background:rgba(255,255,255,.02)}.req-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0}.req-h b{font:700 18px Alegreya,serif}
 .reqst{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--viobg);border:1px solid var(--vio)}.st-approved .reqst{border-color:var(--ok);color:var(--ok);background:var(--goodbg)}.st-denied .reqst{border-color:var(--red);color:var(--red);background:var(--warnbg)}.st-changed .reqst,.st-pending .reqst{border-color:var(--gold);color:light-dark(#7a5a0e,#d9ad3c);background:light-dark(#fbf3dc,#2e2814)}
 .rv-req{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:6px 0 10px}.rv-ri{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.rv-ri:first-of-type{border-top:0}.rv-ri p{margin:4px 0}.rv-ra button{min-height:38px;padding:6px 14px}.rv-ra button:disabled{opacity:.45}.dlall{min-height:34px!important;padding:4px 12px!important;margin-left:4px}.rv-ra{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -405,14 +406,14 @@ window.RULES = (() => {
     ['Mace', 'S', 'm', '1d6', 'B', '', 'Sap'], ['Quarterstaff', 'S', 'm', '1d6', 'B', 'Versatile (1d8)', 'Topple'],
     ['Sickle', 'S', 'm', '1d4', 'S', 'Light', 'Nick'], ['Spear', 'S', 'm', '1d6', 'P', 'Thrown (20/60), Versatile (1d8)', 'Sap'],
     ['Dart', 'S', 'r', '1d4', 'P', 'Finesse, Thrown (20/60)', 'Vex'], ['Light Crossbow', 'S', 'r', '1d8', 'P', 'Ammunition (80/320), Loading, Two-Handed', 'Slow'],
-    ['Shortbow', 'S', 'r', '1d6', 'P', 'Ammunition (80/320), Two-Handed', 'Vex'], ['Sling', 'S', 'r', '1d4', 'B', 'Ammunition (30/120)', 'Slow'],
+    ['Shortbow', 'S', 'r', '1d6', 'P', 'Ammunition (80/320), Two-Handed', 'Vex'], ['Sling', 'S', 'r', '1d4', 'B', 'Ammunition (30/120)', 'Slow'], ['Boomerang', 'S', 'r', '1d4', 'B', 'Light, Thrown (60/120), Returning', 'Slow'],
     ['Battleaxe', 'M', 'm', '1d8', 'S', 'Versatile (1d10)', 'Topple'], ['Flail', 'M', 'm', '1d8', 'B', '', 'Sap'],
     ['Glaive', 'M', 'm', '1d10', 'S', 'Heavy, Reach, Two-Handed', 'Graze'], ['Greataxe', 'M', 'm', '1d12', 'S', 'Heavy, Two-Handed', 'Cleave'],
     ['Greatsword', 'M', 'm', '2d6', 'S', 'Heavy, Two-Handed', 'Graze'], ['Halberd', 'M', 'm', '1d10', 'S', 'Heavy, Reach, Two-Handed', 'Cleave'],
     ['Lance', 'M', 'm', '1d10', 'P', 'Heavy, Reach, Two-Handed (unless mounted)', 'Topple'], ['Longsword', 'M', 'm', '1d8', 'S', 'Versatile (1d10)', 'Sap'],
     ['Maul', 'M', 'm', '2d6', 'B', 'Heavy, Two-Handed', 'Topple'], ['Morningstar', 'M', 'm', '1d8', 'P', '', 'Sap'],
     ['Pike', 'M', 'm', '1d10', 'P', 'Heavy, Reach, Two-Handed', 'Push'], ['Rapier', 'M', 'm', '1d8', 'P', 'Finesse', 'Vex'],
-    ['Scimitar', 'M', 'm', '1d6', 'S', 'Finesse, Light', 'Nick'], ['Shortsword', 'M', 'm', '1d6', 'P', 'Finesse, Light', 'Vex'],
+    ['Scimitar', 'M', 'm', '1d6', 'S', 'Finesse, Light', 'Nick'], ['Bowie Knife', 'M', 'm', '1d6', 'S', 'Finesse, Light', 'Nick'], ['Shortsword', 'M', 'm', '1d6', 'P', 'Finesse, Light', 'Vex'],
     ['Trident', 'M', 'm', '1d8', 'P', 'Thrown (20/60), Versatile (1d10)', 'Topple'], ['Warhammer', 'M', 'm', '1d8', 'B', 'Versatile (1d10)', 'Push'],
     ['War Pick', 'M', 'm', '1d8', 'P', 'Versatile (1d10)', 'Sap'], ['Whip', 'M', 'm', '1d4', 'S', 'Finesse, Reach', 'Slow'],
     ['Blowgun', 'M', 'r', '1', 'P', 'Ammunition (25/100), Loading', 'Vex'], ['Hand Crossbow', 'M', 'r', '1d6', 'P', 'Ammunition (30/120), Light, Loading', 'Vex'],
@@ -1411,7 +1412,7 @@ function propsHTML(p) {
 function weaponInfo(w, c) {
   const masters = c && c.masteries ? c.masteries : (S.opts.masteries || []);
   const prof = c ? weaponProf(w, c.wp) : true, mine = masters.includes(w.n);
-  return `<p class="winfo">${w.cat === 'M' ? 'Martial' : 'Simple'} ${w.t === 'r' ? 'ranged' : 'melee'} weapon · <b>${esc(w.d)} ${esc(w.dt)}</b>${WT[w.n] != null ? ` · ${WT[w.n]} lb` : ''}${c ? (prof ? ' · <span class="okc">You’re proficient</span>' : ' · <span class="badc">Not proficient: no Proficiency Bonus on attacks</span>') : ''}</p>
+  return `${HOMEBREW_W[w.n] ? `<p class="hbtag">Hollilands homebrew · ${esc(HOMEBREW_W[w.n])}</p>` : ''}<p class="winfo">${w.cat === 'M' ? 'Martial' : 'Simple'} ${w.t === 'r' ? 'ranged' : 'melee'} weapon · <b>${esc(w.d)} ${esc(w.dt)}</b>${WT[w.n] != null ? ` · ${WT[w.n]} lb` : ''}${c ? (prof ? ' · <span class="okc">You’re proficient</span>' : ' · <span class="badc">Not proficient: no Proficiency Bonus on attacks</span>') : ''}</p>
   ${propsHTML(w.p)}
   <p><b>Mastery: ${esc(w.m)}</b> ${esc(MASTERY_INFO[w.m] || '')}${c ? (mine ? ' <span class="okc">(you can use this)</span>' : ' <span class="hint">(only if you pick this weapon for Weapon Mastery)</span>') : ''}</p>`;
 }
@@ -1422,7 +1423,7 @@ function armorInfo(a, c) {
   <p>${{ Light: 'Light armor suits nimble characters: your full Dex bonus adds to AC.', Medium: 'Medium armor balances protection and mobility: Dex adds up to +2.', Heavy: 'Heavy armor gives the best AC but ignores Dex. Great for Str-based fighters.' }[a.t]}${trained ? '' : ' <span class="badc">You aren’t trained with it: Disadvantage on Str and Dex checks, saves and attacks, and you can’t cast spells while wearing it.</span>'}</p>`;
 }
 function weaponTable(c) {
-  return `<div class="tblwrap"><table class="rtbl"><thead><tr><th>Weapon</th><th>Damage</th><th>Properties</th><th>Mastery</th></tr></thead><tbody>${['S', 'M'].map(cat => `<tr class="grp"><td colspan="4">${cat === 'S' ? 'Simple' : 'Martial'} weapons</td></tr>` + R.WEAPONS.filter(w => w.cat === cat).map(w => `<tr class="${c && !weaponProf(w, c.wp) ? 'np' : ''}"><td><b>${esc(w.n)}</b>${w.t === 'r' ? ' <small>ranged</small>' : ''}</td><td>${esc(w.d)} ${esc(w.dt)}</td><td>${esc(w.p || '—')}</td><td>${esc(w.m)}</td></tr>`).join('')).join('')}</tbody></table></div>
+  return `<div class="tblwrap"><table class="rtbl"><thead><tr><th>Weapon</th><th>Damage</th><th>Properties</th><th>Mastery</th></tr></thead><tbody>${['S', 'M'].map(cat => `<tr class="grp"><td colspan="4">${cat === 'S' ? 'Simple' : 'Martial'} weapons</td></tr>` + R.WEAPONS.filter(w => w.cat === cat).map(w => `<tr class="${c && !weaponProf(w, c.wp) ? 'np' : ''}"><td><b>${esc(w.n)}</b>${w.t === 'r' ? ' <small>ranged</small>' : ''}${HOMEBREW_W[w.n] ? ' <small class="hbtag">homebrew</small>' : ''}</td><td>${esc(w.d)} ${esc(w.dt)}</td><td>${esc(w.p || '—')}</td><td>${esc(w.m)}</td></tr>`).join('')).join('')}</tbody></table></div>
   <p class="hint">Faded rows are weapons you aren’t proficient with. Mastery properties: ${Object.keys(MASTERY_INFO).map(k => `<b>${k}</b>: ${esc(MASTERY_INFO[k])}`).join(' ')}</p>`;
 }
 function armorTable(c) {
@@ -1611,7 +1612,8 @@ const PACKS = {
   "Priest's Pack": [29, 'Backpack, Blanket, Holy Water, Lamp, 7 days of Rations, Robe, Tinderbox'],
   "Scholar's Pack": [22, 'Backpack, Book, Ink, Ink Pen, Lamp, 10 flasks of Oil, 10 sheets of Parchment, Tinderbox']
 };
-const WT = { Club: 2, Dagger: 1, Greatclub: 10, Handaxe: 2, Javelin: 2, 'Light Hammer': 2, Mace: 4, Quarterstaff: 4, Sickle: 2, Spear: 3, Dart: 0.25, 'Light Crossbow': 5, Shortbow: 2, Sling: 0, Battleaxe: 4, Flail: 2, Glaive: 6, Greataxe: 7, Greatsword: 6, Halberd: 6, Lance: 6, Longsword: 3, Maul: 10, Morningstar: 4, Pike: 18, Rapier: 2, Scimitar: 3, Shortsword: 2, Trident: 4, Warhammer: 5, 'War Pick': 2, Whip: 3, Blowgun: 1, 'Hand Crossbow': 3, 'Heavy Crossbow': 18, Longbow: 2, Musket: 10, Pistol: 3,
+const HOMEBREW_W = { 'Bowie Knife': 'A big outback knife. Same stats as a Scimitar, reflavored.', Boomerang: 'A curved throwing stick that comes back when it misses.' };
+const WT = { 'Bowie Knife': 1, Boomerang: 1, Club: 2, Dagger: 1, Greatclub: 10, Handaxe: 2, Javelin: 2, 'Light Hammer': 2, Mace: 4, Quarterstaff: 4, Sickle: 2, Spear: 3, Dart: 0.25, 'Light Crossbow': 5, Shortbow: 2, Sling: 0, Battleaxe: 4, Flail: 2, Glaive: 6, Greataxe: 7, Greatsword: 6, Halberd: 6, Lance: 6, Longsword: 3, Maul: 10, Morningstar: 4, Pike: 18, Rapier: 2, Scimitar: 3, Shortsword: 2, Trident: 4, Warhammer: 5, 'War Pick': 2, Whip: 3, Blowgun: 1, 'Hand Crossbow': 3, 'Heavy Crossbow': 18, Longbow: 2, Musket: 10, Pistol: 3,
   'Padded Armor': 8, 'Leather Armor': 10, 'Studded Leather Armor': 13, 'Hide Armor': 12, 'Chain Shirt': 20, 'Scale Mail': 45, Breastplate: 20, 'Half Plate Armor': 40, 'Ring Mail': 40, 'Chain Mail': 55, 'Splint Armor': 60, 'Plate Armor': 65, Shield: 6 };
 function invItems() {
   const C = S.cls && R.CLASSES[S.cls], out = [], add = (n, q = 1, note = '') => {
@@ -1931,7 +1933,7 @@ async function download(html) {
 }
 
 /* ---------- printable 3x5 cards ---------- */
-const PROP_INFO = {
+const PROP_INFO = { Returning: 'Hollilands homebrew: if your ranged attack with it misses, it flies back to your hand at the end of your turn (catching it takes no action).',
   Ammunition: 'Needs ammunition for each attack; recover half your spent ammo after a fight.',
   Finesse: 'Use Strength or Dexterity for attack and damage.',
   Heavy: 'Disadvantage on attacks unless Str 13+ (melee) or Dex 13+ (ranged).',
@@ -1979,7 +1981,7 @@ function cardsData(includeBook) {
   for (const { w, at } of wpns) {
     const props = w.p ? w.p.split(/,\s*(?![^()]*\))/) : [];
     const mastered = S.opts.masteries.includes(w.n);
-    cards.push(`<div class="card weapon"><div class="ch"><b>${esc(w.n)}</b><span>${w.cat === 'M' ? 'Martial' : 'Simple'} ${w.t === 'm' ? 'melee' : 'ranged'} weapon</span></div>
+    cards.push(`<div class="card weapon"><div class="ch"><b>${esc(w.n)}</b><span>${w.cat === 'M' ? 'Martial' : 'Simple'} ${w.t === 'm' ? 'melee' : 'ranged'} weapon${HOMEBREW_W[w.n] ? ' · Hollilands homebrew' : ''}</span></div>
       <div class="ws"><div><i>To hit</i><strong>${esc(at.atk)}</strong></div><div><i>Damage</i><strong>${esc(at.dmg)}</strong></div></div>
       <div class="cb f2">${props.map(p => { const k = p.replace(/\s*\(.*$/, ''); return `<p><b>${esc(p)}.</b> ${esc(PROP_INFO[k] || '')}</p>`; }).join('')}
       <p class="mas ${mastered ? 'on' : ''}"><b>Mastery: ${esc(w.m)}${mastered ? '' : ' (needs Weapon Mastery)'}.</b> ${esc(MASTERY_INFO[w.m] || '')}</p>${/Not proficient/.test(at.notes) ? '<p class="warnp">Not proficient: no Proficiency Bonus to hit.</p>' : ''}</div>
