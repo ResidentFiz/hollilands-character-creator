@@ -92,6 +92,7 @@ textarea{resize:vertical;line-height:1.45}
 .bscores{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0}.bscores span{background:var(--viobg);border-radius:6px;text-align:center;padding:4px 0;line-height:1.15}.bscores i{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--mute)}.bscores b{display:block;font-size:16px}.bscores small{font-size:11px;color:var(--mute)}@media(max-width:640px){.bscores{grid-template-columns:repeat(3,1fr)}}
 .rv-cards{margin:14px 0 6px;border-top:1px solid var(--line);padding-top:10px}.rv-cards-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:8px}.rv-cards-h h3{margin:0}.rv-cards-h button{margin-left:auto}.rv-cframe{display:block;width:100%;max-width:600px;margin:0 auto;border:0;border-radius:10px;background:#e9e8e4}
 .hbtag{color:var(--vio);font-weight:700;font-size:13px;margin:2px 0}
+optgroup{font-weight:700;font-style:normal}optgroup option{font-weight:400;padding-left:14px}
 .reqcard{border:1.5px solid var(--line);border-radius:12px;padding:6px 14px 4px;margin:10px 0;background:rgba(255,255,255,.02)}.req-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0}.req-h b{font:700 18px Alegreya,serif}
 .reqst{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--viobg);border:1px solid var(--vio)}.st-approved .reqst{border-color:var(--ok);color:var(--ok);background:var(--goodbg)}.st-denied .reqst{border-color:var(--red);color:var(--red);background:var(--warnbg)}.st-changed .reqst,.st-pending .reqst{border-color:var(--gold);color:light-dark(#7a5a0e,#d9ad3c);background:light-dark(#fbf3dc,#2e2814)}
 .rv-req{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:6px 0 10px}.rv-ri{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.rv-ri:first-of-type{border-top:0}.rv-ri p{margin:4px 0}.rv-ra button{min-height:38px;padding:6px 14px}.rv-ra button:disabled{opacity:.45}.dlall{min-height:34px!important;padding:4px 12px!important;margin-left:4px}.rv-ra{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -418,7 +419,7 @@ window.RULES = (() => {
     ['War Pick', 'M', 'm', '1d8', 'P', 'Versatile (1d10)', 'Sap'], ['Whip', 'M', 'm', '1d4', 'S', 'Finesse, Reach', 'Slow'],
     ['Blowgun', 'M', 'r', '1', 'P', 'Ammunition (25/100), Loading', 'Vex'], ['Hand Crossbow', 'M', 'r', '1d6', 'P', 'Ammunition (30/120), Light, Loading', 'Vex'],
     ['Heavy Crossbow', 'M', 'r', '1d10', 'P', 'Ammunition (100/400), Heavy, Loading, Two-Handed', 'Push'], ['Longbow', 'M', 'r', '1d8', 'P', 'Ammunition (150/600), Heavy, Two-Handed', 'Slow'],
-    ['Musket', 'M', 'r', '1d12', 'P', 'Ammunition (40/120), Loading, Two-Handed', 'Slow'], ['Pistol', 'M', 'r', '1d10', 'P', 'Ammunition (30/90), Loading', 'Vex']
+    ['Musket', 'M', 'r', '1d12', 'P', 'Ammunition (40/120), Loading, Two-Handed', 'Slow'], ['Pistol', 'M', 'r', '1d10', 'P', 'Ammunition (30/90), Loading', 'Vex'], ['Shotgun', 'M', 'r', '2d6', 'P', 'Ammunition (15/45), Loading, Two-Handed', 'Push']
   ].map(([n, cat, t, d, dt, p, m]) => ({ n, cat, t, d, dt: { B: 'Bludgeoning', P: 'Piercing', S: 'Slashing' }[dt], p, m }));
   // name, type, base, dexCap (null = no cap, 0 = none), stealthDis, strReq
   const ARMOR = [
@@ -1423,7 +1424,7 @@ function armorInfo(a, c) {
   <p>${{ Light: 'Light armor suits nimble characters: your full Dex bonus adds to AC.', Medium: 'Medium armor balances protection and mobility: Dex adds up to +2.', Heavy: 'Heavy armor gives the best AC but ignores Dex. Great for Str-based fighters.' }[a.t]}${trained ? '' : ' <span class="badc">You aren’t trained with it: Disadvantage on Str and Dex checks, saves and attacks, and you can’t cast spells while wearing it.</span>'}</p>`;
 }
 function weaponTable(c) {
-  return `<div class="tblwrap"><table class="rtbl"><thead><tr><th>Weapon</th><th>Damage</th><th>Properties</th><th>Mastery</th></tr></thead><tbody>${['S', 'M'].map(cat => `<tr class="grp"><td colspan="4">${cat === 'S' ? 'Simple' : 'Martial'} weapons</td></tr>` + R.WEAPONS.filter(w => w.cat === cat).map(w => `<tr class="${c && !weaponProf(w, c.wp) ? 'np' : ''}"><td><b>${esc(w.n)}</b>${w.t === 'r' ? ' <small>ranged</small>' : ''}${HOMEBREW_W[w.n] ? ' <small class="hbtag">homebrew</small>' : ''}</td><td>${esc(w.d)} ${esc(w.dt)}</td><td>${esc(w.p || '—')}</td><td>${esc(w.m)}</td></tr>`).join('')).join('')}</tbody></table></div>
+  return `<div class="tblwrap"><table class="rtbl"><thead><tr><th>Weapon</th><th>Damage</th><th>Properties</th><th>Mastery</th></tr></thead><tbody>${WGROUPS.map(([g, f]) => `<tr class="grp"><td colspan="4">${esc(g)}</td></tr>` + R.WEAPONS.filter(f).map(w => `<tr class="${c && !weaponProf(w, c.wp) ? 'np' : ''}"><td><b>${esc(w.n)}</b>${w.t === 'r' ? ' <small>ranged</small>' : ''}${HOMEBREW_W[w.n] ? ' <small class="hbtag">homebrew</small>' : ''}</td><td>${esc(w.d)} ${esc(w.dt)}</td><td>${esc(w.p || '—')}</td><td>${esc(w.m)}</td></tr>`).join('')).join('')}</tbody></table></div>
   <p class="hint">Faded rows are weapons you aren’t proficient with. Mastery properties: ${Object.keys(MASTERY_INFO).map(k => `<b>${k}</b>: ${esc(MASTERY_INFO[k])}`).join(' ')}</p>`;
 }
 function armorTable(c) {
@@ -1464,7 +1465,7 @@ function vEquipment() {
   <p class="acline">AC <b>${c.ac}</b> <small>${esc(c.acNote)}</small></p>${c.warn.map(w => `<p class="warn">${esc(w)}</p>`).join('')}
   <section class="choices"><h3>Weapons</h3>
    <div class="wlist">${e.weapons.map((w, i) => { const a = c.attacks.find(x => x.n === w); const wd = R.WEAPONS.find(x => x.n === w); return `<div class="wrow"><b>${esc(w)}</b><span>${a ? `${a.atk} to hit · ${esc(a.dmg)}` : ''}</span><button class="x" data-act="rmw" data-i="${i}" aria-label="Remove ${esc(w)}">Remove</button>${wd ? det('w-' + i + w, 'Read', weaponInfo(wd, c), 'mini wdet') : ''}</div>`; }).join('') || '<p class="hint">No weapons yet.</p>'}</div>
-   ${field('Add a weapon', sel('_addw', '', [['', ''], ...R.WEAPONS.map(w => [w.n, `${w.n} — ${w.d} ${w.dt}${weaponProf(w, c.wp) ? '' : ' (not proficient)'}`])].slice(1), 'Add…'))}
+   ${field('Add a weapon', `<select data-k="_addw"><option value="">Add…</option>${WGROUPS.map(([g, f]) => `<optgroup label="${esc(g)}">${R.WEAPONS.filter(f).map(w => `<option value="${esc(w.n)}">${esc(`${w.n} — ${w.d} ${w.dt}${HOMEBREW_W[w.n] ? ' (homebrew)' : ''}${weaponProf(w, c.wp) ? '' : ' (not proficient)'}`)}</option>`).join('')}</optgroup>`).join('')}</select>`)}
    ${det('w-all', 'Compare all weapons', weaponTable(c), 'mini')}
   </section>
   <section class="choices"><h3>Item requests</h3>
@@ -1612,8 +1613,10 @@ const PACKS = {
   "Priest's Pack": [29, 'Backpack, Blanket, Holy Water, Lamp, 7 days of Rations, Robe, Tinderbox'],
   "Scholar's Pack": [22, 'Backpack, Book, Ink, Ink Pen, Lamp, 10 flasks of Oil, 10 sheets of Parchment, Tinderbox']
 };
-const HOMEBREW_W = { 'Bowie Knife': 'A big outback knife. Same stats as a Scimitar, reflavored.', Boomerang: 'A curved throwing stick that comes back when it misses.' };
-const WT = { 'Bowie Knife': 1, Boomerang: 1, Club: 2, Dagger: 1, Greatclub: 10, Handaxe: 2, Javelin: 2, 'Light Hammer': 2, Mace: 4, Quarterstaff: 4, Sickle: 2, Spear: 3, Dart: 0.25, 'Light Crossbow': 5, Shortbow: 2, Sling: 0, Battleaxe: 4, Flail: 2, Glaive: 6, Greataxe: 7, Greatsword: 6, Halberd: 6, Lance: 6, Longsword: 3, Maul: 10, Morningstar: 4, Pike: 18, Rapier: 2, Scimitar: 3, Shortsword: 2, Trident: 4, Warhammer: 5, 'War Pick': 2, Whip: 3, Blowgun: 1, 'Hand Crossbow': 3, 'Heavy Crossbow': 18, Longbow: 2, Musket: 10, Pistol: 3,
+const HOMEBREW_W = { 'Bowie Knife': 'A big outback knife. Same stats as a Scimitar, reflavored.', Boomerang: 'A curved throwing stick that comes back when it misses.', Shotgun: 'A short-range firearm. Hits hard up close and blasts targets back.' };
+const FIREARMS = ['Musket', 'Pistol', 'Shotgun'];
+const WGROUPS = [['Simple melee', w => w.cat === 'S' && w.t === 'm'], ['Simple ranged', w => w.cat === 'S' && w.t === 'r'], ['Martial melee', w => w.cat === 'M' && w.t === 'm'], ['Martial ranged', w => w.cat === 'M' && w.t === 'r' && !FIREARMS.includes(w.n)], ['Firearms (martial)', w => FIREARMS.includes(w.n)]];
+const WT = { 'Bowie Knife': 1, Boomerang: 1, Shotgun: 8, Club: 2, Dagger: 1, Greatclub: 10, Handaxe: 2, Javelin: 2, 'Light Hammer': 2, Mace: 4, Quarterstaff: 4, Sickle: 2, Spear: 3, Dart: 0.25, 'Light Crossbow': 5, Shortbow: 2, Sling: 0, Battleaxe: 4, Flail: 2, Glaive: 6, Greataxe: 7, Greatsword: 6, Halberd: 6, Lance: 6, Longsword: 3, Maul: 10, Morningstar: 4, Pike: 18, Rapier: 2, Scimitar: 3, Shortsword: 2, Trident: 4, Warhammer: 5, 'War Pick': 2, Whip: 3, Blowgun: 1, 'Hand Crossbow': 3, 'Heavy Crossbow': 18, Longbow: 2, Musket: 10, Pistol: 3,
   'Padded Armor': 8, 'Leather Armor': 10, 'Studded Leather Armor': 13, 'Hide Armor': 12, 'Chain Shirt': 20, 'Scale Mail': 45, Breastplate: 20, 'Half Plate Armor': 40, 'Ring Mail': 40, 'Chain Mail': 55, 'Splint Armor': 60, 'Plate Armor': 65, Shield: 6 };
 function invItems() {
   const C = S.cls && R.CLASSES[S.cls], out = [], add = (n, q = 1, note = '') => {
