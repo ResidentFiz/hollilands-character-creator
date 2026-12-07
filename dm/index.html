@@ -89,6 +89,7 @@ textarea{resize:vertical;line-height:1.45}
 .tblwrap{overflow-x:auto}.rtbl{border-collapse:collapse;width:100%;font-size:14px}.rtbl th,.rtbl td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}.rtbl th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.rtbl tr.grp td{font-weight:700;background:var(--viobg)}.rtbl tr.np{opacity:.5}
 .toolnote{margin:-4px 0 6px;font-size:15px;color:var(--mute)}.toolnote b{color:var(--ink)}.tooldl{margin:0;display:grid;grid-template-columns:minmax(140px,auto) 1fr;gap:4px 14px}.tooldl dt{font-weight:700}.tooldl dd{margin:0;color:var(--mute)}@media(max-width:640px){.tooldl{grid-template-columns:1fr}.tooldl dd{margin-bottom:6px}}
 .bstat{display:flex;flex-wrap:wrap;gap:4px 14px;background:var(--viobg);border-radius:8px;padding:6px 10px;margin:6px 0}.bstat i{font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.bh{font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.05em;color:var(--mute);margin:8px 0 2px!important}
+.bscores{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0}.bscores span{background:var(--viobg);border-radius:6px;text-align:center;padding:4px 0;line-height:1.15}.bscores i{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--mute)}.bscores b{display:block;font-size:16px}.bscores small{font-size:11px;color:var(--mute)}@media(max-width:640px){.bscores{grid-template-columns:repeat(3,1fr)}}
 .reqcard{border:1.5px solid var(--line);border-radius:12px;padding:6px 14px 4px;margin:10px 0;background:rgba(255,255,255,.02)}.req-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0}.req-h b{font:700 18px Alegreya,serif}
 .reqst{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--viobg);border:1px solid var(--vio)}.st-approved .reqst{border-color:var(--ok);color:var(--ok);background:var(--goodbg)}.st-denied .reqst{border-color:var(--red);color:var(--red);background:var(--warnbg)}.st-changed .reqst,.st-pending .reqst{border-color:var(--gold);color:light-dark(#7a5a0e,#d9ad3c);background:light-dark(#fbf3dc,#2e2814)}
 .rv-req{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:6px 0 10px}.rv-ri{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.rv-ri:first-of-type{border-top:0}.rv-ri p{margin:4px 0}.rv-ra button{min-height:38px;padding:6px 14px}.rv-ra button:disabled{opacity:.45}.dlall{min-height:34px!important;padding:4px 12px!important;margin-left:4px}.rv-ra{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -160,6 +161,8 @@ body.wide .wrap{grid-template-columns:200px minmax(0,1fr)}body.wide #side{displa
 :root[data-theme=dark] .top .scene path:first-child{fill:#0d1613}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top .scene path:first-child{fill:#0d1613}}
 </style>
 <style id="sheet-css">
+.cs .bscores{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:2px 0}.cs .bscores span{background:#f3eee7;text-align:center;line-height:1.1;padding:1px 0}.cs .bscores i{display:block;font-style:normal;font-size:.75em;font-weight:700;color:#6b4a2b}.cs .bscores b{display:block}.cs .bscores small{font-size:.75em}
+
 .cs .bstat{display:flex;flex-wrap:wrap;gap:1px 10px;background:#f3eee7;padding:2px 5px;margin:2px 0}.cs .bstat i{font-style:normal;font-size:.8em;text-transform:uppercase;color:#6b4a2b;font-weight:700}.cs .bh{font-weight:700;color:#6b4a2b;text-transform:uppercase;font-size:.8em;margin:3px 0 0}.cs-beast{break-inside:avoid;margin-bottom:4px}
 
 .cs .act{white-space:nowrap;--icon-cut:#fff}.cs .act b,.cs .act i{all:unset}.cs .act b{font-weight:700}.cs .act i{font-style:italic}.cs .act svg{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.08em}.cs .act-a{color:#d0021b}.cs .act-b{color:#1e6a49}.cs .act-r{color:#a87414}.cs .act-r svg{color:#d39a2e}
@@ -651,7 +654,7 @@ function syncCustom() {
 /* ---------- state ---------- */
 const blank = () => ({
   v: 1, step: 'start', level: 1, phbOnly: false, hpMode: 'roll', hpRolls: {},
-  cls: null, sub: null, skills: [], opts: { masteries: [], plans: [], plansOther: '', tools: [], exp: [], meta: [], invoc: [], order: '', blessed: '', tool: '', primal: '', fury: '', scholar: '', pk: '', forms: '', wild: [], subNotes: '' },
+  cls: null, sub: null, skills: [], opts: { masteries: [], plans: [], plansOther: '', tools: [], exp: [], meta: [], invoc: [], order: '', blessed: '', tool: '', primal: '', fury: '', scholar: '', pk: '', forms: '', wild: [], companion: '', companionKind: '', familiar: '', familiarType: 'Fey', steedLook: '', steedType: 'Celestial', subNotes: '' },
   cbg: { name: '', desc: '', abil: ['', '', ''], feat: '', skills: ['', ''], tool: '', equip: '', notes: '' },
   csp: { name: '', desc: '', type: 'Humanoid', size: 'Medium', speed: 30, dv: 0, res: '', skill: '', traits: [{ name: '', text: '' }], notes: '' },
   bg: null, bgTool: '', bgBonus: { mode: '21', a: '', b: '' },
@@ -1112,6 +1115,7 @@ function vClass() {
   }
   if (S.cls === 'wizard' && L >= 2) out += field('Scholar (Expertise)', sel('opts.scholar', S.opts.scholar, ['Arcana', 'History', 'Investigation', 'Medicine', 'Nature', 'Religion'].map(s => [s, s, !derive().skills.find(x => x.n === s).prof])), 'Pick a skill you are proficient in.');
   out += hpBlock(C, L);
+  out += companionUI(derive());
   if (L >= 3 && S.sub) out += field('Subclass choices & notes', txt('opts.subNotes', 'e.g. Land type: Temperate; Savant spells: Shield, Misty Step'), 'Anything your subclass asks you to pick.');
   return out + '</section>';
 }
@@ -1316,7 +1320,7 @@ function vSpells() {
     else ctl = `<label class="tick"><input type="checkbox" data-act="spell" data-list="prepared" data-v="${s.id}" data-n="${k.prepared}" ${sp.prepared.includes(s.id) ? 'checked' : ''}>Prepared</label>`;
     return `<div class="sp"><div class="ctl">${ctl}</div>${det('sp-' + s.id, `<b>${esc(s.n)}</b> <span class="meta">${esc(s.sc.replace(/^Level \d+ |Cantrip$/g, ''))} · ${esc(s.ct.replace(/ or R(itual)?/, '').split(',')[0])} · ${esc(s.r)}${conc ? ' · <i>C</i>' : ''}${rit ? ' · <i>R</i>' : ''}${mat ? ' · <i>M</i>' : ''}</span>${s.src !== PHB ? ` <span class="src">${esc(s.src)}</span>` : ''}`, `<p class="meta">Components: ${esc(s.cp)} · Duration: ${esc(s.d)}</p>${fmt(s.txt)}<p><a href="https://dnd2024.wikidot.com/spell:${s.id}" target="_blank" rel="noopener">Open on the wiki</a></p>`)}</div>`;
   }).join('') || '<p class="hint">No spells match.</p>'}</div>`;
-  return head + tabs + table + others;
+  return head + tabs + table + others + familiarSteedUI(derive());
 }
 
 function pkgWeapons(t) { const out = []; R.WEAPONS.forEach(w => { if (new RegExp('\\b' + w.n + 's?\\b').test(t)) out.push(w.n); }); return out; }
@@ -1331,6 +1335,73 @@ function reqEditor(r, i) {
    <div class="actions"><button class="x" data-act="rmreq" data-i="${i}">Remove request</button></div></div>`;
 }
 
+/* ---------- companions: primal companion, familiar, steed ---------- */
+const MODF = v => Math.floor((v - 10) / 2), SGN = n => (n >= 0 ? '+' : '') + n;
+function hasSpellAny(id, c) {
+  const sp = S.spells || {};
+  if ((sp.prepared || []).includes(id) || (sp.book || []).includes(id) || (sp.cantrips || []).includes(id)) return true;
+  if (c && c.extra && c.extra.some(x => x.s === id)) return true;
+  return Object.values(S.feats || {}).some(f => f && f.spell === id);
+}
+function hasFamiliar(c) { return hasSpellAny('find-familiar', c) || (S.cls === 'warlock' && (S.opts.invoc || []).some(x => /Pact of the Chain/i.test(x))); }
+function hasSteed(c) { return (S.cls === 'paladin' && S.level >= 5) || hasSpellAny('find-steed', c); }
+const COMP = {
+  land: { n: 'Beast of the Land', size: 'Medium', hpPer: 5, hd: 'd8', sp: '40 ft., Climb 40 ft.', sc: [14, 14, 15, 8, 14, 11], dv: 60,
+    traits: [['Primal Bond', 'Add your Proficiency Bonus to any ability check or saving throw the beast makes.']],
+    strike: (w, d) => `Melee Attack Roll: ${d.atk}, reach 5 ft. Hit: 1d8 + ${2 + w} Bludgeoning, Piercing or Slashing damage (chosen when summoned). If the beast moved at least 20 ft. straight toward the target first, +1d6 damage and a Large or smaller target is knocked Prone.` },
+  sky: { n: 'Beast of the Sky', size: 'Small', hpPer: 4, hd: 'd6', sp: '10 ft., Fly 60 ft.', sc: [6, 16, 13, 8, 14, 11], dv: 60,
+    traits: [['Flyby', 'The beast doesn’t provoke Opportunity Attacks when it flies out of an enemy’s reach.'], ['Primal Bond', 'Add your Proficiency Bonus to any ability check or saving throw the beast makes.']],
+    strike: (w, d) => `Melee Attack Roll: ${d.atk}, reach 5 ft. Hit: 1d4 + ${3 + w} Slashing damage.` },
+  sea: { n: 'Beast of the Sea', size: 'Medium', hpPer: 5, hd: 'd8', sp: '5 ft., Swim 60 ft.', sc: [14, 14, 15, 8, 14, 11], dv: 90,
+    traits: [['Amphibious', 'The beast can breathe air and water.'], ['Primal Bond', 'Add your Proficiency Bonus to any ability check or saving throw the beast makes.']],
+    strike: (w, d) => `Melee Attack Roll: ${d.atk}, reach 5 ft. Hit: 1d6 + ${2 + w} Bludgeoning or Piercing damage (chosen when summoned), and the target is Grappled (escape DC ${d.dc}).` }
+};
+function companionBlock(kind, c) {
+  const k = COMP[kind]; if (!k || !c) return null;
+  const L = S.level, w = c.M ? c.M.WIS : MODF(scores().WIS || 10), pb = PBof(L), d = { atk: SGN(c.cast ? c.cast.atk : pb + w), dc: c.cast ? c.cast.dc : 8 + pb + w };
+  const acts = [['Beast’s Strike', k.strike(w, d)]];
+  if (L >= 11) acts.unshift(['Bestial Fury', 'When you command the beast to take the Beast’s Strike action, it can make two attacks. Hunter’s Mark damage can apply to the first hit.']);
+  const bonus = L >= 7 ? [['Exceptional Training', 'When you use a Bonus Action to command the beast, it can also take the Dash, Disengage, Dodge or Help action as a Bonus Action. Its strikes can deal Force damage instead of their normal type.']] : [];
+  return { n: S.opts.companionKind ? `${S.opts.companionKind} (${k.n})` : k.n, size: k.size, type: 'Beast', ac: String(13 + w), hp: 5 * 0 + k.hpPer + k.hpPer * L, hd: `${L}${k.hd}`, sp: k.sp,
+    sc: k.sc, saves: k.sc.map(v => SGN(MODF(v) + pb)), senses: `Darkvision ${k.dv} ft., Passive Perception ${10 + MODF(14) + pb}`, traits: k.traits, actions: acts, bonus, pb };
+}
+function steedBlock(lvl, c) {
+  const t = S.opts.steedType || 'Celestial', pb = PBof(S.level), d = { atk: SGN(c && c.cast ? c.cast.atk : pb), dc: c && c.cast ? c.cast.dc : 8 + pb };
+  const dmg = { Celestial: 'Radiant', Fey: 'Psychic', Fiend: 'Necrotic' }[t];
+  const ba = { Celestial: ['Healing Touch (1/Long Rest)', `One creature within 5 ft. of the steed regains 2d8 + ${lvl} Hit Points.`], Fey: ['Fey Step (1/Long Rest)', 'The steed teleports, with its rider, to an unoccupied space up to 60 ft. away.'], Fiend: ['Fell Glare (1/Long Rest)', `One creature within 60 ft. that the steed can see makes a Wisdom save (DC ${d.dc}) or is Frightened until the end of your next turn.`] }[t];
+  return { n: S.opts.steedLook ? `${S.opts.steedLook} (Otherworldly Steed)` : 'Otherworldly Steed', size: 'Large', type: t, ac: String(10 + lvl), hp: 5 + 10 * lvl, hd: `${lvl}d10`, sp: '60 ft.' + (lvl >= 4 ? ', Fly 60 ft.' : ''),
+    sc: [18, 12, 14, 6, 12, 8], saves: [18, 12, 14, 6, 12, 8].map(v => SGN(MODF(v))), senses: 'Passive Perception 11 · Telepathy 1 mile (with you only)',
+    traits: [['Life Bond', 'When you regain Hit Points from a level 1+ spell, the steed regains the same amount if you’re within 5 ft. of it.']],
+    actions: [['Otherworldly Slam', `Melee Attack Roll: ${d.atk}, reach 5 ft. Hit: 1d8 + ${lvl} ${dmg} damage.`]], bonus: [ba], pb };
+}
+const SIX = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'];
+function blockHTML(b, opt = {}) {
+  const li = (arr, label) => arr && arr.length ? `<p class="bh">${label}</p>${arr.map(([n, t]) => `<p><b><i>${esc(n)}.</i></b> ${esc(t)}</p>`).join('')}` : '';
+  return `<div class="bstat"><span><i>AC</i> <b>${esc(b.ac)}</b></span>${b.hp != null ? `<span><i>HP</i> <b>${esc(b.hp)}</b>${b.hd ? ` (${esc(b.hd)})` : ''}</span>` : ''}<span><i>Speed</i> <b>${esc(b.sp)}</b></span></div>
+  <div class="bscores">${SIX.map((a, i) => `<span><i>${a}</i><b>${b.sc[i]}</b><small>${SGN(MODF(b.sc[i]))}${b.saves ? ' / save ' + b.saves[i] : ''}</small></span>`).join('')}</div>
+  <p class="hint">${esc(b.senses || '')}</p>${li(b.traits, 'Traits')}${li(b.actions, 'Actions')}${li(b.bonus, 'Bonus Actions')}${li(b.react, 'Reactions')}`;
+}
+function companionUI(c) {
+  let out = '';
+  if (S.cls === 'ranger' && S.sub === 'beast-master' && S.level >= 3) {
+    const b = companionBlock(S.opts.companion || 'land', c);
+    out += `<div class="grid2">${field('Primal companion', sel('opts.companion', S.opts.companion || '', [['', 'Choose…'], ['land', 'Beast of the Land'], ['sky', 'Beast of the Sky'], ['sea', 'Beast of the Sea']], ''))}${field('What kind of animal?', `<input type="text" data-k="opts.companionKind" data-soft="1" value="${esc(S.opts.companionKind || '')}" placeholder="e.g. wolf, hawk, dolphin">`)}</div>`
+      + (S.opts.companion ? det('comp-read', `Read: your ${esc(COMP[S.opts.companion].n)} at level ${S.level}`, blockHTML(b), 'mini') : '');
+  }
+  return out;
+}
+function familiarSteedUI(c) {
+  let out = '';
+  if (hasFamiliar(c)) {
+    const forms = (window.BEASTS || []).filter(b => b.cr === 0), f = forms.find(b => b.n === S.opts.familiar);
+    out += `<section class="choices"><h3>Your familiar</h3><p class="hint">Find Familiar gives you a spirit in animal form. It can’t attack, but it can scout, help, and deliver your touch spells.</p><div class="grid2">${field('Familiar form', sel('opts.familiar', S.opts.familiar || '', [['', 'Choose…'], ...forms.map(b => [b.n, b.n])], ''))}${field('Spirit type', sel('opts.familiarType', S.opts.familiarType || 'Fey', [['Celestial', 'Celestial'], ['Fey', 'Fey'], ['Fiend', 'Fiend']], ''))}</div>${f ? det('fam-read', `Read: ${esc(f.n)} familiar`, beastStats(f), 'mini') : ''}</section>`;
+  }
+  if (hasSteed(c)) {
+    const b = steedBlock(2, c);
+    out += `<section class="choices"><h3>Your steed</h3><p class="hint">Find Steed summons a loyal otherworldly mount.${S.cls === 'paladin' && S.level >= 5 ? ' As a paladin you always have it prepared and can cast it once per Long Rest without a spell slot.' : ''}</p><div class="grid2">${field('What does it look like?', `<input type="text" data-k="opts.steedLook" data-soft="1" value="${esc(S.opts.steedLook || '')}" placeholder="e.g. black warhorse, elk, dire wolf">`)}${field('Steed type', sel('opts.steedType', S.opts.steedType || 'Celestial', [['Celestial', 'Celestial (heals)'], ['Fey', 'Fey (teleports)'], ['Fiend', 'Fiend (frightens)']], ''))}</div>${det('steed-read', 'Read: your steed (cast with a level 2 slot)', blockHTML(b) + '<p class="hint">Each higher spell slot adds +1 AC, +10 HP and +1 damage. With a level 4+ slot it can fly 60 ft.</p>', 'mini')}</section>`;
+  }
+  return out;
+}
 /* ---------- "Read" helpers: weapons, armor, tools ---------- */
 function propsHTML(p) {
   if (!p) return '';
@@ -1501,6 +1572,7 @@ function sheetHTML() {
    ${c.feats.map(({ name }) => D.feats[name] ? `<h4>${esc(name)}</h4>${fmt(D.feats[name].text)}` : '').join('')}
    ${S.cls === 'warlock' ? S.opts.invoc.map(n => { const o = D.invocations.find(x => x.n === n); return o ? `<h4>${esc(n)} <small>Invocation</small></h4>${fmt(o.text)}` : ''; }).join('') : ''}
    ${S.cls === 'druid' && (S.opts.wild || []).length ? `<h4>Wild Shape forms</h4>${S.opts.wild.map(n => { const b = (window.BEASTS || []).find(x => x.n === n); return b ? `<div class="cs-beast"><p><b>${esc(b.n)}</b> <small>(${esc(b.size)} Beast, CR ${CRTXT(b.cr)})</small></p>${beastStats(b, { short: true })}</div>` : ''; }).join('')}` : ''}
+   ${(() => { const c2 = derive(), parts = []; if (S.cls === 'ranger' && S.sub === 'beast-master' && S.level >= 3 && S.opts.companion) { const b = companionBlock(S.opts.companion, c2); parts.push(`<div class="cs-beast"><h4>Primal companion: ${esc(b.n)}</h4>${blockHTML(b)}</div>`); } if (hasFamiliar(c2) && S.opts.familiar) { const f = (window.BEASTS || []).find(x => x.n === S.opts.familiar); if (f) parts.push(`<div class="cs-beast"><h4>Familiar: ${esc(f.n)} <small>(${esc(S.opts.familiarType || 'Fey')} spirit; can\u2019t attack)</small></h4>${beastStats(f, { short: true })}</div>`); } if (hasSteed(c2)) { const b = steedBlock(2, c2); parts.push(`<div class="cs-beast"><h4>Steed: ${esc(b.n)} <small>(level 2 slot)</small></h4>${blockHTML(b)}</div>`); } return parts.join(''); })()}
    ${S.cls === 'artificer' && S.opts.plans.length ? `<h4>Magic item plans <small>Replicate Magic Item</small></h4>${S.opts.plans.map(p => `<p><b>${esc(p)}.</b> ${esc((window.PLAN_INFO || {})[p.replace(/ \(A\)$/, '')] || '')}</p>`).join('')}` : ''}
    ${S.cls === 'sorcerer' ? S.opts.meta.map(n => { const o = D.metamagic.find(x => x.n === n); return o ? `<h4>${esc(n)} <small>${esc(o.cost)}</small></h4>${fmt(o.text)}` : ''; }).join('') : ''}
    ${rollRecord()}
@@ -1580,7 +1652,7 @@ function vSheet() {
   const st = stepStatus(), miss = STEPS.filter(([k]) => k !== 'sheet' && !st[k]).map(([, l]) => l);
   return `<h2>Character sheet</h2>
   ${miss.length ? `<p class="warn">Still to finish: ${miss.join(', ')}. The sheet fills in as you go.</p>` : `<p class="good">All steps complete. ${esc(S.d.name)} is ready for the table.</p>`}
-  <div class="actions"><button class="primary" data-act="dl-html">Download printable sheet</button><button class="primary" data-act="dl-cards">Download cards (spells, weapons, items, beasts)</button><button data-act="dl-json">Download character file</button><button data-act="copy-json">Copy character file</button><label class="filebtn">Import character file<input type="file" accept=".json,application/json" data-act="import"></label><button class="danger" data-act="reset">Start over</button></div>
+  <div class="actions"><button class="primary" data-act="dl-html">Download printable sheet</button><button class="primary" data-act="dl-cards">Download cards (spells, weapons, items, beasts &amp; companions)</button><button data-act="dl-json">Download character file</button><button data-act="copy-json">Copy character file</button><label class="filebtn">Import character file<input type="file" accept=".json,application/json" data-act="import"></label><button class="danger" data-act="reset">Start over</button></div>
   ${derive().cast && derive().cast.book ? `<label class="chk ${UI.cardsBook ? 'on' : ''}"><input type="checkbox" data-act="cardsbook" ${UI.cardsBook ? 'checked' : ''}>Include spellbook spells that aren\u2019t prepared on the cards</label>` : ''}
   <p class="hint">Cards are 3 × 5 inches, four to a landscape page, with dashed lines to cut along.</p>
   <p class="hint" id="msg" role="status"></p>
@@ -1922,18 +1994,39 @@ function cardsData(includeBook) {
   reqList().filter(r => r.kind !== 'weapon' && reqStatus(r) !== 'denied').forEach(r => cards.push(`<div class="card item"><div class="ch"><b>${esc(r.name || 'Requested item')}</b><span>${esc((REQ_KINDS.find(k => k[0] === r.kind) || [, 'Item'])[1])}</span></div>
       <div class="cb ${cardSize(((r.desc || '') + (r.why || '')).length * 2.5)}">${r.desc ? `<p>${esc(r.desc)}</p>` : ''}${r.why ? `<p><i>${esc(r.why)}</i></p>` : ''}${reqStatus(r) === 'approved' ? '' : '<p class="warnp">Requested: use only once your DM approves it.</p>'}</div>
       <div class="cf"><span>${who}</span><span>${reqStatus(r) === 'approved' ? 'DM-approved' : 'Pending DM approval'}</span></div></div>`));
-  // Wild Shape beast cards
-  if (S.cls === 'druid' && S.level >= 2) { const L = S.level, uses = L >= 17 ? 4 : L >= 6 ? 3 : 2, hrs = Math.floor(L / 2);
-    (S.opts.wild || []).forEach(n => { const b = (window.BEASTS || []).find(x => x.n === n); if (!b) return;
-      const body = beastStats(b, { short: false }), len = body.replace(/<[^>]+>/g, '').length;
-      cards.push(`<div class="card beast"><div class="ch"><b>${esc(b.n)}</b><span>${esc(b.size)} Beast · CR ${CRTXT(b.cr)} · Temp HP ${L}</span></div>
-      <div class="cb ${cardSize(len + 260)}">${body}<p class="rules"><b>Wild Shape:</b> Bonus Action, ${uses}/Long Rest (1 back on a Short Rest), up to ${hrs} hr. Keep your HP, Int/Wis/Cha, proficiencies and features; gain ${L} Temp HP. No spellcasting, but Concentration continues.</p></div>
-      <div class="cf"><span>${who}</span><span>Wild Shape form · SRD 5.2</span></div></div>`); }); }
   const sp0 = c.sp && c.sp.natural ? c.attacks.find(x => x.n === c.sp.natural.n) : null;
   if (sp0) cards.push(`<div class="card weapon"><div class="ch"><b>${esc(sp0.n)}</b><span>Natural weapon</span></div><div class="ws"><div><i>To hit</i><strong>${esc(sp0.atk)}</strong></div><div><i>Damage</i><strong>${esc(sp0.dmg)}</strong></div></div><div class="cb f2"><p>Counts as an Unarmed Strike you’re proficient with.</p></div><div class="cf"><span>${who}</span><span></span></div></div>`);
   return cards;
 }
-const CARD_CSS = `.act{white-space:nowrap;--icon-cut:#fff}.act b,.act i{all:unset}.act b{font-weight:700}.act i{font-style:italic}.act svg{display:inline}.act svg{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.1em}.act-a{color:#d0021b}.act-b{color:#1e6a49}.act-r{color:#a87414}.act-r svg{color:#d39a2e}@page{size:11in 8.5in;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:'Alegreya Sans',sans-serif;color:#1d1f24;background:#fff}
+function bigCardsData() {
+  const c = derive(), out = [], who = [esc(S.d.name || 'Unnamed hero'), c.C ? c.C.name + ' ' + S.level : ''].filter(Boolean).join(' · ');
+  const boxes = n => '<span class="boxes">' + '□'.repeat(n) + '</span>';
+  const card = (cls, title, sub, left, right, foot) => { const n = Math.max(left.replace(/<[^>]+>/g, '').length * 1.15, right.replace(/<[^>]+>/g, '').length); const z = n < 650 ? 'bz1' : n < 900 ? 'bz2' : n < 1250 ? 'bz3' : n < 1700 ? 'bz4' : 'bz5'; return `<div class="bigcard ${cls}"><div class="ch"><b>${title}</b><span>${sub}</span></div><div class="bc2 ${z}"><div class="bcl">${left}</div><div class="bcr">${right}</div></div><div class="cf"><span>${who}</span><span>${foot}</span></div></div>`; };
+  const split = b => { const h = blockHTML(b); const k = h.indexOf('<p class="bh">'); return k < 0 ? [h, ''] : [h.slice(0, k), h.slice(k)]; };
+  if (S.cls === 'druid' && S.level >= 2) { const L = S.level, uses = L >= 17 ? 4 : L >= 6 ? 3 : 2, hrs = Math.floor(L / 2);
+    (S.opts.wild || []).forEach(n => { const b = (window.BEASTS || []).find(x => x.n === n); if (!b) return;
+      const bb = { ac: b.ac, sp: b.sp, sc: [...b.sc.map(x => +x), '', '', ''].slice(0, 3).concat(['you', 'you', 'you']), senses: [b.skills ? 'Skills ' + b.skills : '', b.senses ? 'Senses ' + b.senses : '', b.res ? 'Resist ' + b.res : '', b.imm ? 'Immune ' + b.imm : ''].filter(Boolean).join(' · '), traits: b.traits, actions: b.actions, bonus: b.bonus, react: b.react };
+      const top = `<div class="bstat"><span><i>AC</i> <b>${esc(b.ac)}</b></span><span><i>Speed</i> <b>${esc(b.sp)}</b></span><span><i>Temp HP</i> <b>${L}</b></span></div><div class="bscores">${['STR', 'DEX', 'CON'].map((a, i) => `<span><i>${a}</i><b>${esc(b.sc[i])}</b><small>${esc(b.md[i])}</small></span>`).join('')}<span class="you"><i>INT · WIS · CHA</i><b>yours</b></span></div><p class="hint">${esc(bb.senses)}</p>`;
+      const acts = blockHTML({ ...bb, ac: '', sp: '', sc: [10, 10, 10, 10, 10, 10] }).replace(/^[\s\S]*?(<p class="bh">|$)/, '$1');
+      const rules = `<div class="rules"><p><b>Wild Shape</b> (Bonus Action): ${uses} uses per Long Rest, regain 1 on a Short Rest. Uses: ${boxes(uses)}</p><p>Lasts up to ${hrs} hour${hrs === 1 ? '' : 's'}. Keep your Hit Points, Int/Wis/Cha, skill and save proficiencies, and class features; gain ${L} Temporary Hit Points. You can’t cast spells, but Concentration continues. Revert as a Bonus Action, or when the Temp HP and duration run out.</p><p>Temp HP left: ________</p></div>`;
+      out.push(card('beast', esc(b.n), `${esc(b.size)} Beast · CR ${CRTXT(b.cr)}`, top + rules, acts, 'Wild Shape form · SRD 5.2'));
+    }); }
+  if (S.cls === 'ranger' && S.sub === 'beast-master' && S.level >= 3) {
+    (S.opts.companion ? [S.opts.companion] : ['land', 'sky', 'sea']).forEach(k => { const b = companionBlock(k, c); const [l, r] = split(b);
+      out.push(card('comp', esc(b.n), `${b.size} Beast · uses your PB (+${b.pb})`, l + `<div class="rules"><p><b>In combat</b> it acts on your turn and takes the Dodge action unless you use a Bonus Action to command it, or give up one of your attacks to have it use Beast’s Strike.</p><p><b>If it dies</b> (within the last hour): Magic action, touch it and spend a spell slot; it returns with full HP after 1 minute. Summon a new one after a Long Rest.</p><p>HP: ______ / ${b.hp}</p></div>`, r, 'Primal Companion'));
+    }); }
+  if (hasFamiliar(c) && S.opts.familiar) { const f = (window.BEASTS || []).find(x => x.n === S.opts.familiar); if (f) {
+    const b = { ac: f.ac, sp: f.sp, sc: f.sc.map(Number), senses: [f.skills ? 'Skills ' + f.skills : '', f.senses].filter(Boolean).join(' · '), traits: f.traits, actions: [], bonus: f.bonus, react: f.react };
+    const [l, r] = split(b);
+    out.push(card('fam', `${esc(f.n)} <small>familiar</small>`, `Tiny ${esc(S.opts.familiarType || 'Fey')} spirit (not a Beast)`, l + `<div class="rules"><p><b>Can’t attack</b>, but can take other actions (Help, Dash, Hide, Search…). It rolls its own Initiative.</p><p>HP: ______</p></div>`,
+      r + `<p class="bh">Find Familiar</p><p><b><i>Telepathy.</i></b> Within 100 ft. you can speak telepathically. As a Bonus Action you see and hear through it until the start of your next turn.</p><p><b><i>Deliver touch spells.</i></b> Within 100 ft., it can use its Reaction to deliver a touch-range spell you cast.</p><p><b><i>Dismiss / resummon.</i></b> Dismiss it to a pocket dimension, or recast the spell (1 hour or ritual) if it drops to 0 HP.</p>`, 'Find Familiar · SRD 5.2'));
+  } }
+  if (hasSteed(c)) { const b = steedBlock(2, c); const [l, r] = split(b);
+    out.push(card('steed', esc(b.n), `Large ${esc(b.type)} · cast with a level 2 slot`, l + `<div class="rules"><p><b>Higher slots:</b> +1 AC, +10 HP and +1 damage per level above 2; Fly 60 ft. with a level 4+ slot.</p><p>Shares your Initiative and acts as a controlled mount while you ride. Disappears at 0 HP or if you die.${S.cls === 'paladin' && S.level >= 5 ? ' Paladins can cast it once per Long Rest without a slot.' : ''}</p><p>HP: ______ / ${b.hp}</p></div>`, r, 'Find Steed · SRD 5.2'));
+  }
+  return out;
+}
+const CARD_CSS = `.act{white-space:nowrap;--icon-cut:#fff}.act b,.act i{all:unset}.act b{font-weight:700}.act i{font-style:italic}.act svg{display:inline}.act svg{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.1em}.act-a{color:#d0021b}.act-b{color:#1e6a49}.act-r{color:#a87414}.act-r svg{color:#d39a2e}@page{size:11in 8.5in;margin:0}@page big{size:8.5in 11in;margin:0}.page.big{page:big;width:8.5in;height:11in;grid-template-columns:8in;grid-template-rows:5in 5in;gap:.35in}.bigcard{width:8in;height:5in;border:.14in solid #6b4a2b;padding:.12in .18in;display:flex;flex-direction:column;overflow:hidden;background:#fff}.bigcard.comp{border-color:#1f6a49}.bigcard.fam{border-color:#5b4a8a}.bigcard.steed{border-color:#a8781c}.bigcard .ch{border-color:currentColor}.bigcard.beast .ch b{color:#5a3c1f}.bigcard.comp .ch b{color:#1f4a37}.bigcard.fam .ch b{color:#43356b}.bigcard.steed .ch b{color:#7a5410}.bigcard .ch b{font-size:18pt}.bc2{flex:1;display:grid;grid-template-columns:1fr 1.15fr;gap:.16in;overflow:hidden;font-size:8.6pt;line-height:1.28;margin-top:4px}.bc2 p{margin:0 0 3px}.bcl,.bcr{overflow:hidden}.bscores{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:3px 0}.bscores span{background:#f3eee7;text-align:center;padding:2px 0;line-height:1.1}.bscores i{display:block;font-style:normal;font-size:6.5pt;font-weight:700;color:#6b4a2b}.bscores b{display:block;font-size:11pt}.bscores small{font-size:6.5pt;color:#555}.bscores .you{grid-column:span 3}.bigcard .rules{font-size:7.6pt;background:#faf7f2;border:1px solid #e6dccd;padding:4px 6px;margin-top:4px}.bigcard .rules p{margin:0 0 2px}.boxes{letter-spacing:3px;font-size:11pt}.bc2.bz1{font-size:12pt}.bc2.bz2{font-size:10.8pt}.bc2.bz3{font-size:9.6pt}.bc2.bz4{font-size:8.6pt}.bc2.bz5{font-size:7.6pt}.bc2 .rules{font-size:.86em}.bc2 .bstat{font-size:1em}.bc2 .hint{font-size:.9em;color:#555}.bc2 .bh{font-size:.8em}*{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:'Alegreya Sans',sans-serif;color:#1d1f24;background:#fff}
 .page{width:11in;height:8.5in;display:grid;grid-template-columns:5in 5in;grid-template-rows:3in 3in;gap:.2in;place-content:center;break-after:page;page-break-after:always;overflow:hidden;position:relative}
 .page:last-child{break-after:auto;page-break-after:auto}
 .card{width:5in;height:3in;border:.14in solid #1f4a37;border-radius:0;padding:.1in .14in;display:flex;flex-direction:column;overflow:hidden;background:#fff}
@@ -1952,12 +2045,13 @@ em{font-style:normal;font-weight:700;color:#fff;background:#1f4a37;border-radius
 @media screen{body{background:#e9e8e4;padding:24px 12px}.page{margin:0 auto 20px;box-shadow:0 2px 10px rgba(0,0,0,.15);background:#fff}}
 @media print{.pr,.tip{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
 async function downloadCards() {
-  const cards = cardsData(!!UI.cardsBook);
-  if (!cards.length) { msg('No spells or weapons yet. Pick some first, then download your cards.'); return; }
+  const cards = cardsData(!!UI.cardsBook), big = bigCardsData();
+  if (!cards.length && !big.length) { msg('No spells, weapons, beasts or companions yet. Pick some first, then download your cards.'); return; }
   const pages = []; for (let i = 0; i < cards.length; i += 4) pages.push(`<section class="page">${actIcons(cards.slice(i, i + 4).join(''))}</section>`);
+  for (let i = 0; i < big.length; i += 2) pages.push(`<section class="page big">${actIcons(big.slice(i, i + 2).join(''))}</section>`);
   const data = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(S.d.name || 'Character')} — cards</title><link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>${CARD_CSS}</style></head><body><button class="pr" onclick="print()">Print</button><div class="tip">Print on letter paper, <b>landscape</b>, scale <b>100%</b> (not “fit to page”), margins <b>none</b> or default. Cut along the outside edge of each coloured border.</div>${pages.join('')}</body></html>`;
   const filename = (S.d.name || 'character').replace(/[^\w-]+/g, '_') + '-cards.html';
-  try { await saveFile(filename, data, 'text/html'); msg(`Saved ${filename}: ${cards.length} cards, 4 per page. Open it in your browser and print in landscape at 100% scale.`); }
+  try { await saveFile(filename, data, 'text/html'); msg(`Saved ${filename}: ${cards.length} small cards (3×5, 4 per landscape page)${big.length ? ` and ${big.length} large cards (5×8, 2 per portrait page)` : ''}. Open it in your browser and print at 100% scale; the browser switches page orientation for the large cards.`); }
   catch (e) { msg('The download didn’t go through' + (e && e.message === 'none' ? ' (not available in this view).' : '.')); }
 }
 function genericSpecies() {
