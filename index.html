@@ -666,7 +666,7 @@ const blank = () => ({
   feats: {},
   spells: { cantrips: [], book: [], prepared: [], arcanum: {} },
   equip: { cpkg: 'A', bpkg: 'A', armor: '', shield: false, weapons: [], gear: '', coins: { cp: 0, sp: 0, ep: 0, gp: 0, pp: 0 }, attune: ['', '', ''], auto: true, req: [], reqDec: {} },
-  d: { name: '', player: '', age: '', gender: '', height: '', weight: '', eyes: '', hair: '', skin: '', alignment: '', xp: '', holiday: '', holidayHow: '', langs: ['', ''], langsX: ['', '', ''], quirks: '', appearance: '', backstory: '', ideals: '', bonds: '', flaws: '' }
+  d: { name: '', player: '', age: '', gender: '', height: '', weight: '', eyes: '', hair: '', skin: '', xp: '', holiday: '', holidayHow: '', langs: ['', ''], langsX: ['', '', ''], quirks: '', appearance: '', backstory: '', ideals: '', bonds: '', flaws: '' }
 });
 function load() {
   try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.v === 1) return merge(blank(), j); } catch (e) { }
@@ -832,6 +832,14 @@ function derive() {
   const monk = S.cls === 'monk', ma = monk ? R.CLASSES.monk.maDie(L) : 0;
   const avgDie = d => { const m = d.match(/(\d+)d(\d+)/); return m ? m[1] * (+m[2] + 1) / 2 : +d; };
   const rage = S.cls === 'barbarian' ? ' (+' + R.CLASSES.barbarian.cols[1][1](L).slice(1) + ' raging)' : '';
+  // Shillelagh (2024): a Club or Quarterstaff uses your spellcasting ability for attack and damage, with a bigger die
+  const shilAb = (() => {
+    const cc = C && (C.caster || (C.subcaster && S.sub && C.subcaster[S.sub]));
+    if (cc && ((S.spells.cantrips || []).includes('shillelagh') || (S.spells.prepared || []).includes('shillelagh'))) return cc.ab;
+    const o = (S.feats || {}).origin; if (o && (o.cantrips || []).includes('shillelagh')) return o.abil || 'WIS';
+    return null;
+  })();
+  const shilDie = L >= 17 ? '2d6' : L >= 11 ? '1d12' : L >= 5 ? '1d10' : '1d8';
   for (const wn of S.equip.weapons) {
     const w = R.WEAPONS.find(x => x.n === wn); if (!w) continue;
     const monkW = monk && w.t === 'm' && (w.cat === 'S' || /Light/.test(w.p));
@@ -842,7 +850,10 @@ function derive() {
     const masteryOn = !!(C && C.masteries) && S.opts.masteries.includes(w.n);
     const arch = w.t === 'r' && has('Archery') ? 2 : 0;
     const notes = [w.p, masteryOn ? 'Mastery: ' + w.m : ''].filter(Boolean).join('; ') + (ab === 'STR' && rage ? rage : '');
-    attacks.push({ n: w.n, atk: sg(M[ab] + (prof ? PB : 0) + arch), dmg: `${die}${M[ab] ? sg(M[ab]) : ''} ${w.dt}`, notes: (prof ? '' : 'Not proficient; ') + notes });
+    if (shilAb && (w.n === 'Quarterstaff' || w.n === 'Club') && M[shilAb] > M[ab]) {
+      const sa = M[shilAb];
+      attacks.push({ n: w.n, atk: sg(sa + (prof ? PB : 0)), dmg: `${shilDie}${sa ? sg(sa) : ''} ${w.dt} or Force`, notes: `With Shillelagh (Bonus Action, lasts 1 minute): uses ${shilAb}${masteryOn ? '; Mastery: ' + w.m : ''}. Without it: ${sg(M[ab] + (prof ? PB : 0))}, ${die}${M[ab] ? sg(M[ab]) : ''}` });
+    } else attacks.push({ n: w.n, atk: sg(M[ab] + (prof ? PB : 0) + arch), dmg: `${die}${M[ab] ? sg(M[ab]) : ''} ${w.dt}`, notes: (prof ? '' : 'Not proficient; ') + notes });
   }
   for (const r of reqList()) {
     if (r.kind !== 'weapon' || !r.dmg) continue;
