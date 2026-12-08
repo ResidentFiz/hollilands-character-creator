@@ -1937,7 +1937,7 @@ async function saveFile(filename, data, type) {
 async function download(html) {
   const fn = (S.d.name || 'character').replace(/[^\w-]+/g, '_');
   let data, filename;
-  if (html) { data = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(S.d.name || 'Character')} — Hollilands hero</title><link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#fff;color:#1d1f24;font:13px/1.4 'Alegreya Sans',sans-serif}@media screen{body{background:#e9e8e4;padding:24px 12px}.cs{max-width:8.5in;margin:0 auto}.cs-page{padding:.4in;box-shadow:0 2px 10px rgba(0,0,0,.12)}}.pr{position:fixed;top:12px;right:12px;padding:10px 16px;font:inherit;font-weight:700;border:0;border-radius:8px;background:#b01f2e;color:#fff;cursor:pointer}@media print{.pr{display:none}}${$('#sheet-css').textContent}</style></head><body><button class="pr" onclick="print()">Print</button>${actIcons(sheetHTML())}</body></html>`; filename = fn + '-sheet.html'; }
+  if (html) { data = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(S.d.name || 'Character')} — Hollilands hero</title><link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#fff;color:#1d1f24;font:13px/1.4 'Alegreya Sans',sans-serif}@media screen{body{background:#e9e8e4;padding:24px 12px}.cs{max-width:8.5in;margin:0 auto}.cs-page{padding:.4in;box-shadow:0 2px 10px rgba(0,0,0,.12)}}.pr{position:fixed;top:12px;right:12px;padding:10px 16px;font:inherit;font-weight:700;border:0;border-radius:8px;background:#b01f2e;color:#fff;cursor:pointer}@media print{.pr{display:none}}${$('#sheet-css').textContent}</style></head><body><button class="pr" onclick="print()">Print</button>${actIcons(sheetHTML())}${(() => { const d = cardsDoc(false); return d.small || d.big ? `<style>${scopeCss(CARD_CSS, '.cardsec')}.cardsec .page{page:cards}.cardsec .page.big{page:big}.cardsec{font:inherit}@media screen{.cardsec{padding-top:10px}}.cardsec .page:first-child{break-before:page}</style><div class="cardsec">${d.pages}</div>` : ''; })()}</body></html>`; filename = fn + '-sheet.html'; }
   else { data = JSON.stringify(S, null, 1); filename = fn + '.json'; }
   try {
     await saveFile(filename, data, html ? 'text/html' : 'application/json');
@@ -2064,6 +2064,21 @@ em{font-style:normal;font-weight:700;color:#fff;background:#1f4a37;border-radius
 .tip{position:fixed;top:12px;left:12px;max-width:320px;font-size:13px;background:#fff;padding:8px 12px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 @media screen{body{background:#e9e8e4;padding:24px 12px}.page{margin:0 auto 20px;box-shadow:0 2px 10px rgba(0,0,0,.15);background:#fff}}
 @media print{.pr,.tip{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
+// Scope the card stylesheet under a wrapper so it can share one printable file with the character sheet.
+function scopeCss(css, pre) {
+  let out = '', i = 0;
+  while (i < css.length) {
+    const open = css.indexOf('{', i); if (open < 0) break;
+    const head = css.slice(i, open).trim();
+    let depth = 1, j = open + 1; while (j < css.length && depth) { if (css[j] === '{') depth++; else if (css[j] === '}') depth--; j++; }
+    const body = css.slice(open + 1, j - 1);
+    if (head.startsWith('@media')) out += `${head}{${scopeCss(body, pre)}}`;
+    else if (head.startsWith('@page')) out += (head === '@page' ? '@page cards' : head) + `{${body}}`;
+    else out += head.split(',').map(x => { x = x.trim(); return x === 'body' || x === 'html' ? pre : x === '*' ? `${pre} *` : `${pre} ${x}`; }).join(',') + `{${body}}`;
+    i = j;
+  }
+  return out;
+}
 function cardsDoc(preview) {
   const cards = cardsData(!!UI.cardsBook), big = bigCardsData();
   const pages = []; for (let i = 0; i < cards.length; i += 4) pages.push(`<section class="page">${actIcons(cards.slice(i, i + 4).join(''))}</section>`);
@@ -2071,7 +2086,7 @@ function cardsDoc(preview) {
   const nSmall = Math.ceil(cards.length / 4), nBig = Math.ceil(big.length / 2);
   const head = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(S.d.name || 'Character')} — cards</title><link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>${CARD_CSS}${preview ? '@media screen{body{padding:10px 0;margin:0}.page{zoom:.5;margin:0 auto 24px}}' : ''}</style></head><body>`;
   const tools = preview ? '' : `<button class="pr" onclick="print()">Print</button><div class="tip">Print on letter paper at scale <b>100%</b> (not “fit to page”), margins <b>none</b> or default. Small cards print landscape and large cards portrait; your browser switches automatically. Cut along the outside edge of each coloured border.</div>`;
-  return { html: head + tools + pages.join('') + '</body></html>', small: cards.length, big: big.length, height: Math.round(nSmall * (816 * .5 + 12) + nBig * (1056 * .5 + 12) + 20) };
+  return { html: head + tools + pages.join('') + '</body></html>', pages: pages.join(''), small: cards.length, big: big.length, height: Math.round(nSmall * (816 * .5 + 12) + nBig * (1056 * .5 + 12) + 20) };
 }
 async function downloadCards() {
   const d = cardsDoc(false);
