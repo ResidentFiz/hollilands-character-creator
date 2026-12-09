@@ -93,6 +93,7 @@ textarea{resize:vertical;line-height:1.45}
 .rv-cards{margin:14px 0 6px;border-top:1px solid var(--line);padding-top:10px}.rv-cards-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:8px}.rv-cards-h h3{margin:0}.rv-cards-h button{margin-left:auto}.rv-cframe{display:block;width:100%;max-width:600px;margin:0 auto;border:0;border-radius:10px;background:#e9e8e4}
 .hbtag{color:var(--vio);font-weight:700;font-size:13px;margin:2px 0}
 optgroup{font-weight:700;font-style:normal}optgroup option{font-weight:400;padding-left:14px}
+.wsnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 14px}.wsn{display:flex;flex-direction:column;gap:3px}.wsn span{font-size:13px;font-weight:700;color:var(--mute)}
 .reqcard{border:1.5px solid var(--line);border-radius:12px;padding:6px 14px 4px;margin:10px 0;background:rgba(255,255,255,.02)}.req-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0}.req-h b{font:700 18px Alegreya,serif}
 .reqst{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--viobg);border:1px solid var(--vio)}.st-approved .reqst{border-color:var(--ok);color:var(--ok);background:var(--goodbg)}.st-denied .reqst{border-color:var(--red);color:var(--red);background:var(--warnbg)}.st-changed .reqst,.st-pending .reqst{border-color:var(--gold);color:light-dark(#7a5a0e,#d9ad3c);background:light-dark(#fbf3dc,#2e2814)}
 .rv-req{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:6px 0 10px}.rv-ri{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.rv-ri:first-of-type{border-top:0}.rv-ri p{margin:4px 0}.rv-ra button{min-height:38px;padding:6px 14px}.rv-ra button:disabled{opacity:.45}.dlall{min-height:34px!important;padding:4px 12px!important;margin-left:4px}.rv-ra{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -657,7 +658,7 @@ function syncCustom() {
 /* ---------- state ---------- */
 const blank = () => ({
   v: 1, step: 'start', level: 1, phbOnly: false, hpMode: 'roll', hpRolls: {},
-  cls: null, sub: null, skills: [], opts: { masteries: [], plans: [], plansOther: '', tools: [], exp: [], meta: [], invoc: [], order: '', blessed: '', tool: '', primal: '', fury: '', scholar: '', pk: '', forms: '', wild: [], companion: '', companionKind: '', familiar: '', familiarType: 'Fey', steedLook: '', steedType: 'Celestial', subNotes: '' },
+  cls: null, sub: null, skills: [], opts: { masteries: [], plans: [], plansOther: '', tools: [], exp: [], meta: [], invoc: [], order: '', blessed: '', tool: '', primal: '', fury: '', scholar: '', pk: '', forms: '', wild: [], wildNames: {}, companion: '', companionKind: '', familiar: '', familiarType: 'Fey', steedLook: '', steedType: 'Celestial', subNotes: '' },
   cbg: { name: '', desc: '', abil: ['', '', ''], feat: '', skills: ['', ''], tool: '', equip: '', notes: '' },
   csp: { name: '', desc: '', type: 'Humanoid', size: 'Medium', speed: 30, dv: 0, res: '', skill: '', traits: [{ name: '', text: '' }], notes: '' },
   bg: null, bgTool: '', bgBonus: { mode: '21', a: '', b: '' },
@@ -676,6 +677,7 @@ function merge(a, b) { for (const k in b) { if (b[k] && typeof b[k] === 'object'
 let saveT = 0;
 let savedOK = null;
 function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); savedOK = new Date(); } catch (e) { savedOK = false; } const el = $('#savenote'); if (el) el.textContent = saveNote(); }, 250); }
+window.addEventListener('pagehide', () => { if (saveT && S) { clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } } });
 function saveNote() { return savedOK === false ? 'This browser isn\u2019t saving progress. Download your character file before you leave.' : 'Progress saves automatically in this browser. Come back on the same device and browser to pick up where you left off.'; }
 function getP(path) { return path.split('.').reduce((o, k) => o == null ? o : o[k], S); }
 function setP(path, val) { const ks = path.split('.'); let o = S; ks.slice(0, -1).forEach((k, i) => { if (o[k] == null) o[k] = /^\d+$/.test(ks[i + 1]) ? [] : {}; o = o[k]; }); o[ks.at(-1)] = val; }
@@ -926,7 +928,7 @@ function derive() {
   if (S.cls === 'warlock' && S.opts.invoc.length) choiceNotes.push('Invocations: ' + S.opts.invoc.join(', '));
   if (S.cls === 'bard' && L >= 2) choiceNotes.push(`Jack of All Trades: +${Math.floor(PB / 2)} to skill checks you aren\u2019t proficient in (half-filled dots)`);
   if (S.cls === 'bard') choiceNotes.push(`Bardic Inspiration: d${R.CLASSES.bard.cols[0][1](L).slice(1)}, ${Math.max(1, M.CHA)}/Long Rest`);
-  if (S.cls === 'druid' && L >= 2) { const wf = [...(S.opts.wild || []).filter(n => (window.BEASTS || []).some(b => b.n === n)), ...String(S.opts.forms || '').split(',').map(x => x.trim()).filter(Boolean)]; if (wf.length) choiceNotes.push('Wild Shape forms: ' + wf.join(', ')); }
+  if (S.cls === 'druid' && L >= 2) { const wf = [...(S.opts.wild || []).filter(n => (window.BEASTS || []).some(b => b.n === n)).map(wsName), ...String(S.opts.forms || '').split(',').map(x => x.trim()).filter(Boolean)]; if (wf.length) choiceNotes.push('Wild Shape forms: ' + wf.join(', ')); }
   if (S.cls === 'artificer' && L >= 2) { const pl = [...S.opts.plans, S.opts.plansOther].filter(Boolean); if (pl.length) choiceNotes.push('Plans known: ' + pl.join(', ')); choiceNotes.push(`Replicate Magic Item: up to ${C.items(L)} items`); }
   if (S.opts.subNotes) choiceNotes.push(S.opts.subNotes);
   if (S.spo.notes && sp && (sp.generic || sp.review)) choiceNotes.push(sp.name + ': ' + S.spo.notes);
@@ -1454,6 +1456,24 @@ function beastStats(b, opts = {}) {
   ${li(b.traits, opts.short ? '' : 'Traits')}${li(b.actions, 'Actions')}${li(b.bonus, 'Bonus Actions')}${li(b.react, 'Reactions')}`;
 }
 function wildLimits(L) { const base = L >= 8 ? 1 : L >= 4 ? 0.5 : 0.25, moon = S.cls === 'druid' && S.sub === 'circle-of-the-moon' && L >= 3; return { cr: moon ? Math.max(base, Math.floor(L / 3)) : base, fly: L >= 8, n: L >= 8 ? 8 : L >= 4 ? 6 : 4, moon, dragon: moon && L >= 9 }; }
+/* Reflavor names for Wild Shape forms: same stats, new look. Suggestions only; players can type anything. */
+const REFLAVOR = {
+  'Rat': ['Zodiac Rat', 'Mouse', 'Hamster'], 'Giant Rat': ['Zodiac Rat', 'Big Rat'], 'Rhinoceros': ['Ox', 'Zodiac Ox', 'Bull'], 'Draft Horse': ['Ox', 'Yak'], 'Elk': ['Reindeer', 'Moose', 'Ox'],
+  'Tiger': ['Zodiac Tiger', 'Snow Tiger'], 'Saber-Toothed Tiger': ['Tiger', 'Zodiac Tiger', 'Snow Leopard'], 'Panther': ['Black Cat', 'Leopard'], 'Lion': ['Guardian Lion', 'Foo Dog'],
+  'Cat': ['Rabbit', 'Zodiac Rabbit', 'House Cat'], 'Deer': ['Rabbit', 'Reindeer', 'Fawn'], 'Gold Dragon Wyrmling': ['Dragon', 'Zodiac Dragon', 'Lung (celestial dragon)'],
+  'Constrictor Snake': ['Snake', 'Zodiac Snake', 'Python'], 'Giant Constrictor Snake': ['Snake', 'Zodiac Snake', 'Great Serpent'], 'Venomous Snake': ['Snake', 'Cobra'], 'Giant Venomous Snake': ['Snake', 'Zodiac Snake'],
+  'Warhorse': ['Horse', 'Zodiac Horse', 'Headless Horseman’s steed'], 'Riding Horse': ['Horse', 'Zodiac Horse', 'Pony'], 'Pony': ['Horse', 'Shetland Pony'],
+  'Goat': ['Zodiac Goat', 'Sheep', 'Ram'], 'Giant Goat': ['Zodiac Goat', 'Ram', 'Mountain Goat'], 'Ape': ['Monkey', 'Zodiac Monkey', 'Gorilla'], 'Baboon': ['Monkey', 'Zodiac Monkey'],
+  'Pteranodon': ['Rooster', 'Zodiac Rooster', 'Giant Crane'], 'Blood Hawk': ['Rooster', 'Zodiac Rooster'], 'Eagle': ['Rooster', 'Bald Eagle'], 'Hawk': ['Rooster', 'Falcon'], 'Raven': ['Crow', 'Magpie'], 'Owl': ['Snowy Owl'],
+  'Dire Wolf': ['Big Dog', 'Dog', 'Zodiac Dog', 'Winter Wolf'], 'Wolf': ['Dog', 'Zodiac Dog', 'Husky'], 'Mastiff': ['Dog', 'Zodiac Dog', 'Big Dog', 'Sled Dog'], 'Jackal': ['Dog', 'Fox', 'Coyote'], 'Hyena': ['Dog', 'Wild Dog'],
+  'Boar': ['Pig', 'Zodiac Pig', 'Hog'], 'Giant Boar': ['Pig', 'Zodiac Pig', 'Giant Hog'], 'Brown Bear': ['Grizzly', 'Panda'], 'Black Bear': ['Panda', 'Cub'], 'Polar Bear': ['Snow Bear'],
+  'Giant Badger': ['Groundhog', 'Wolverine'], 'Badger': ['Groundhog', 'Hedgehog'], 'Giant Frog': ['Toad'], 'Crocodile': ['Alligator'], 'Killer Whale': ['Orca'], 'Hunter Shark': ['Great White']
+};
+function wsName(n) { const a = ((S.opts.wildNames || {})[n] || '').trim(); return a ? `${a} (${n})` : n; }
+function wildNamesUI() {
+  const cur = S.opts.wild || []; if (!cur.length) return '';
+  return fieldG('Name your forms (optional)', `<p class="hint">Reflavor a form to fit your character. The stats stay the same; only the name and look change. Pick a suggestion from the list or type your own.</p><div class="wsnames">${cur.map((n, i) => `<label class="wsn"><span>${esc(n)}</span><input type="text" list="wsdl-${i}" data-k="opts.wildNames.${esc(n)}" data-soft="1" value="${esc((S.opts.wildNames || {})[n] || '')}" placeholder="${esc((REFLAVOR[n] || [])[0] ? 'e.g. ' + REFLAVOR[n][0] : 'Keep the name')}"><datalist id="wsdl-${i}">${(REFLAVOR[n] || []).map(x => `<option value="${esc(x)}">`).join('')}</datalist></label>`).join('')}</div>`);
+}
 function wildShapePicker(L) {
   S.opts.wild = (S.opts.wild || []).filter(n => (window.BEASTS || []).some(b => b.n === n));
   const lim = wildLimits(L), cur = S.opts.wild || [], list = (window.BEASTS || []).filter(b => b.cr <= lim.cr && (lim.fly || !b.fly) && (!b.house || lim.dragon));
@@ -1461,7 +1481,7 @@ function wildShapePicker(L) {
   const groups = [...new Set(list.map(b => b.cr))];
   return fieldG(`Wild Shape known forms <b>${total}/${lim.n}</b>`, `<p class="hint">You can turn into beasts up to <b>CR ${CRTXT(lim.cr)}</b>${lim.moon ? ' (Circle Forms)' : ''}${lim.fly ? '' : ', but <b>no flying beasts</b> until druid level 8'}.${lim.dragon ? ' <b>Hollilands house rule:</b> you can also learn the <b>Gold Dragon Wyrmling</b> as one of your forms, even though it isn\u2019t a Beast.' : ''} While shaped you keep your own Hit Points and gain Temporary Hit Points equal to your druid level. You use the beast\u2019s AC, speeds, Str/Dex/Con and attacks. Tap <b>Read</b> for each beast\u2019s stats.</p>` +
     groups.map(cr => `<div class="tier"><small>Challenge rating ${CRTXT(cr)}</small><div class="checks">${list.filter(b => b.cr === cr).map(b => { const on = cur.includes(b.n), dis = !on && total >= lim.n; return `<div class="plan"><label class="chk ${on ? 'on' : ''} ${dis ? 'dis' : ''}"><input type="checkbox" data-act="pickarr" data-k="opts.wild" data-v="${esc(b.n)}" data-n="${lim.n - other}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}>${esc(b.n)}</label><details data-det="ws-${esc(b.n)}" ${UI.open['ws-' + b.n] ? 'open' : ''}><summary>Read</summary><p><b>${esc(b.size)} ${b.type || 'Beast'} · CR ${CRTXT(b.cr)}</b>${b.house ? ' <small>(Hollilands house rule)</small>' : ''}</p>${beastStats(b)}</details></div>`; }).join('')}</div></div>`).join(''))
-    + '<p class="hint srdnote">Beast stat blocks: System Reference Document 5.2 by Wizards of the Coast LLC, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>' + field('Other forms', `<input type="text" data-k="opts.forms" data-soft="1" value="${esc(S.opts.forms || '')}" placeholder="Any other beast you and your DM agree on, separated by commas">`, 'Each one counts toward your known forms.');
+    + wildNamesUI() + '<p class="hint srdnote">Beast stat blocks: System Reference Document 5.2 by Wizards of the Coast LLC, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>' + field('Other forms', `<input type="text" data-k="opts.forms" data-soft="1" value="${esc(S.opts.forms || '')}" placeholder="Any other beast you and your DM agree on, separated by commas">`, 'Each one counts toward your known forms.');
 }
 function vEquipment() {
   const c = derive(), C = c.C, b = S.bg && D.backgrounds[S.bg], e = S.equip;
@@ -1587,7 +1607,7 @@ function sheetHTML() {
    ${c.sp ? `<h4>${c.sp.name} traits</h4>${D.species[S.sp].traits.map(t => `<p><b>${esc(t.name)}.</b> ${esc(t.text.replace(/\n/g, ' '))}</p>`).join('')}` : ''}
    ${c.feats.map(({ name }) => D.feats[name] ? `<h4>${esc(name)}</h4>${fmt(D.feats[name].text)}` : '').join('')}
    ${S.cls === 'warlock' ? S.opts.invoc.map(n => { const o = D.invocations.find(x => x.n === n); return o ? `<h4>${esc(n)} <small>Invocation</small></h4>${fmt(o.text)}` : ''; }).join('') : ''}
-   ${S.cls === 'druid' && (S.opts.wild || []).length ? `<h4>Wild Shape forms</h4>${S.opts.wild.map(n => { const b = (window.BEASTS || []).find(x => x.n === n); return b ? `<div class="cs-beast"><p><b>${esc(b.n)}</b> <small>(${esc(b.size)} ${b.type || 'Beast'}, CR ${CRTXT(b.cr)})</small></p>${beastStats(b, { short: true })}</div>` : ''; }).join('')}` : ''}
+   ${S.cls === 'druid' && (S.opts.wild || []).length ? `<h4>Wild Shape forms</h4>${S.opts.wild.map(n => { const b = (window.BEASTS || []).find(x => x.n === n); return b ? `<div class="cs-beast"><p><b>${esc(wsName(b.n))}</b> <small>(${esc(b.size)} ${b.type || 'Beast'}, CR ${CRTXT(b.cr)})</small></p>${beastStats(b, { short: true })}</div>` : ''; }).join('')}` : ''}
    ${(() => { const c2 = derive(), parts = []; if (S.cls === 'ranger' && S.sub === 'beast-master' && S.level >= 3 && S.opts.companion) { const b = companionBlock(S.opts.companion, c2); parts.push(`<div class="cs-beast"><h4>Primal companion: ${esc(b.n)}</h4>${blockHTML(b)}</div>`); } if (hasFamiliar(c2) && S.opts.familiar) { const f = (window.BEASTS || []).find(x => x.n === S.opts.familiar); if (f) parts.push(`<div class="cs-beast"><h4>Familiar: ${esc(f.n)} <small>(${esc(S.opts.familiarType || 'Fey')} spirit; can\u2019t attack)</small></h4>${beastStats(f, { short: true })}</div>`); } if (hasSteed(c2)) { const b = steedBlock(2, c2); parts.push(`<div class="cs-beast"><h4>Steed: ${esc(b.n)} <small>(level 2 slot)</small></h4>${blockHTML(b)}</div>`); } return parts.join(''); })()}
    ${S.cls === 'artificer' && S.opts.plans.length ? `<h4>Magic item plans <small>Replicate Magic Item</small></h4>${S.opts.plans.map(p => `<p><b>${esc(p)}.</b> ${esc((window.PLAN_INFO || {})[p.replace(/ \(A\)$/, '')] || '')}</p>`).join('')}` : ''}
    ${S.cls === 'sorcerer' ? S.opts.meta.map(n => { const o = D.metamagic.find(x => x.n === n); return o ? `<h4>${esc(n)} <small>${esc(o.cost)}</small></h4>${fmt(o.text)}` : ''; }).join('') : ''}
@@ -1846,7 +1866,7 @@ document.addEventListener('click', async ev => {
   if (a === 'browse' && t.dataset.id === 'custom') { if (t.dataset.kind === 'bg' && S.bg !== 'custom') { S.bg = 'custom'; S.bgBonus = { mode: '21', a: '', b: '' }; delete S.feats.origin; autoGear(true); } if (t.dataset.kind === 'sp' && S.sp !== 'custom') { S.sp = 'custom'; S.spo = { ...blank().spo }; delete S.feats.human; } save(); render(true); return; }
   if (a === 'browse') { UI.browse = { kind: t.dataset.kind, id: t.dataset.id }; save(); render(); $('#main').scrollIntoView({ block: 'start' }); return; }
   if (a === 'unbrowse') UI.browse = null;
-  if (a === 'pick-class') { if (S.cls !== t.dataset.id) { S.cls = t.dataset.id; S.sub = null; S.skills = []; S.opts.masteries = []; S.opts.plans = []; S.opts.wild = []; S.opts.tool = ''; S.opts.tools = []; S.opts.exp = []; S.opts.meta = []; S.opts.invoc = []; S.opts.order = ''; S.opts.blessed = ''; S.spells.arcanum = {}; S.hpRolls = {}; S.spells = { cantrips: [], book: [], prepared: [], arcanum: {} }; autoGear(true); } UI.browse = null; }
+  if (a === 'pick-class') { if (S.cls !== t.dataset.id) { S.cls = t.dataset.id; S.sub = null; S.skills = []; S.opts.masteries = []; S.opts.plans = []; S.opts.wild = []; S.opts.wildNames = {}; S.opts.tool = ''; S.opts.tools = []; S.opts.exp = []; S.opts.meta = []; S.opts.invoc = []; S.opts.order = ''; S.opts.blessed = ''; S.spells.arcanum = {}; S.hpRolls = {}; S.spells = { cantrips: [], book: [], prepared: [], arcanum: {} }; autoGear(true); } UI.browse = null; }
   if (a === 'pick-bg') { if (S.bg !== t.dataset.id) { S.bg = t.dataset.id; S.bgTool = ''; S.bgBonus = { mode: '21', a: '', b: '' }; delete S.feats.origin; autoGear(true); } UI.browse = null; }
   if (a === 'pick-sp-opt') { const id = t.dataset.id; if (S.sp !== id) { S.sp = id; S.spo = { ...blank().spo, picks: [] }; delete S.feats.human; } S.spo[t.dataset.key] = t.dataset.v; UI.browse = null; save(); render(); const ch = $('.choices'); if (ch) ch.scrollIntoView({ block: 'start' }); return; }
   if (a === 'pick-sp') { if (S.sp !== t.dataset.id) { S.sp = t.dataset.id; S.spo = { ...blank().spo, picks: [] }; delete S.feats.human; } UI.browse = null; }
@@ -2029,7 +2049,7 @@ function bigCardsData() {
       const top = `<div class="bstat"><span><i>AC</i> <b>${esc(b.ac)}</b></span><span><i>Speed</i> <b>${esc(b.sp)}</b></span><span><i>Temp HP</i> <b>${L}</b></span></div><div class="bscores">${['STR', 'DEX', 'CON'].map((a, i) => `<span><i>${a}</i><b>${esc(b.sc[i])}</b><small>${esc(b.md[i])}</small></span>`).join('')}<span class="you"><i>INT · WIS · CHA</i><b>yours</b></span></div><p class="hint">${esc(bb.senses)}</p>`;
       const acts = blockHTML({ ...bb, ac: '', sp: '', sc: [10, 10, 10, 10, 10, 10] }).replace(/^[\s\S]*?(<p class="bh">|$)/, '$1');
       const rules = `<div class="rules"><p><b>Wild Shape</b> (Bonus Action): ${uses} uses per Long Rest, regain 1 on a Short Rest. Uses: ${boxes(uses)}</p><p>Lasts up to ${hrs} hour${hrs === 1 ? '' : 's'}. Keep your Hit Points, Int/Wis/Cha, skill and save proficiencies, and class features; gain ${L} Temporary Hit Points. You can’t cast spells, but Concentration continues. Revert as a Bonus Action, or when the Temp HP and duration run out.</p><p>Temp HP left: ________</p></div>`;
-      out.push(card('beast', esc(b.n), `${esc(b.size)} Beast · CR ${CRTXT(b.cr)}`, top + rules, acts, 'Wild Shape form · SRD 5.2'));
+      out.push(card('beast', esc(wsName(b.n)), `${esc(b.size)} Beast · CR ${CRTXT(b.cr)}`, top + rules, acts, 'Wild Shape form · SRD 5.2'));
     }); }
   if (S.cls === 'ranger' && S.sub === 'beast-master' && S.level >= 3) {
     (S.opts.companion ? [S.opts.companion] : ['land', 'sky', 'sea']).forEach(k => { const b = companionBlock(k, c); const [l, r] = split(b);
