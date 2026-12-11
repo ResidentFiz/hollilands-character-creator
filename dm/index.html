@@ -192,7 +192,7 @@ body.wide .wrap{grid-template-columns:200px minmax(0,1fr)}body.wide #side{displa
 .cs-panel{border:1.5px solid var(--h);border-radius:8px;padding:6px 8px}.cs-panel p{margin:3px 0}.cs-ph.sm{margin:8px -8px 4px;border-radius:0}
 .cs-t{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.cs-t th:nth-child(1){width:24%}.cs-t th:nth-child(2){width:13%}.cs-t th:nth-child(3){width:25%}.cs-t.cs-spt th:nth-child(1){width:34px}.cs-t.cs-spt th:nth-child(2){width:24%}.cs-t.cs-spt th:nth-child(3){width:16%}.cs-t.cs-spt th:nth-child(4){width:14%}.cs-t.cs-spt th:nth-child(5){width:104px}.cs-t td{overflow-wrap:anywhere}.cs-t th{text-align:left;font-size:10px;text-transform:uppercase;color:var(--g);border-bottom:1px solid var(--l);padding:3px 4px}.cs-t td{border-bottom:1px solid #eee;padding:3px 4px;vertical-align:top}
 .cs-t.cs-spt td:nth-child(2){white-space:normal;font-weight:700}
-.crm span{display:inline-block;width:14px;height:14px;border:1px solid var(--l);border-radius:50%;font-size:9px;text-align:center;line-height:13px;color:#bbb;margin-right:2px}.crm span.on{background:var(--h);color:#fff;border-color:var(--h)}.crm{white-space:nowrap}.crm .crm-gap{display:inline-block;width:5px}.cs-key{margin:3px 0 0;color:#555}
+.crm span{display:inline-block;width:14px;height:14px;border:1px solid var(--l);border-radius:50%;font-size:9px;text-align:center;line-height:13px;color:#bbb;margin-right:2px}.crm span.on{background:var(--h);color:#fff;border-color:var(--h)}.crm{white-space:nowrap}.crm .crm-gap{display:inline-block;width:5px}.cs-key{margin:3px 0 0;color:#555}.cs-dkey{margin:8px 2px 0;font-size:9.5px;color:#555;line-height:1.5}.cs-dkey div{display:flex;align-items:center;gap:5px}
 .cs-ul{margin:0;padding-left:16px;columns:2;column-gap:20px}.cs-ul li{break-inside:avoid;margin-bottom:2px}.cs-ul small{color:var(--g)}
 .cs-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cs-two .cs-ul{columns:1}
 .cs-train span{display:inline-block;border:1px solid var(--l);border-radius:4px;padding:0 6px;margin:0 3px 3px 0;color:#aaa}.cs-train span.on{background:var(--h);color:#fff;border-color:var(--h)}
@@ -1648,7 +1648,7 @@ function sheetHTML() {
    </div>
    <div class="cs-body">
     <div class="cs-col1">${box('Proficiency bonus', '+' + c.PB)}${['STR', 'DEX', 'CON'].map(abBlock).join('')}<div class="cs-box"><div class="cs-v">${S.sp === 'human' ? '◇' : '&nbsp;'}</div><div class="cs-l">Heroic inspiration</div></div></div>
-    <div class="cs-col1">${['INT', 'WIS', 'CHA'].map(abBlock).join('')}</div>
+    <div class="cs-col1">${['INT', 'WIS', 'CHA'].map(abBlock).join('')}<div class="cs-dkey"><div><span class="dot"></span> Not proficient</div><div><span class="dot p"></span> Proficient</div><div><span class="dot e"></span> Expertise (2× proficiency)</div>${c.skills.some(s => s.jack) ? '<div><span class="dot j"></span> Jack of All Trades (½)</div>' : ''}</div></div>
     <div class="cs-main">
      <div class="cs-stats">${box('Initiative', sg(c.init))}${box('Speed', c.speed + ' ft')}${box('Size', c.size || '')}${box('Passive perception', c.passive)}</div>
      <div class="cs-panel"><div class="cs-ph">Weapons & damage cantrips</div><table class="cs-t"><thead><tr><th>Name</th><th>Atk / DC</th><th>Damage & type</th><th>Notes</th></tr></thead><tbody>${c.attacks.map(a => `<tr><td>${esc(a.n)}</td><td>${esc(a.atk)}</td><td>${esc(a.dmg)}</td><td>${esc(a.notes)}</td></tr>`).join('')}</tbody></table></div>
