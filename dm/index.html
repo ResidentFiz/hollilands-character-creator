@@ -903,6 +903,7 @@ function derive() {
   if (S.cls === 'ranger') extra.push({ s: 'hunter-s-mark', ab: 'WIS', src: 'Favored Enemy', use: 'Always prepared; free casts ' + R.CLASSES.ranger.cols[0][1](L) + '/Long Rest' });
   if (S.cls === 'warlock') [6, 7, 8, 9].forEach(l => { if (L >= 2 * l - 1 && (S.spells.arcanum || {})[l]) extra.push({ s: S.spells.arcanum[l], ab: 'CHA', src: 'Mystic Arcanum', use: '1/Long Rest' }); });
   if (S.cls === 'druid') extra.push({ s: 'speak-with-animals', ab: 'WIS', src: 'Druidic', use: 'Always prepared' });
+  if (S.cls === 'druid' && S.sub === 'circle-of-the-stars' && L >= 3) { extra.push({ s: 'guidance', ab: 'WIS', src: 'Star Map', use: 'At will (while holding the map)' }); extra.push({ s: 'guiding-bolt', ab: 'WIS', src: 'Star Map', use: 'Always prepared; free casts ' + Math.max(1, M.WIS) + '/Long Rest' }); }
   feats.forEach(({ name, ch }) => {
     if (name === 'Magic Initiate') { (ch.cantrips || []).forEach(c => c && extra.push({ s: c, ab: ch.abil || 'INT', src: 'Magic Initiate', use: 'At will' })); if (ch.spell) extra.push({ s: ch.spell, ab: ch.abil || 'INT', src: 'Magic Initiate', use: '1/Long Rest free' }); }
     if (name === 'Fey Touched' || name === 'Shadow Touched') { const a = ch.asi || 'INT'; extra.push({ s: name === 'Fey Touched' ? 'misty-step' : 'invisibility', ab: a, src: name, use: '1/Long Rest free' }); if (ch.spell) extra.push({ s: ch.spell, ab: a, src: name, use: '1/Long Rest free' }); }
