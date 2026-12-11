@@ -192,7 +192,7 @@ body.wide .wrap{grid-template-columns:200px minmax(0,1fr)}body.wide #side{displa
 .cs-panel{border:1.5px solid var(--h);border-radius:8px;padding:6px 8px}.cs-panel p{margin:3px 0}.cs-ph.sm{margin:8px -8px 4px;border-radius:0}
 .cs-t{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.cs-t th:nth-child(1){width:24%}.cs-t th:nth-child(2){width:13%}.cs-t th:nth-child(3){width:25%}.cs-t.cs-spt th:nth-child(1){width:34px}.cs-t.cs-spt th:nth-child(2){width:24%}.cs-t.cs-spt th:nth-child(3){width:16%}.cs-t.cs-spt th:nth-child(4){width:14%}.cs-t.cs-spt th:nth-child(5){width:104px}.cs-t td{overflow-wrap:anywhere}.cs-t th{text-align:left;font-size:10px;text-transform:uppercase;color:var(--g);border-bottom:1px solid var(--l);padding:3px 4px}.cs-t td{border-bottom:1px solid #eee;padding:3px 4px;vertical-align:top}
 .cs-t.cs-spt td:nth-child(2){white-space:normal;font-weight:700}
-.crm span{display:inline-block;width:14px;height:14px;border:1px solid var(--l);border-radius:50%;font-size:9px;text-align:center;line-height:13px;color:#bbb;margin-right:2px}.crm span.on{background:var(--h);color:#fff;border-color:var(--h)}.crm{white-space:nowrap}.crm .crm-gap{display:inline-block;width:5px}.cs-key{margin:3px 0 0;color:#555}.cs-dkey{margin:8px 2px 0;font-size:9.5px;color:#555;line-height:1.5}.cs-dkey div{display:flex;align-items:center;gap:5px}
+.crm span{display:inline-block;width:14px;height:14px;border:1px solid var(--l);border-radius:50%;font-size:9px;text-align:center;line-height:13px;color:#bbb;margin-right:2px}.crm span.on{background:var(--h);color:#fff;border-color:var(--h)}.crm{white-space:nowrap}.crm .crm-gap{display:inline-block;width:5px}.cs-key{margin:3px 0 0;color:#555}.cs-abwrap{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;align-content:start;align-self:start}.cs-dkey{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;font-size:9.5px;color:#555;border-top:1px solid #ddd;padding-top:5px}.cs-dkey>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .cs-ul{margin:0;padding-left:16px;columns:2;column-gap:20px}.cs-ul li{break-inside:avoid;margin-bottom:2px}.cs-ul small{color:var(--g)}
 .cs-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cs-two .cs-ul{columns:1}
 .cs-train span{display:inline-block;border:1px solid var(--l);border-radius:4px;padding:0 6px;margin:0 3px 3px 0;color:#aaa}.cs-train span.on{background:var(--h);color:#fff;border-color:var(--h)}
@@ -203,7 +203,7 @@ body.wide .wrap{grid-template-columns:200px minmax(0,1fr)}body.wide #side{displa
 .cs-ref .chips{display:flex;flex-wrap:wrap;gap:3px}.cs-ref .chips span{background:#f1f0ed;border-radius:4px;padding:0 5px;font-size:11px}
 .cs-al{margin-top:8px!important}
 .cs-inv .inv-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border:1.5px solid var(--h);border-radius:8px;padding:6px 10px;margin-bottom:10px}
-.inv-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12px;align-items:start}
+.inv-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12px;align-items:start;align-content:start;align-self:start}
 .inv-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.inv-t th{background:var(--h);color:#fff;font-size:10px;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:4px 6px}
 .inv-t th:nth-child(1){width:34%}.inv-t th:nth-child(2){width:9%}.inv-t th:nth-child(3){width:11%}
 .inv-t td{height:23px;border-bottom:1px solid #c9cfc9;border-right:1px solid #e5e9e5;padding:2px 6px;vertical-align:bottom;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.inv-t td:last-child{border-right:0;font-size:9px;line-height:1.15;white-space:normal}
@@ -214,7 +214,7 @@ body.wide .wrap{grid-template-columns:200px minmax(0,1fr)}body.wide #side{displa
 .cs-rev{font:700 10px 'Alegreya Sans';color:#b01f2e;border:1px solid #b01f2e;border-radius:99px;padding:0 6px;vertical-align:middle}
 .cs-review h4{font:700 16px Alegreya,serif;margin:8px 0 4px}.cs-kv{border-collapse:collapse;width:100%;font-size:12px}.cs-kv th{text-align:left;vertical-align:top;width:30%;color:#6b6f78;font-weight:700;padding:3px 6px 3px 0;border-bottom:1px solid #eee}.cs-kv td{padding:3px 0;border-bottom:1px solid #eee}
 @container cs (max-width:880px){.cs-top{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-ident{grid-column:1/-1}.cs-body,.cs-body.two{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-main,.cs-side{grid-column:1/-1}.cs-ref{columns:1}.cs-ul{columns:1}}
-@container cs (max-width:560px){.cs-body{grid-template-columns:minmax(0,1fr)}.cs-stats,.cs-spellhead{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-two{grid-template-columns:minmax(0,1fr)}.cs-t{font-size:11px}}
+@container cs (max-width:560px){.cs-body{grid-template-columns:minmax(0,1fr)}.cs-abwrap{grid-column:auto}.cs-stats,.cs-spellhead{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-two{grid-template-columns:minmax(0,1fr)}.cs-t{font-size:11px}}
 @media print{@page{size:letter portrait;margin:.4in}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .cs{gap:0;margin:0}
@@ -223,7 +223,7 @@ body.wide .wrap{grid-template-columns:200px minmax(0,1fr)}body.wide #side{displa
  .cs-top{grid-template-columns:auto auto minmax(0,1.25fr) minmax(0,1fr) auto!important;gap:8px}
  .cs-ident{grid-column:1/-1!important}.cs-lvl{flex-direction:row}.cs-lvl .cs-box{min-width:52px}
  .cs-box{padding:4px 6px}.cs-box .cs-v{font-size:16px}.cs-box.shield{padding:8px 12px 14px}.cs-box.shield .cs-v{font-size:24px}
- .cs-body{grid-template-columns:136px 136px minmax(0,1fr)!important;gap:8px;margin-top:8px}
+ .cs-body{grid-template-columns:136px 136px minmax(0,1fr)!important;gap:8px;margin-top:8px}.cs-abwrap{grid-column:span 2!important;gap:8px}.cs-dkey{gap:2px 7px;font-size:8.5px;flex-wrap:nowrap}
  .cs-main{grid-column:auto!important;gap:7px}.cs-col1{gap:7px}
  .cs-abs{margin-bottom:3px}.cs-mod{width:40px;height:40px;font-size:20px}.cs-score{font-size:13px;padding:1px 6px}.cs-sk{font-size:10px;padding:0}.cs-sk b{width:20px}.dot{width:8px;height:8px}
  .cs-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}
@@ -1647,8 +1647,9 @@ function sheetHTML() {
     <div class="cs-ds"><div class="cs-hph">Death saves</div><div>Successes ○○○</div><div>Failures ○○○</div></div>
    </div>
    <div class="cs-body">
-    <div class="cs-col1">${box('Proficiency bonus', '+' + c.PB)}${['STR', 'DEX', 'CON'].map(abBlock).join('')}<div class="cs-box"><div class="cs-v">${S.sp === 'human' ? '◇' : '&nbsp;'}</div><div class="cs-l">Heroic inspiration</div></div></div>
-    <div class="cs-col1">${['INT', 'WIS', 'CHA'].map(abBlock).join('')}<div class="cs-dkey"><div><span class="dot"></span> Not proficient</div><div><span class="dot p"></span> Proficient</div><div><span class="dot e"></span> Expertise (2× proficiency)</div>${c.skills.some(s => s.jack) ? '<div><span class="dot j"></span> Jack of All Trades (½)</div>' : ''}</div></div>
+    <div class="cs-abwrap"><div class="cs-col1">${box('Proficiency bonus', '+' + c.PB)}<div class="cs-box"><div class="cs-v">${S.sp === 'human' ? '◇' : '&nbsp;'}</div><div class="cs-l">Heroic inspiration</div></div>${['STR', 'DEX', 'CON'].map(abBlock).join('')}</div>
+    <div class="cs-col1">${['INT', 'WIS', 'CHA'].map(abBlock).join('')}</div>
+    <div class="cs-dkey"><span><span class="dot"></span>Not proficient</span><span><span class="dot p"></span>Proficient</span><span><span class="dot e"></span>Expertise</span><span><span class="dot j"></span>Jack of All Trades</span></div></div>
     <div class="cs-main">
      <div class="cs-stats">${box('Initiative', sg(c.init))}${box('Speed', c.speed + ' ft')}${box('Size', c.size || '')}${box('Passive perception', c.passive)}</div>
      <div class="cs-panel"><div class="cs-ph">Weapons & damage cantrips</div><table class="cs-t"><thead><tr><th>Name</th><th>Atk / DC</th><th>Damage & type</th><th>Notes</th></tr></thead><tbody>${c.attacks.map(a => `<tr><td>${esc(a.n)}</td><td>${esc(a.atk)}</td><td>${esc(a.dmg)}</td><td>${esc(a.notes)}</td></tr>`).join('')}</tbody></table></div>
