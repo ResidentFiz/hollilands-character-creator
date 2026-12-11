@@ -1077,7 +1077,7 @@ const TYPE_ICONS = (() => {
   return { DMG, AREA, DICE };
 })();
 const TI_DT = 'Acid|Bludgeoning|Cold|Fire|Force|Lightning|Necrotic|Piercing|Poison|Psychic|Radiant|Slashing|Thunder';
-const TI_RE = new RegExp(String.raw`(<span class="(?:act|ic) [^"]*">[\s\S]*?</span>)|(<(svg|style|script|title|textarea|select|option)\b[\s\S]*?</\3>)|(<[^>]+>)|\b(${TI_DT})\b|(\b\d+-foot(?:-radius|-long|-wide)?(?:,? \d+-foot-(?:high|wide|tall))? (?:Cone|Cube|Cylinder|Emanation|Line|Sphere)\b)|(\b(?:reach|range) \d+(?:\/\d+)? (?:ft\.?|feet)\b|\b\d+(?:\/\d+)? (?:feet|ft\.?)(?= *<\/))|(\bSelf\b(?= *<\/))|(\bTouch\b(?= *<\/))|(\b\d*d(?:100|4|6|8|10|12|20)\b)`, 'g');
+const TI_RE = new RegExp(String.raw`(<span class="(?:act|ic) [^"]*">[\s\S]*?</span>)|(<(svg|style|script|title|textarea|select|option)\b[\s\S]*?</\3>)|(<[^>]+>)|\b(${TI_DT})\b|(\b\d+-foot(?:-radius|-long|-wide)?(?:,? \d+-foot-(?:high|wide|tall))? (?:Cone|Cube|Cylinder|Emanation|Line|Sphere)\b)|(\b(?:reach|range) \d+(?:\/\d+)? (?:ft\.?|feet)\b|\b\d+(?:\/\d+)? (?:feet|ft\.?)(?= *(?:<\/|·)))|(\bSelf\b(?= *(?:<\/|·)))|(\bTouch\b(?= *(?:<\/|·)))|(\b\d*d(?:100|4|6|8|10|12|20)\b)`, 'g');
 function typeIcons(html) {
   const { DMG, AREA, DICE } = TYPE_ICONS;
   const sp = (c, ic, t) => `<span class="ic ic-${c}">${ic}<b><i>${t}</i></b></span>`;
