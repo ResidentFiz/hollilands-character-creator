@@ -192,7 +192,7 @@ body.wide .wrap{grid-template-columns:200px minmax(0,1fr)}body.wide #side{displa
 .cs-panel{border:1.5px solid var(--h);border-radius:8px;padding:6px 8px}.cs-panel p{margin:3px 0}.cs-ph.sm{margin:8px -8px 4px;border-radius:0}
 .cs-t{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.cs-t th:nth-child(1){width:24%}.cs-t th:nth-child(2){width:13%}.cs-t th:nth-child(3){width:25%}.cs-t.cs-spt th:nth-child(1){width:34px}.cs-t.cs-spt th:nth-child(2){width:24%}.cs-t.cs-spt th:nth-child(3){width:16%}.cs-t.cs-spt th:nth-child(4){width:14%}.cs-t.cs-spt th:nth-child(5){width:104px}.cs-t td{overflow-wrap:anywhere}.cs-t th{text-align:left;font-size:10px;text-transform:uppercase;color:var(--g);border-bottom:1px solid var(--l);padding:3px 4px}.cs-t td{border-bottom:1px solid #eee;padding:3px 4px;vertical-align:top}
 .cs-t.cs-spt td:nth-child(2){white-space:normal;font-weight:700}
-.crm span{display:inline-block;width:14px;height:14px;border:1px solid var(--l);border-radius:50%;font-size:9px;text-align:center;line-height:13px;color:#bbb;margin-right:2px}.crm span.on{background:var(--h);color:#fff;border-color:var(--h)}.crm{white-space:nowrap}.crm .crm-gap{display:inline-block;width:5px}.cs-key{margin:3px 0 0;color:#555}.cs-abwrap{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;align-content:start;align-self:start}.cs-dkey{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;font-size:9.5px;color:#555;border-top:1px solid #ddd;padding-top:5px}.cs-dkey>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.crm span{display:inline-block;width:14px;height:14px;border:1px solid var(--l);border-radius:50%;font-size:9px;text-align:center;line-height:13px;color:#bbb;margin-right:2px}.crm span.on{background:var(--h);color:#fff;border-color:var(--h)}.crm{white-space:nowrap}.crm .crm-gap{display:inline-block;width:5px}.cs-key{margin:3px 0 0;color:#555}.dupwarn{margin:8px 0;padding:8px 12px;border-radius:8px;background:light-dark(#fff4e0,#3a2a10);border:1px solid light-dark(#e3ac44,#a87414);color:inherit}.tick.free{opacity:.75;font-style:italic}.cs-abwrap{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;align-content:start;align-self:start}.cs-dkey{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;font-size:9.5px;color:#555;border-top:1px solid #ddd;padding-top:5px}.cs-dkey>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .cs-ul{margin:0;padding-left:16px;columns:2;column-gap:20px}.cs-ul li{break-inside:avoid;margin-bottom:2px}.cs-ul small{color:var(--g)}
 .cs-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cs-two .cs-ul{columns:1}
 .cs-train span{display:inline-block;border:1px solid var(--l);border-radius:4px;padding:0 6px;margin:0 3px 3px 0;color:#aaa}.cs-train span.on{background:var(--h);color:#fff;border-color:var(--h)}
@@ -971,8 +971,8 @@ function stepStatus() {
   if (S.method === 'buy') baseOk = vals.every(v => v >= 8 && v <= 15) && vals.reduce((t, v) => t + R.POINT[v], 0) <= 27;
   const bb = S.bgBonus; st.abilities = baseOk && !!S.bg && (bb.mode === '111' || (!!bb.a && !!bb.b && bb.a !== bb.b));
   st.feats = !!S.bg && featSlots().every(sl => featOk(sl));
-  const c = derive().cast;
-  st.spells = !!S.cls && (!c || (S.spells.cantrips.length === c.cantrips && S.spells.prepared.length === c.prepared && (!c.book || S.spells.book.length === c.book)));
+  const dv = derive(), c = dv.cast;
+  st.spells = !!S.cls && (!c || (picked('cantrips', dv).length === c.cantrips && picked('prepared', dv).length === c.prepared && (!c.book || S.spells.book.length === c.book)));
   st.equipment = !!S.cls;
   st.details = !!S.d.name.trim();
   st.sheet = Object.entries(st).every(([k, v]) => v);
@@ -1403,15 +1403,18 @@ function vSpells() {
   const sp = S.spells;
   const cnt = (have, max, l) => `<span class="cnt ${have === max ? 'ok' : have > max ? 'bad' : ''}">${l} <b>${have}/${max}</b></span>`;
   const head = `<h2>Spells</h2><p class="lede">${book ? 'Wizards copy spells into a spellbook (6 at level 1, +2 each level), then prepare some of them each day.' : `Prepare spells from your class list; you can change them as your class allows.`} Spellcasting ability: <b>${k.abn}</b> · Save DC <b>${k.dc}</b> · Attack <b>${sg(k.atk)}</b></p>
-  <div class="cnts">${k.cantrips ? cnt(sp.cantrips.length, k.cantrips, 'Cantrips') : ''}${book ? cnt(sp.book.length, k.book, 'Spellbook') : ''}${cnt(sp.prepared.length, k.prepared, 'Prepared')}</div>
+  <div class="cnts">${k.cantrips ? cnt(picked('cantrips', c).length, k.cantrips, 'Cantrips') : ''}${book ? cnt(sp.book.length, k.book, 'Spellbook') : ''}${cnt(picked('prepared', c).length, k.prepared, 'Prepared')}</div>${dupSpells(c).map(({ id, src }) => `<p class="dupwarn">⚠ <b>${esc(slugName(id))}</b> is already yours for free from <b>${esc(src.src)}</b>, so it doesn’t use one of your picks. Uncheck it and choose a different spell.</p>`).join('')}
   <div class="slotrow">${k.slots.map((n, i) => n ? `<span>L${i + 1}: ${n}</span>` : '').join('')}${k.pact ? '<span>Pact slots are all cast at the highest level and come back on a Short Rest</span>' : ''}</div>`
   + (S.cls === 'warlock' && S.level >= 11 ? `<section class="choices"><h3>Mystic Arcanum <small>one spell of each level, once per Long Rest</small></h3><div class="grid2">${[6, 7, 8, 9].filter(l => S.level >= 2 * l - 1).map(l => field('Level ' + l + ' spell', sel('spells.arcanum.' + l, S.spells.arcanum[l] || '', spellsFor('k', l).map(x => [x.id, x.n])))).join('')}</div></section>` : '');
   const tabs = `<div class="seg">${Array.from({ length: k.maxLvl + 1 }, (_, i) => i).filter(i => i > 0 || k.cantrips > 0).map(i => `<button class="${lv === i ? 'on' : ''}" data-act="slvl" data-v="${i}">${i ? 'Level ' + i : 'Cantrips'}</button>`).join('')}</div>
   <input type="search" class="search" data-act="sq" value="${esc(UI.spellQ)}" placeholder="Search spells">`;
+  const free = freeSet(c);
   const table = `<div class="spells">${rows.map(s => {
+    const fr = free.has(s.id) ? c.extra.find(x => x.s === s.id) : null;
     const conc = /^C|Concentration/.test(s.d), rit = /\bR\b|Ritual/.test(s.ct), mat = /M/.test(s.cp);
     let ctl;
-    if (lv === 0) ctl = `<label class="tick"><input type="checkbox" data-act="spell" data-list="cantrips" data-v="${s.id}" data-n="${k.cantrips}" ${sp.cantrips.includes(s.id) ? 'checked' : ''}>Known</label>`;
+    if (fr && !sp.cantrips.includes(s.id) && !sp.prepared.includes(s.id)) ctl = `<label class="tick free" title="Already yours from ${esc(fr.src)}"><input type="checkbox" checked disabled>Free</label>`;
+    else if (lv === 0) ctl = `<label class="tick"><input type="checkbox" data-act="spell" data-list="cantrips" data-v="${s.id}" data-n="${k.cantrips}" ${sp.cantrips.includes(s.id) ? 'checked' : ''}>Known</label>`;
     else if (book) ctl = `<label class="tick"><input type="checkbox" data-act="spell" data-list="book" data-v="${s.id}" data-n="${k.book}" ${sp.book.includes(s.id) ? 'checked' : ''}>Book</label><label class="tick"><input type="checkbox" data-act="spell" data-list="prepared" data-v="${s.id}" data-n="${k.prepared}" ${sp.prepared.includes(s.id) ? 'checked' : ''} ${sp.book.includes(s.id) ? '' : 'disabled'}>Prep</label>`;
     else ctl = `<label class="tick"><input type="checkbox" data-act="spell" data-list="prepared" data-v="${s.id}" data-n="${k.prepared}" ${sp.prepared.includes(s.id) ? 'checked' : ''}>Prepared</label>`;
     return `<div class="sp"><div class="ctl">${ctl}</div>${det('sp-' + s.id, `<b>${esc(s.n)}</b> <span class="meta">${esc(s.sc.replace(/^Level \d+ |Cantrip$/g, ''))} · ${esc(s.ct.replace(/ or R(itual)?/, '').split(',')[0])} · ${esc(s.r)}${conc ? ' · <i>C</i>' : ''}${rit ? ' · <i>R</i>' : ''}${mat ? ' · <i>M</i>' : ''}</span>${s.src !== PHB ? ` <span class="src">${esc(s.src)}</span>` : ''}`, `<p class="meta">Components: ${esc(s.cp)} · Duration: ${esc(s.d)}</p>${fmt(s.txt)}<p><a href="https://dnd2024.wikidot.com/spell:${s.id}" target="_blank" rel="noopener">Open on the wiki</a></p>`)}</div>`;
@@ -1623,8 +1626,9 @@ function sheetHTML() {
   const spChoice = c.sp ? [S.spo.sub, S.spo.lineage, S.spo.ancestry && `${S.spo.ancestry} dragon`, S.spo.giant].filter(Boolean).join(', ') : '';
   const allSpells = [];
   if (c.cast) {
-    S.spells.cantrips.forEach(s => allSpells.push({ s, note: '' }));
-    const prep = [...S.spells.prepared].sort((a, b) => (D.spells[a]?.l || 0) - (D.spells[b]?.l || 0));
+    const fs = freeSet(c);
+    S.spells.cantrips.filter(s => !fs.has(s)).forEach(s => allSpells.push({ s, note: '' }));
+    const prep = [...S.spells.prepared].filter(s => !fs.has(s)).sort((a, b) => (D.spells[a]?.l || 0) - (D.spells[b]?.l || 0));
     prep.forEach(s => allSpells.push({ s, note: '' }));
     if (c.cast.book) S.spells.book.filter(s => !S.spells.prepared.includes(s)).forEach(s => allSpells.push({ s, note: 'Spellbook only' + (/\bR\b|Ritual/.test(D.spells[s]?.ct || '') ? ' (ritual)' : '') }));
   }
@@ -1983,7 +1987,7 @@ document.addEventListener('change', ev => {
   const t = ev.target; if (!t.dataset) return;
   if (t.dataset.act === 'pickarr' || t.dataset.act === 'spell') {
     const k = t.dataset.act === 'spell' ? 'spells.' + t.dataset.list : t.dataset.k, arr = getP(k), v = t.dataset.v;
-    if (t.checked) { if (arr.length >= +t.dataset.n) { t.checked = false; t.closest('label').classList.add('full'); setTimeout(() => t.closest('label')?.classList.remove('full'), 900); return; } if (!arr.includes(v)) arr.push(v); } else { arr.splice(arr.indexOf(v), 1); if (t.dataset.list === 'book') { const p = S.spells.prepared.indexOf(v); if (p > -1) S.spells.prepared.splice(p, 1); } }
+    if (t.checked) { if ((t.dataset.act === 'spell' && t.dataset.list !== 'book' ? picked(t.dataset.list).length : arr.length) >= +t.dataset.n) { t.checked = false; t.closest('label').classList.add('full'); setTimeout(() => t.closest('label')?.classList.remove('full'), 900); return; } if (!arr.includes(v)) arr.push(v); } else { arr.splice(arr.indexOf(v), 1); if (t.dataset.list === 'book') { const p = S.spells.prepared.indexOf(v); if (p > -1) S.spells.prepared.splice(p, 1); } }
     save(); render(true); return;
   }
   if (t.dataset.act === 'cardsbook') { UI.cardsBook = t.checked; render(true); return; }
@@ -2012,6 +2016,10 @@ document.addEventListener('input', ev => {
 });
 document.addEventListener('toggle', ev => { const d = ev.target; if (d.dataset && d.dataset.det) UI.open[d.dataset.det] = d.open; }, true);
 
+// Spells a character already gets for free (species, feats, subclass, Favored Enemy...) don't use a pick.
+function freeSet(c) { return new Set(((c || derive()).extra || []).map(x => x.s)); }
+function picked(list, c) { const f = freeSet(c); return list === 'book' ? S.spells.book : S.spells[list].filter(id => !f.has(id)); }
+function dupSpells(c) { c = c || derive(); const f = freeSet(c); return [...S.spells.cantrips, ...S.spells.prepared].filter(id => f.has(id)).map(id => ({ id, src: c.extra.find(x => x.s === id) })); }
 function trimSpells() { const c = derive().cast; if (!c) return; ['cantrips', 'book', 'prepared'].forEach(k => { S.spells[k] = S.spells[k].filter(s => (D.spells[s]?.l ?? 0) <= c.maxLvl); }); }
 function autoGear(reset) {
   if (!S.equip.auto && !reset) return;
