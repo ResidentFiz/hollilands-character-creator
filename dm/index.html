@@ -1537,7 +1537,7 @@ function beastStats(b, opts = {}) {
   ${opts.short ? '' : `<p class="hint">${[b.skills ? 'Skills ' + b.skills : '', b.senses ? 'Senses ' + b.senses : '', b.res ? 'Resistances ' + b.res : '', b.imm ? 'Immunities ' + b.imm : ''].filter(Boolean).map(esc).join(' · ')}</p>`}
   ${li(b.traits, opts.short ? '' : 'Traits')}${li(b.actions, 'Actions')}${li(b.bonus, 'Bonus Actions')}${li(b.react, 'Reactions')}`;
 }
-function wildLimits(L) { const base = L >= 8 ? 1 : L >= 4 ? 0.5 : 0.25, moon = S.cls === 'druid' && S.sub === 'circle-of-the-moon' && L >= 3; return { cr: moon ? Math.max(base, Math.floor(L / 3)) : base, fly: L >= 8, n: L >= 8 ? 8 : L >= 4 ? 6 : 4, moon, dragon: moon && L >= 9 }; }
+function wildLimits(L) { const base = L >= 8 ? 1 : L >= 4 ? 0.5 : 0.25, moon = S.cls === 'druid' && S.sub === 'circle-of-the-moon' && L >= 3; return { cr: moon ? Math.max(base, Math.floor(L / 3)) : base, fly: L >= 8, n: L >= 8 ? 8 : L >= 4 ? 6 : 4, moon, dragon: S.cls === 'druid' && L >= 9 }; }
 /* Reflavor names for Wild Shape forms: same stats, new look. Suggestions only; players can type anything. */
 const REFLAVOR = {
   'Rat': ['Zodiac Rat', 'Mouse', 'Hamster'], 'Giant Rat': ['Zodiac Rat', 'Big Rat'], 'Rhinoceros': ['Ox', 'Zodiac Ox', 'Bull'], 'Draft Horse': ['Ox', 'Yak'], 'Elk': ['Reindeer', 'Moose', 'Ox'],
@@ -1548,7 +1548,7 @@ const REFLAVOR = {
   'Goat': ['Zodiac Goat', 'Sheep', 'Ram'], 'Giant Goat': ['Zodiac Goat', 'Ram', 'Mountain Goat'], 'Ape': ['Monkey', 'Zodiac Monkey', 'Gorilla'], 'Baboon': ['Monkey', 'Zodiac Monkey'],
   'Pteranodon': ['Rooster', 'Zodiac Rooster', 'Giant Crane'], 'Blood Hawk': ['Rooster', 'Zodiac Rooster'], 'Eagle': ['Rooster', 'Bald Eagle'], 'Hawk': ['Rooster', 'Falcon'], 'Raven': ['Crow', 'Magpie'], 'Owl': ['Snowy Owl'],
   'Dire Wolf': ['Big Dog', 'Dog', 'Zodiac Dog', 'Winter Wolf'], 'Wolf': ['Dog', 'Zodiac Dog', 'Husky'], 'Mastiff': ['Dog', 'Zodiac Dog', 'Big Dog', 'Sled Dog'], 'Jackal': ['Dog', 'Fox', 'Coyote'], 'Hyena': ['Dog', 'Wild Dog'],
-  'Boar': ['Pig', 'Zodiac Pig', 'Hog'], 'Giant Boar': ['Pig', 'Zodiac Pig', 'Giant Hog'], 'Brown Bear': ['Grizzly', 'Panda'], 'Black Bear': ['Panda', 'Cub'], 'Polar Bear': ['Snow Bear'],
+  'Boar': ['Pig', 'Zodiac Pig', 'Hog'], 'Giant Boar': ['Big Pig', 'Pig', 'Zodiac Pig', 'Giant Hog'], 'Brown Bear': ['Grizzly', 'Panda'], 'Black Bear': ['Panda', 'Cub'], 'Polar Bear': ['Snow Bear'],
   'Giant Badger': ['Groundhog', 'Wolverine'], 'Badger': ['Groundhog', 'Hedgehog'], 'Giant Frog': ['Toad'], 'Crocodile': ['Alligator'], 'Killer Whale': ['Orca'], 'Hunter Shark': ['Great White']
 };
 function wsName(n) { const a = ((S.opts.wildNames || {})[n] || '').trim(); return a ? `${a} (${n})` : n; }
@@ -1558,7 +1558,7 @@ function wildNamesUI() {
 }
 function wildShapePicker(L) {
   S.opts.wild = (S.opts.wild || []).filter(n => (window.BEASTS || []).some(b => b.n === n));
-  const lim = wildLimits(L), cur = S.opts.wild || [], list = (window.BEASTS || []).filter(b => b.cr <= lim.cr && (lim.fly || !b.fly) && (!b.house || lim.dragon));
+  const lim = wildLimits(L), cur = S.opts.wild || [], list = (window.BEASTS || []).filter(b => (b.house ? lim.dragon : b.cr <= lim.cr && (lim.fly || !b.fly)));
   const other = String(S.opts.forms || '').split(',').map(x => x.trim()).filter(Boolean).length, total = cur.length + other;
   const groups = [...new Set(list.map(b => b.cr))];
   return fieldG(`Wild Shape known forms <b>${total}/${lim.n}</b>`, `<p class="hint">You can turn into beasts up to <b>CR ${CRTXT(lim.cr)}</b>${lim.moon ? ' (Circle Forms)' : ''}${lim.fly ? '' : ', but <b>no flying beasts</b> until druid level 8'}.${lim.dragon ? ' <b>Hollilands house rule:</b> you can also learn the <b>Gold Dragon Wyrmling</b> as one of your forms, even though it isn\u2019t a Beast.' : ''} While shaped you keep your own Hit Points and gain Temporary Hit Points equal to your druid level. You use the beast\u2019s AC, speeds, Str/Dex/Con and attacks. Tap <b>Read</b> for each beast\u2019s stats.</p>` +
