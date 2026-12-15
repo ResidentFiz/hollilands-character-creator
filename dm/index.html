@@ -747,7 +747,7 @@ const REQ_LABEL = { pending: 'Pending DM approval', changed: 'Changed since DM r
 function reqList() { return (S.equip.req || []).filter(r => r && (r.name || r.desc)); }
 function reqPending() { return reqList().filter(r => { const st = reqStatus(r); return st === 'pending' || st === 'changed'; }); }
 function withDec(dec, fn) { const keep = DEC_OVERRIDE; DEC_OVERRIDE = dec || {}; try { return fn(); } finally { DEC_OVERRIDE = keep; } }
-function weaponProf(w, profs) { if (w.cat === 'S') return profs.simple; return profs.martial || (profs.martialLight && /Light/.test(w.p)) || (profs.martialFL && /Light|Finesse/.test(w.p)); }
+function weaponProf(w, profs) { if (w.cat === 'S') return profs.simple; return profs.martial || (profs.martialRanged && w.t === 'r') || (profs.martialLight && /Light/.test(w.p)) || (profs.martialFL && /Light|Finesse/.test(w.p)); }
 
 function derive() {
   syncCustom();
@@ -781,6 +781,12 @@ function derive() {
   if (has('Moderately Armored')) { armorT.add('Medium'); armorT.add('Shields'); }
   if (has('Heavily Armored')) armorT.add('Heavy');
   if (has('Martial Weapon Training')) wp.martial = 1;
+  if (S.level >= 3) { // subclass training (2024 rules)
+    if (S.cls === 'artificer' && S.sub === 'artillerist') wp.martialRanged = 1;
+    if (S.cls === 'artificer' && S.sub === 'battle-smith') wp.martial = 1;
+    if (S.cls === 'artificer' && S.sub === 'armorer') armorT.add('Heavy');
+    if (S.cls === 'bard' && S.sub === 'college-of-valor') { wp.martial = 1; armorT.add('Medium'); armorT.add('Shields'); }
+  }
   const tools = [];
   if (C && C.tools) C.tools.split(/,\s*/).forEach(t => tools.push(t));
   if (C && C.toolPick && S.opts.tool) tools.push(S.opts.tool);
@@ -1663,7 +1669,7 @@ function sheetHTML() {
      <div class="cs-panel"><div class="cs-ph">Feats</div><ul class="cs-ul">${featList}</ul></div></div>
      <div class="cs-panel"><div class="cs-ph">Equipment training & proficiencies</div>
       <div class="cs-train">Armor: ${['Light', 'Medium', 'Heavy', 'Shields'].map(t => `<span class="${c.armorT.includes(t) ? 'on' : ''}">${t}</span>`).join('')}</div>
-      <div>Weapons: ${c.wp.martial ? 'Simple and Martial weapons' : c.wp.martialLight ? 'Simple weapons, Martial weapons with the Light property' : c.wp.martialFL ? 'Simple weapons, Martial weapons with the Finesse or Light property' : 'Simple weapons'}</div>
+      <div>Weapons: ${c.wp.martial ? 'Simple and Martial weapons' : c.wp.martialRanged ? 'Simple and Martial Ranged weapons' : c.wp.martialLight ? 'Simple weapons, Martial weapons with the Light property' : c.wp.martialFL ? 'Simple weapons, Martial weapons with the Finesse or Light property' : 'Simple weapons'}</div>
       <div>Tools: ${esc(c.tools.join(', ') || '—')}</div></div>
     </div>
    </div>
