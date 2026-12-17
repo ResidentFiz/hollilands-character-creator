@@ -1410,7 +1410,7 @@ function vSpells() {
   const sp = S.spells;
   const cnt = (have, max, l) => `<span class="cnt ${have === max ? 'ok' : have > max ? 'bad' : ''}">${l} <b>${have}/${max}</b></span>`;
   const head = `<h2>Spells</h2><p class="lede">${book ? 'Wizards copy spells into a spellbook (6 at level 1, +2 each level), then prepare some of them each day.' : `Prepare spells from your class list; you can change them as your class allows.`} Spellcasting ability: <b>${k.abn}</b> · Save DC <b>${k.dc}</b> · Attack <b>${sg(k.atk)}</b></p>
-  <div class="cnts">${k.cantrips ? cnt(picked('cantrips', c).length, k.cantrips, 'Cantrips') : ''}${book ? cnt(sp.book.length, k.book, 'Spellbook') : ''}${cnt(picked('prepared', c).length, k.prepared, 'Prepared')}</div>${dupSpells(c).map(({ id, src }) => `<p class="dupwarn">⚠ <b>${esc(slugName(id))}</b> is already yours for free from <b>${esc(src.src)}</b>, so it doesn’t use one of your picks. Uncheck it and choose a different spell.</p>`).join('')}
+  <div class="cnts">${k.cantrips ? cnt(picked('cantrips', c).length, k.cantrips, 'Cantrips') : ''}${book ? cnt(sp.book.length, k.book, 'Spellbook') : ''}${cnt(picked('prepared', c).length, k.prepared, 'Prepared')}</div>${(sp.freed || []).map(({ id, src }) => `<p class="dupwarn">⚠ <b>${esc(slugName(id))}</b> is now yours for free from <b>${esc(src)}</b>, so it was taken out of your picks and no longer uses one. Choose a replacement spell.</p>`).join('')}
   <div class="slotrow">${k.slots.map((n, i) => n ? `<span>L${i + 1}: ${n}</span>` : '').join('')}${k.pact ? '<span>Pact slots are all cast at the highest level and come back on a Short Rest</span>' : ''}</div>`
   + (S.cls === 'warlock' && S.level >= 11 ? `<section class="choices"><h3>Mystic Arcanum <small>one spell of each level, once per Long Rest</small></h3><div class="grid2">${[6, 7, 8, 9].filter(l => S.level >= 2 * l - 1).map(l => field('Level ' + l + ' spell', sel('spells.arcanum.' + l, S.spells.arcanum[l] || '', spellsFor('k', l).map(x => [x.id, x.n])))).join('')}</div></section>` : '');
   const tabs = `<div class="seg">${Array.from({ length: k.maxLvl + 1 }, (_, i) => i).filter(i => i > 0 || k.cantrips > 0).map(i => `<button class="${lv === i ? 'on' : ''}" data-act="slvl" data-v="${i}">${i ? 'Level ' + i : 'Cantrips'}</button>`).join('')}</div>
@@ -1935,6 +1935,7 @@ function renderNav(st = stepStatus()) {
     + (CLOUD.dm ? `<button class="stp dmstep ${S.step === 'review' ? 'on' : ''}" data-act="go" data-v="review"><span class="n">★</span>DM review${pending ? ` <em class="badge">${pending}</em>` : ''}</button>` : '');
 }
 function render(keepScroll) {
+  cleanFreeSpells();
   if (S.step === 'review' && !CLOUD.dm && CLOUD.ready && !DMPAGE) S.step = 'start';
   const st = stepStatus(), i = STEPS.findIndex(([k]) => k === S.step);
   renderNav(st);
@@ -2027,6 +2028,21 @@ document.addEventListener('toggle', ev => { const d = ev.target; if (d.dataset &
 function freeSet(c) { return new Set(((c || derive()).extra || []).map(x => x.s)); }
 function picked(list, c) { const f = freeSet(c); return list === 'book' ? S.spells.book : S.spells[list].filter(id => !f.has(id)); }
 function dupSpells(c) { c = c || derive(); const f = freeSet(c); return [...S.spells.cantrips, ...S.spells.prepared].filter(id => f.has(id)).map(id => ({ id, src: c.extra.find(x => x.s === id) })); }
+// Any spell a character now gets for free comes out of their own picks automatically, with a note to choose a replacement.
+function cleanFreeSpells() {
+  if (!S.cls || !S.spells) return;
+  const c = derive(), dups = dupSpells(c);
+  if (dups.length) {
+    const ids = new Set(dups.map(d => d.id));
+    S.spells.cantrips = S.spells.cantrips.filter(id => !ids.has(id));
+    S.spells.prepared = S.spells.prepared.filter(id => !ids.has(id));
+    const prev = (S.spells.freed || []).filter(f => !ids.has(f.id));
+    S.spells.freed = [...prev, ...dups.map(d => ({ id: d.id, src: d.src.src }))];
+    save();
+  }
+  const k = c.cast;
+  if (S.spells.freed && S.spells.freed.length && (!k || (picked('cantrips', c).length >= k.cantrips && picked('prepared', c).length >= k.prepared))) { delete S.spells.freed; save(); }
+}
 function trimSpells() { const c = derive().cast; if (!c) return; ['cantrips', 'book', 'prepared'].forEach(k => { S.spells[k] = S.spells[k].filter(s => (D.spells[s]?.l ?? 0) <= c.maxLvl); }); }
 function autoGear(reset) {
   if (!S.equip.auto && !reset) return;
